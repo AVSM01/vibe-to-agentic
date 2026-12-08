@@ -1,0 +1,76 @@
+{
+  "questions": [
+    {
+      "stage": "pre",
+      "question": "What does a CDN do for your static site?",
+      "options": [
+        "Writes your code",
+        "Stores copies on servers worldwide and serves them close to each visitor",
+        "Replaces DNS",
+        "Compiles TypeScript"
+      ],
+      "correct": 1,
+      "explanation": "Shorter distance means faster loads for people everywhere."
+    },
+    {
+      "stage": "check",
+      "question": "With Vercel connected to GitHub, what happens when you push to main?",
+      "options": [
+        "Nothing until you upload files",
+        "A build runs and a new version deploys automatically",
+        "The repo is deleted",
+        "Only a preview is created"
+      ],
+      "correct": 1,
+      "explanation": "Continuous deployment: each push to the main branch builds and ships."
+    },
+    {
+      "stage": "check",
+      "question": "What is a preview URL for?",
+      "options": [
+        "Your final production site",
+        "Checking a pull request's changes live before merging",
+        "Sharing your password",
+        "Search engines only"
+      ],
+      "correct": 1,
+      "explanation": "Each pull request gets its own deploy, so you can check changes safely."
+    },
+    {
+      "stage": "check",
+      "question": "Your site works locally but the live lesson page is blank. What do you check first?",
+      "options": [
+        "Rewrite the site",
+        "The browser console and Network tab on the live URL",
+        "Buy a domain",
+        "Change the font"
+      ],
+      "correct": 1,
+      "explanation": "Errors and failed requests show you exactly what broke, such as a missing build output or wrong path."
+    },
+    {
+      "stage": "post",
+      "question": "What do og:title, og:description and og:image control?",
+      "options": [
+        "Page load speed",
+        "How your link looks when shared on social platforms",
+        "The browser tab colour",
+        "Keyboard shortcuts"
+      ],
+      "correct": 1,
+      "explanation": "Open Graph tags power link previews."
+    },
+    {
+      "stage": "post",
+      "question": "An agent says your site is 'launch ready'. What should you do?",
+      "options": [
+        "Launch immediately",
+        "Check its claims yourself in the browser against your checklist",
+        "Ask a different agent",
+        "Ignore it"
+      ],
+      "correct": 1,
+      "explanation": "An agent's review is a draft. You verify before you ship."
+    }
+  ]
+}

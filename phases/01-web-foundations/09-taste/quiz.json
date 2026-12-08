@@ -1,0 +1,76 @@
+{
+  "questions": [
+    {
+      "stage": "pre",
+      "question": "Which instruction to an agent is most likely to improve a page's look?",
+      "options": [
+        "Make it look better",
+        "Make it pop",
+        "Use one accent colour only for the primary action and keep body lines under 70 characters",
+        "Make it modern"
+      ],
+      "correct": 2,
+      "explanation": "Named, specific decisions are something an agent can follow and you can check."
+    },
+    {
+      "stage": "check",
+      "question": "Why does a consistent spacing scale make a page feel calmer?",
+      "options": [
+        "It loads faster",
+        "Repeated, related gaps create rhythm the eye reads as order",
+        "Search engines prefer it",
+        "It hides content"
+      ],
+      "correct": 1,
+      "explanation": "People rarely notice the scale, but they feel the consistency."
+    },
+    {
+      "stage": "check",
+      "question": "What is a sign of the generic 'AI default' landing page?",
+      "options": [
+        "A single clear headline",
+        "Centred hero, purple gradient, three emoji feature cards and vague copy",
+        "Real screenshots of the product",
+        "Short, specific copy"
+      ],
+      "correct": 1,
+      "explanation": "These patterns appear so often they now read as low effort."
+    },
+    {
+      "stage": "check",
+      "question": "Roughly what line length is comfortable for reading body text?",
+      "options": [
+        "20–30 characters",
+        "60–75 characters",
+        "120–150 characters",
+        "As wide as the screen"
+      ],
+      "correct": 1,
+      "explanation": "Very long lines make the eye lose its place; very short ones break reading rhythm."
+    },
+    {
+      "stage": "post",
+      "question": "A premium product screen usually has how many 'first things' to look at?",
+      "options": [
+        "One",
+        "Three of equal weight",
+        "As many as possible",
+        "None"
+      ],
+      "correct": 0,
+      "explanation": "Clear hierarchy means one obvious focal point per screen."
+    },
+    {
+      "stage": "post",
+      "question": "Which detail most often separates crafted products from generic ones?",
+      "options": [
+        "More colours",
+        "Designed hover, focus, empty, loading and error states",
+        "Bigger logos",
+        "More animations"
+      ],
+      "correct": 1,
+      "explanation": "Crafted products design every state, not only the happy path."
+    }
+  ]
+}

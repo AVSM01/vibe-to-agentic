@@ -1,0 +1,76 @@
+{
+  "questions": [
+    {
+      "stage": "pre",
+      "question": "Why design for phones first?",
+      "options": [
+        "Phones are the only devices",
+        "Most users are on phones, and adding to a simple layout is easier than repairing a complex one",
+        "Desktop CSS doesn't work",
+        "It's required by Google"
+      ],
+      "correct": 1,
+      "explanation": "Starting small means bigger screens add layout rather than undoing it."
+    },
+    {
+      "stage": "check",
+      "question": "In mobile-first CSS, what do your base styles (no media query) describe?",
+      "options": [
+        "The desktop layout",
+        "The phone layout",
+        "The print layout",
+        "Nothing"
+      ],
+      "correct": 1,
+      "explanation": "Base styles are the small-screen layout; min-width queries enhance it."
+    },
+    {
+      "stage": "check",
+      "question": "Why use min-width media queries when working mobile-first?",
+      "options": [
+        "They're faster",
+        "Each query adds to the layout as screens get bigger, so you rarely undo rules",
+        "max-width doesn't exist",
+        "Browsers ignore max-width"
+      ],
+      "correct": 1,
+      "explanation": "min-width steps are additive, matching the mobile-first approach."
+    },
+    {
+      "stage": "check",
+      "question": "Why set width and height attributes on <img>?",
+      "options": [
+        "To make images bigger",
+        "So the browser reserves space and the page doesn't jump while images load",
+        "For SEO only",
+        "To disable lazy loading"
+      ],
+      "correct": 1,
+      "explanation": "Reserved space prevents layout shift, a key part of perceived speed."
+    },
+    {
+      "stage": "post",
+      "question": "How should you choose breakpoints?",
+      "options": [
+        "Use a list of popular device sizes",
+        "Resize slowly and add one where your content starts to look wrong",
+        "Always use 768px only",
+        "Never use breakpoints"
+      ],
+      "correct": 1,
+      "explanation": "Content-driven breakpoints work for every device, including ones that don't exist yet."
+    },
+    {
+      "stage": "post",
+      "question": "An agent's pricing table scrolls sideways on a 360px phone. A good fix is to:",
+      "options": [
+        "Tell users to rotate their phones",
+        "Stack the plans as cards on small screens and show the table only when there's room",
+        "Make the font 6px",
+        "Remove the pricing"
+      ],
+      "correct": 1,
+      "explanation": "Restructure the content for small screens rather than squeezing a desktop layout."
+    }
+  ]
+}

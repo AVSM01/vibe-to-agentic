@@ -1,0 +1,76 @@
+{
+  "questions": [
+    {
+      "stage": "pre",
+      "question": "A div styled to look like a button: what's missing compared to a real <button>?",
+      "options": [
+        "Nothing, they're identical",
+        "Keyboard focus, Enter/Space activation and screen-reader meaning",
+        "Colour",
+        "The ability to be clicked with a mouse"
+      ],
+      "correct": 1,
+      "explanation": "Real buttons come with keyboard and assistive-tech behaviour built in. Fake ones need it rebuilt by hand."
+    },
+    {
+      "stage": "check",
+      "question": "When should you use <a href> instead of <button>?",
+      "options": [
+        "When it looks like a link",
+        "When clicking takes the user to another place",
+        "Never; buttons are always better",
+        "Only in footers"
+      ],
+      "correct": 1,
+      "explanation": "Links navigate; buttons perform actions. Choose by what happens, then style either way."
+    },
+    {
+      "stage": "check",
+      "question": "How many <main> elements should a page normally have?",
+      "options": [
+        "None",
+        "One",
+        "One per section",
+        "As many as you like"
+      ],
+      "correct": 1,
+      "explanation": "<main> marks the page's primary content. Assistive tech uses it to jump straight there."
+    },
+    {
+      "stage": "check",
+      "question": "What does <meta name=\"viewport\" content=\"width=device-width, initial-scale=1\"> do?",
+      "options": [
+        "Adds SEO keywords",
+        "Tells phones to render at their real width instead of a zoomed-out desktop width",
+        "Loads a font",
+        "Makes the page load faster"
+      ],
+      "correct": 1,
+      "explanation": "Without it, phones pretend to be desktops and shrink the page, making text tiny."
+    },
+    {
+      "stage": "post",
+      "question": "Which heading structure is correct for a lesson page?",
+      "options": [
+        "Several h1s for each section",
+        "One h1 for the lesson, h2 for each section, h3 inside sections",
+        "Only h3s, because they look nicer",
+        "Bold paragraphs instead of headings"
+      ],
+      "correct": 1,
+      "explanation": "Headings form an outline. One h1, then levels in order, without skipping."
+    },
+    {
+      "stage": "post",
+      "question": "Why does semantic HTML help when agents edit your pages later?",
+      "options": [
+        "Agents can't read divs",
+        "Clear structure tells any reader, human or agent, what each part is for",
+        "It makes files smaller",
+        "It disables agent edits"
+      ],
+      "correct": 1,
+      "explanation": "Meaningful elements make the page's structure explicit, so later edits have something reliable to hold on to."
+    }
+  ]
+}

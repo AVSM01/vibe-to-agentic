@@ -1,0 +1,76 @@
+{
+  "questions": [
+    {
+      "stage": "pre",
+      "question": "You set width: 300px, padding: 16px, border: 4px with default box-sizing. How wide is the box?",
+      "options": [
+        "300px",
+        "316px",
+        "340px",
+        "320px"
+      ],
+      "correct": 2,
+      "explanation": "By default width covers content only: 300 + 16×2 + 4×2 = 340px."
+    },
+    {
+      "stage": "check",
+      "question": "What does box-sizing: border-box change?",
+      "options": [
+        "It removes borders",
+        "Width now includes padding and border",
+        "It adds a margin",
+        "It makes boxes round"
+      ],
+      "correct": 1,
+      "explanation": "With border-box, the width you set is the width you get."
+    },
+    {
+      "stage": "check",
+      "question": "Two rules set an h1's colour: `.title {}` and `h1 {}`. Which wins?",
+      "options": [
+        "h1, because it's shorter",
+        "`.title`, because a class is more specific than an element",
+        "Whichever is first in the file",
+        "Neither; the colour is mixed"
+      ],
+      "correct": 1,
+      "explanation": "Specificity: class beats element. Order only decides between equal specificity."
+    },
+    {
+      "stage": "check",
+      "question": "Why is adding !important a bad fix?",
+      "options": [
+        "It doesn't work in Chrome",
+        "It wins this fight but makes every later override harder, starting an arms race",
+        "It slows the page",
+        "It's not valid CSS"
+      ],
+      "correct": 1,
+      "explanation": "!important skips the normal rules. Soon you need more !important to beat it."
+    },
+    {
+      "stage": "post",
+      "question": "The title is black though you set it blue. What's the right first step?",
+      "options": [
+        "Add !important",
+        "Use DevTools to see which rule wins and why, then fix that cause",
+        "Delete the stylesheet",
+        "Use inline styles everywhere"
+      ],
+      "correct": 1,
+      "explanation": "The Styles pane crosses out losing rules. Find the winner, then change the real cause."
+    },
+    {
+      "stage": "post",
+      "question": "Why prefer rem over px for font sizes?",
+      "options": [
+        "rem is faster",
+        "rem scales with the user's text-size setting",
+        "px doesn't work on phones",
+        "rem is required by HTML"
+      ],
+      "correct": 1,
+      "explanation": "rem respects the user's chosen base size, which helps readability and accessibility."
+    }
+  ]
+}

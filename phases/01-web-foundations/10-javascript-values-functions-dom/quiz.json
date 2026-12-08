@@ -1,0 +1,76 @@
+{
+  "questions": [
+    {
+      "stage": "pre",
+      "question": "`const a = {done:false}; const b = a; b.done = true;` What is a.done?",
+      "options": [
+        "false",
+        "true",
+        "undefined",
+        "An error is thrown"
+      ],
+      "correct": 1,
+      "explanation": "a and b refer to the same object. Changing it through b changes what a sees."
+    },
+    {
+      "stage": "check",
+      "question": "What does `const` guarantee?",
+      "options": [
+        "The value can never change",
+        "The variable can't be reassigned to something else",
+        "The object is frozen",
+        "The variable is global"
+      ],
+      "correct": 1,
+      "explanation": "const stops reassignment. An object held in a const can still be modified."
+    },
+    {
+      "stage": "check",
+      "question": "Your script runs in <head> without type=\"module\" and querySelector returns null. Why?",
+      "options": [
+        "querySelector is broken",
+        "The element hasn't been parsed yet when the script runs",
+        "The ID must start with a dot",
+        "JavaScript can't read HTML"
+      ],
+      "correct": 1,
+      "explanation": "Classic scripts in the head run before the body exists. Modules or end-of-body scripts avoid this."
+    },
+    {
+      "stage": "check",
+      "question": "What's the better way to switch to dark mode from JavaScript?",
+      "options": [
+        "Set dozens of inline styles",
+        "Toggle a class and let CSS define the colours",
+        "Reload the page with new CSS",
+        "Rewrite the HTML"
+      ],
+      "correct": 1,
+      "explanation": "JS manages state; CSS manages looks. A class toggle keeps them separate."
+    },
+    {
+      "stage": "post",
+      "question": "How do you make a real (shallow) copy of an object so changes don't affect the original's top-level fields?",
+      "options": [
+        "const c = a",
+        "const c = { ...a }",
+        "const c = a.copy",
+        "const c = &a"
+      ],
+      "correct": 1,
+      "explanation": "Spreading creates a new object. Nested objects are still shared; use structuredClone for a deep copy."
+    },
+    {
+      "stage": "post",
+      "question": "What does `ids.map(lessonUrl)` do?",
+      "options": [
+        "Calls lessonUrl once with the whole array",
+        "Calls lessonUrl for each id and returns a new array of results",
+        "Changes ids in place",
+        "Throws because functions can't be passed"
+      ],
+      "correct": 1,
+      "explanation": "Functions are values. map calls the one you pass for each element and collects the results."
+    }
+  ]
+}

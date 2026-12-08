@@ -1,0 +1,76 @@
+{
+  "questions": [
+    {
+      "stage": "pre",
+      "question": "What makes grid different from flexbox?",
+      "options": [
+        "Grid only works on phones",
+        "Grid handles rows and columns together; flex lines things up in one direction",
+        "Grid can't use gaps",
+        "There's no difference"
+      ],
+      "correct": 1,
+      "explanation": "Grid is two-dimensional; flex is one-dimensional."
+    },
+    {
+      "stage": "check",
+      "question": "What does 1fr mean?",
+      "options": [
+        "1 pixel",
+        "One fraction of the leftover space",
+        "1% of the page",
+        "One frame per second"
+      ],
+      "correct": 1,
+      "explanation": "fr shares out the space left after fixed tracks."
+    },
+    {
+      "stage": "check",
+      "question": "What does repeat(auto-fit, minmax(260px, 1fr)) do?",
+      "options": [
+        "Always makes 260 columns",
+        "Fits as many columns of at least 260px as the width allows",
+        "Makes one column",
+        "Breaks on phones"
+      ],
+      "correct": 1,
+      "explanation": "It creates a responsive card grid in one line: more columns when there's room, fewer when there isn't."
+    },
+    {
+      "stage": "check",
+      "question": "For a nav bar with a logo and four links in a row, which is the usual choice?",
+      "options": [
+        "Grid with areas",
+        "Flexbox",
+        "Tables",
+        "Floats"
+      ],
+      "correct": 1,
+      "explanation": "A single row of items is a one-dimensional job, which is flexbox's strength."
+    },
+    {
+      "stage": "post",
+      "question": "Why are grid-template-areas useful for page layouts?",
+      "options": [
+        "They make CSS shorter in every case",
+        "They describe the layout visually by name, so it's easy to read and rearrange",
+        "They're required for grid",
+        "They make pages load faster"
+      ],
+      "correct": 1,
+      "explanation": "Named areas read like a map of the page, and rearranging them in a media query is easy."
+    },
+    {
+      "stage": "post",
+      "question": "An agent built a dashboard with five levels of nested flex containers. What's a likely improvement?",
+      "options": [
+        "Add more nesting",
+        "Use one grid with named areas for the big layout",
+        "Switch to tables",
+        "Use absolute positioning"
+      ],
+      "correct": 1,
+      "explanation": "Grid can describe the whole page layout directly, removing deep nesting."
+    }
+  ]
+}

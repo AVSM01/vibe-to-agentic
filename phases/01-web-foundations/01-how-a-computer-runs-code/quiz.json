@@ -1,0 +1,76 @@
+{
+  "questions": [
+    {
+      "stage": "pre",
+      "question": "Where must a program's code and data be while it runs?",
+      "options": [
+        "On the SSD only",
+        "In memory (RAM)",
+        "On the network",
+        "In the GPU only"
+      ],
+      "correct": 1,
+      "explanation": "The CPU works on what's in RAM. Programs are loaded from storage into memory before they run."
+    },
+    {
+      "stage": "check",
+      "question": "What does 'out of memory' mean?",
+      "options": [
+        "The SSD is full",
+        "The program needed more RAM than was available",
+        "The CPU is too slow",
+        "The internet connection dropped"
+      ],
+      "correct": 1,
+      "explanation": "RAM is the limited workbench. When a program's data outgrows it, the program fails or slows down badly."
+    },
+    {
+      "stage": "check",
+      "question": "Which is slowest to read from?",
+      "options": [
+        "CPU cache",
+        "RAM",
+        "SSD",
+        "A server on the other side of the world"
+      ],
+      "correct": 3,
+      "explanation": "Each step away from the CPU is much slower; a network round trip is slowest of all, which is why caching matters."
+    },
+    {
+      "stage": "check",
+      "question": "What does Node.js do for your JavaScript or TypeScript?",
+      "options": [
+        "It stores your files",
+        "It's the runtime that executes your code on the CPU",
+        "It designs your web pages",
+        "It replaces the operating system"
+      ],
+      "correct": 1,
+      "explanation": "Node.js is a runtime: it runs JavaScript (and compiled TypeScript) outside the browser."
+    },
+    {
+      "stage": "post",
+      "question": "An agent loads every order into memory to find today's orders. Why is that risky?",
+      "options": [
+        "It's fine at any scale",
+        "It works with 10 orders but can exhaust memory and time with millions",
+        "JavaScript can't filter arrays",
+        "Orders can't be stored in memory"
+      ],
+      "correct": 1,
+      "explanation": "Loading everything doesn't scale. Asking the database for just today's orders keeps memory use small."
+    },
+    {
+      "stage": "post",
+      "question": "Why does a GPU matter for AI but not much for a simple website?",
+      "options": [
+        "GPUs make HTML render faster",
+        "GPUs do thousands of simple maths operations at once, which AI training needs",
+        "Websites can't run on GPUs",
+        "GPUs store more files"
+      ],
+      "correct": 1,
+      "explanation": "Neural networks are mostly huge batches of maths; GPUs are built for exactly that."
+    }
+  ]
+}

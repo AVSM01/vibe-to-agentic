@@ -1,0 +1,76 @@
+{
+  "questions": [
+    {
+      "stage": "pre",
+      "question": "Which of these is part of making a site 'operable'?",
+      "options": [
+        "Adding alt text",
+        "Making everything work with a keyboard",
+        "Using valid HTML",
+        "Writing clear labels"
+      ],
+      "correct": 1,
+      "explanation": "Operable means people can use it with any input. Keyboard access is the core of that."
+    },
+    {
+      "stage": "check",
+      "question": "Why is `outline: none` on focused elements harmful?",
+      "options": [
+        "It slows the page down",
+        "Keyboard users can no longer see where they are",
+        "It breaks screen readers completely",
+        "It changes the font"
+      ],
+      "correct": 1,
+      "explanation": "Without a visible focus indicator, keyboard users are navigating blind. Style the outline; don't remove it."
+    },
+    {
+      "stage": "check",
+      "question": "A purely decorative background flourish is an <img>. What alt text should it have?",
+      "options": [
+        "A detailed description",
+        "alt=\"image\"",
+        "alt=\"\" so screen readers skip it",
+        "No alt attribute at all"
+      ],
+      "correct": 2,
+      "explanation": "Empty alt tells assistive tech the image carries no information. A missing alt makes some readers announce the file name."
+    },
+    {
+      "stage": "check",
+      "question": "What minimum contrast ratio does body text need against its background?",
+      "options": [
+        "2:1",
+        "3:1",
+        "4.5:1",
+        "10:1"
+      ],
+      "correct": 2,
+      "explanation": "WCAG AA asks for at least 4.5:1 for normal-size text."
+    },
+    {
+      "stage": "post",
+      "question": "An agent built a modal. After closing it with Escape, where should keyboard focus go?",
+      "options": [
+        "To the top of the page",
+        "Back to the button that opened it",
+        "Nowhere; focus should be cleared",
+        "To the browser address bar"
+      ],
+      "correct": 1,
+      "explanation": "Returning focus to the trigger keeps keyboard users where they were."
+    },
+    {
+      "stage": "post",
+      "question": "Why prefer <button> over <div role=\"button\" tabindex=\"0\">?",
+      "options": [
+        "Divs can't be styled",
+        "The native element includes keyboard behaviour and semantics for free",
+        "ARIA is not allowed in HTML",
+        "Buttons load faster"
+      ],
+      "correct": 1,
+      "explanation": "The first rule of ARIA: use native HTML when it does the job. The div version needs key handling rebuilt by hand."
+    }
+  ]
+}

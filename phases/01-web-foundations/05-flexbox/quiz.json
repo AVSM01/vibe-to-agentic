@@ -1,0 +1,76 @@
+{
+  "questions": [
+    {
+      "stage": "pre",
+      "question": "What does display: flex do to a container's children?",
+      "options": [
+        "Hides them",
+        "Lays them out along one axis and lets them share space",
+        "Makes them all the same colour",
+        "Turns them into a table"
+      ],
+      "correct": 1,
+      "explanation": "Direct children become flex items arranged along the main axis."
+    },
+    {
+      "stage": "check",
+      "question": "In a row flex container, which property spaces items along the row?",
+      "options": [
+        "align-items",
+        "justify-content",
+        "flex-wrap",
+        "box-sizing"
+      ],
+      "correct": 1,
+      "explanation": "justify-content works on the main axis, which is horizontal in a row."
+    },
+    {
+      "stage": "check",
+      "question": "How do you push a nav to the far right of a flex header?",
+      "options": [
+        "margin-left: 437px",
+        "margin-left: auto on the nav",
+        "float: right",
+        "position: absolute; right: 0 always"
+      ],
+      "correct": 1,
+      "explanation": "An auto margin soaks up all free space before the element, pushing it to the end."
+    },
+    {
+      "stage": "check",
+      "question": "With flex-direction: column, which property centres items horizontally?",
+      "options": [
+        "justify-content",
+        "align-items",
+        "gap",
+        "order"
+      ],
+      "correct": 1,
+      "explanation": "In a column, the cross axis is horizontal, and align-items works on the cross axis."
+    },
+    {
+      "stage": "post",
+      "question": "An agent centred a box with fixed pixel margins. What's the risk?",
+      "options": [
+        "None",
+        "It breaks when the screen size or content changes",
+        "Pixels aren't valid CSS",
+        "It only works in Firefox"
+      ],
+      "correct": 1,
+      "explanation": "Magic numbers fit one situation. Flexbox centring adapts to any size."
+    },
+    {
+      "stage": "post",
+      "question": "What does flex: 1 on several items mean?",
+      "options": [
+        "Each item is 1px wide",
+        "They grow to fill the free space and share it equally",
+        "Only the first item grows",
+        "They can't shrink"
+      ],
+      "correct": 1,
+      "explanation": "flex: 1 lets items grow and share leftover space evenly."
+    }
+  ]
+}

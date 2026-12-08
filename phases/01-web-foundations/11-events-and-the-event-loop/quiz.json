@@ -1,0 +1,76 @@
+{
+  "questions": [
+    {
+      "stage": "pre",
+      "question": "What prints? console.log(1); setTimeout(()=>console.log(3),0); console.log(2);",
+      "options": [
+        "1 3 2",
+        "1 2 3",
+        "3 1 2",
+        "2 1 3"
+      ],
+      "correct": 1,
+      "explanation": "The timer callback waits in the queue until the current code finishes, even with a 0ms delay."
+    },
+    {
+      "stage": "check",
+      "question": "While a long synchronous loop runs, what happens to clicks?",
+      "options": [
+        "They're handled immediately",
+        "They wait; the page is frozen until the loop ends",
+        "They're lost forever",
+        "They run in parallel on another thread"
+      ],
+      "correct": 1,
+      "explanation": "JavaScript runs one thing at a time. A long task blocks everything, including clicks and painting."
+    },
+    {
+      "stage": "check",
+      "question": "Which runs first: a Promise .then callback or a setTimeout(…, 0) callback queued at the same time?",
+      "options": [
+        "setTimeout",
+        "The Promise callback",
+        "They run at the same time",
+        "It's random"
+      ],
+      "correct": 1,
+      "explanation": "Promise callbacks go to the microtask queue, which empties before the next task like a timer."
+    },
+    {
+      "stage": "check",
+      "question": "What is event delegation?",
+      "options": [
+        "Letting an agent handle events",
+        "One listener on a parent handling events from its children",
+        "Removing all listeners",
+        "Delaying events with setTimeout"
+      ],
+      "correct": 1,
+      "explanation": "Events bubble up, so one parent listener can handle clicks on all children, even new ones."
+    },
+    {
+      "stage": "post",
+      "question": "A 'Saved!' message flickers when Save is clicked three times fast. Likely cause?",
+      "options": [
+        "CSS is broken",
+        "Old timers from earlier clicks still fire and hide the new message",
+        "fetch failed",
+        "The DOM is read-only"
+      ],
+      "correct": 1,
+      "explanation": "Each click starts a timer. Clearing the previous timer before starting a new one fixes it."
+    },
+    {
+      "stage": "post",
+      "question": "A click handler fires several times per click. What's a likely bug?",
+      "options": [
+        "The mouse is faulty",
+        "addEventListener is called again on every render, stacking listeners",
+        "Events don't bubble",
+        "The handler is async"
+      ],
+      "correct": 1,
+      "explanation": "Every addEventListener call adds another listener. Register once, or remove the old one."
+    }
+  ]
+}

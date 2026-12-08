@@ -1,0 +1,76 @@
+{
+  "questions": [
+    {
+      "stage": "pre",
+      "question": "What happens to TypeScript types when the code runs in the browser?",
+      "options": [
+        "They are checked again at runtime",
+        "They were removed by the compiler; only plain JS runs",
+        "They slow the page down",
+        "The browser ignores the file"
+      ],
+      "correct": 1,
+      "explanation": "tsc checks types, then outputs plain JavaScript. Types never exist at runtime."
+    },
+    {
+      "stage": "check",
+      "question": "Why does TypeScript make you handle null after document.querySelector?",
+      "options": [
+        "To annoy you",
+        "It returns Element | null, and using null would crash at runtime",
+        "Because querySelector is deprecated",
+        "It doesn't"
+      ],
+      "correct": 1,
+      "explanation": "With strict mode on, TypeScript surfaces the 'cannot read properties of null' bug before it happens."
+    },
+    {
+      "stage": "check",
+      "question": "Which is the safest fix for a type error an agent can't solve?",
+      "options": [
+        "Add `any`",
+        "Add // @ts-ignore",
+        "Understand the real type and handle the missing case",
+        "Turn off strict mode"
+      ],
+      "correct": 2,
+      "explanation": "Escape hatches silence the checker without fixing the bug it found."
+    },
+    {
+      "stage": "check",
+      "question": "What does `status: \"written\" | \"planned\"` allow?",
+      "options": [
+        "Any string",
+        "Only the two strings written and planned",
+        "Only booleans",
+        "Nothing until assigned"
+      ],
+      "correct": 1,
+      "explanation": "A union of literal types restricts the value to the listed options."
+    },
+    {
+      "stage": "post",
+      "question": "Do you usually need to annotate `const n = 3`?",
+      "options": [
+        "Yes, always",
+        "No, TypeScript infers number",
+        "Only in strict mode",
+        "Only in functions"
+      ],
+      "correct": 1,
+      "explanation": "Inference handles local variables. Annotate function parameters and data shapes."
+    },
+    {
+      "stage": "post",
+      "question": "An agent used `el!.textContent = 'Hi'`. What's the risk?",
+      "options": [
+        "None",
+        "If el is ever missing, it crashes at runtime despite passing type checks",
+        "It makes the code slower",
+        "It changes the type to any"
+      ],
+      "correct": 1,
+      "explanation": "The ! assertion tells the compiler 'trust me'. If you're wrong, users find out."
+    }
+  ]
+}
