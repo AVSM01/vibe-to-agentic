@@ -1,4 +1,4 @@
-import { test, expect } from "vitest";
+import { describe, it, test, expect } from "vitest";
 import { validateQuiz } from "../scripts/lib/quiz.js";
 
 const q = (stage: string, over: Record<string, unknown> = {}) => ({
@@ -34,4 +34,16 @@ test("empty explanation is rejected", () => {
 });
 test("non-object input is rejected with the path", () => {
   expect(validateQuiz(null, P)[0]).toContain(P);
+});
+
+import { checkAnswerBalance } from "../scripts/lib/quiz.js";
+describe("checkAnswerBalance", () => {
+  it("rejects a set where one option position holds over 40% of answers", () => {
+    const errs = checkAnswerBalance([...Array(16).fill(1), 0, 2, 3, 0]);
+    expect(errs).toHaveLength(1);
+    expect(errs[0]).toMatch(/option 2/i);
+  });
+  it("accepts a balanced set", () => {
+    expect(checkAnswerBalance([0, 1, 2, 3, 0, 1, 2, 3, 0, 1, 2, 3, 0, 1, 2, 3, 0, 1, 2, 3])).toEqual([]);
+  });
 });

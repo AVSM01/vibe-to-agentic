@@ -1,8 +1,8 @@
 import { readFileSync, existsSync, readdirSync } from "node:fs";
 import { join } from "node:path";
-import { validateQuiz } from "./lib/quiz.js";
+import { validateQuiz, checkAnswerBalance } from "./lib/quiz.js";
 import { validateLesson } from "./lib/lesson.js";
-import { validateCurriculum, type Curriculum } from "./lib/curriculum.js";
+import { validateCurriculum, findUnregisteredLessons, type Curriculum } from "./lib/curriculum.js";
 import { validateSkill } from "./lib/skill.js";
 
 const root = process.cwd();
@@ -16,15 +16,29 @@ try {
 }
 errors.push(...validateCurriculum(curriculum, (p) => existsSync(join(root, p))));
 
+const corrects: number[] = [];
 for (const l of curriculum.units.flatMap((u) => u.lessons ?? [])) {
-  if (l.status !== "written" || !l.path) continue;
+  if (!l.path) continue;
   const md = join(l.path, "lesson.md"), quiz = join(l.path, "quiz.json");
   if (existsSync(join(root, md))) errors.push(...validateLesson(readFileSync(join(root, md), "utf8"), md));
   if (existsSync(join(root, quiz))) {
-    try { errors.push(...validateQuiz(JSON.parse(readFileSync(join(root, quiz), "utf8")), quiz)); }
-    catch (e) { errors.push(`${quiz}: not valid JSON (${(e as Error).message})`); }
+    try {
+      const data = JSON.parse(readFileSync(join(root, quiz), "utf8"));
+      errors.push(...validateQuiz(data, quiz));
+      for (const q of data.questions ?? []) if (typeof q.correct === "number") corrects.push(q.correct);
+    } catch (e) { errors.push(`${quiz}: not valid JSON (${(e as Error).message})`); }
   }
 }
+errors.push(...checkAnswerBalance(corrects));
+
+const lessonDirs: string[] = [];
+for (const top of ["phases", "tracks"]) {
+  if (!existsSync(join(root, top))) continue;
+  for (const unit of readdirSync(join(root, top), { withFileTypes: true }).filter((d) => d.isDirectory()))
+    for (const lesson of readdirSync(join(root, top, unit.name), { withFileTypes: true }).filter((d) => d.isDirectory()))
+      lessonDirs.push(`${top}/${unit.name}/${lesson.name}`);
+}
+errors.push(...findUnregisteredLessons(lessonDirs, curriculum));
 
 const skillsDir = join(root, "skills");
 if (existsSync(skillsDir))

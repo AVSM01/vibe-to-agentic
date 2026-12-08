@@ -16,12 +16,12 @@
       "stage": "check",
       "question": "What is the difference between Git and GitHub?",
       "options": [
-        "They are the same thing",
         "Git tracks history on your computer; GitHub hosts copies of repos online",
+        "They are the same thing",
         "GitHub tracks history; Git is the website",
         "Git is for teams, GitHub is for individuals"
       ],
-      "correct": 1,
+      "correct": 0,
       "explanation": "Git is the tool on your machine. GitHub is a hosting service for Git repos, used for backup, sharing and collaboration."
     },
     {
@@ -30,10 +30,10 @@
       "options": [
         "In the commit history",
         "On GitHub",
-        "In the staging area, waiting for the next commit",
-        "Deleted"
+        "Deleted",
+        "In the staging area, waiting for the next commit"
       ],
-      "correct": 2,
+      "correct": 3,
       "explanation": "`git add` stages a change. It joins history only when you commit."
     },
     {
@@ -41,11 +41,11 @@
       "question": "Which command shows exactly which lines an agent changed before you commit?",
       "options": [
         "git log",
-        "git diff",
         "git push",
+        "git diff",
         "git init"
       ],
-      "correct": 1,
+      "correct": 2,
       "explanation": "`git diff` shows the line-by-line changes in your working folder. It's your main tool for reviewing agent output."
     },
     {
@@ -64,12 +64,12 @@
       "stage": "post",
       "question": "You already pushed a bad commit. Which undo is safe for others who pulled it?",
       "options": [
-        "git reset --hard, then force-push",
         "git revert, which adds a new commit undoing the bad one",
+        "git reset --hard, then force-push",
         "Delete the repo and create a new one",
         "Edit the files back by hand without committing"
       ],
-      "correct": 1,
+      "correct": 0,
       "explanation": "`git revert` keeps history intact and adds an undo commit. Rewriting pushed history with reset and force-push breaks other people's copies."
     }
   ]

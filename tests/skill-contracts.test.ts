@@ -84,3 +84,22 @@ describe("vta-review contract", () => {
     expect(md).toContain("VTA-LEARNING.md");
   });
 });
+
+describe("progression fixes from review", () => {
+  it("vta-learn finishes a unit without written lessons when every topic is logged", () => {
+    expect(read("vta-learn")).toMatch(/without written lessons is `Done` when every entry in its `topics`/);
+  });
+  it("vta-start sets chosen tracks to Do, and vta-learn offers a track once its start has come", () => {
+    expect(read("vta-start")).toMatch(/chosen track[^.\n]*`Do`/i);
+    expect(read("vta-learn")).toMatch(/start has come/i);
+  });
+  it("vta-learn ignores weekly review and unit check rows when deciding what's done", () => {
+    expect(read("vta-learn")).toMatch(/ignore[^.\n]*Weekly review[^.\n]*Unit check/i);
+  });
+  it("re-running placement never changes a Done unit", () => {
+    expect(read("vta-start")).toMatch(/never change a `Done`/i);
+  });
+  it("does not suggest a Claude project as a place progress can be saved", () => {
+    for (const s of ["vta-start", "vta-learn"]) expect(read(s)).not.toContain("Claude project with files");
+  });
+});

@@ -29,3 +29,15 @@ export function validateQuiz(data: unknown, path: string): string[] {
     err(`stages must be 1 pre, 3 check, 2 post (found ${counts.pre} pre, ${counts.check} check, ${counts.post} post)`);
   return errors;
 }
+
+/** Across all quizzes: no option position may hold more than 40% of correct answers (checked from 20 questions up). */
+export function checkAnswerBalance(corrects: number[]): string[] {
+  if (corrects.length < 20) return [];
+  const errors: string[] = [];
+  for (let i = 0; i < 4; i++) {
+    const n = corrects.filter((c) => c === i).length;
+    if (n / corrects.length > 0.4)
+      errors.push(`quizzes: option ${i + 1} is the correct answer in ${n} of ${corrects.length} questions; spread answers across positions`);
+  }
+  return errors;
+}

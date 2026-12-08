@@ -11,7 +11,9 @@ confusing or wrong, and what you expected.
 ## Lesson format
 
 Every lesson lives in `phases/NN-slug/LL-slug/` (or `tracks/<track>/LL-slug/`)
-and has two files.
+and has two files. It must also be registered in `curriculum.json`: add a
+lesson entry to its unit with `"status": "written"` and `"path"` set to the
+folder. `npm run check` reports any lesson folder that isn't registered.
 
 `lesson.md` starts with a title and a header block, then seven sections in
 this order:

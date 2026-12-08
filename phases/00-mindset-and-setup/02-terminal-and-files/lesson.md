@@ -53,10 +53,18 @@ A command is a **program name** plus **arguments**: `mkdir notes` runs the progr
 
 1. **Open a terminal.** In VS Code: *Terminal → New Terminal*. Run `pwd`. Write down the path it prints.
 2. **Walk to your course folder** from lesson 1 using only `cd` and `ls`. If you get lost, `cd ~` takes you home.
-3. **Build the folder structure from the terminal only** — no mouse:
+3. **Build the folder structure from the terminal only** — no mouse. On Windows, VS Code's terminal opens PowerShell by default (Git Bash arrives in the next lesson), so use the PowerShell lines there:
    ```bash
+   # Git Bash, Mac, Linux
    mkdir notes projects
    touch notes/day-001.md
+   ls
+   ls notes
+   ```
+   ```powershell
+   # PowerShell (Windows default)
+   mkdir notes; mkdir projects
+   New-Item notes/day-001.md
    ls
    ls notes
    ```

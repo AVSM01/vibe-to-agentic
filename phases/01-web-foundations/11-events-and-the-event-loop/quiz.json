@@ -16,12 +16,12 @@
       "stage": "check",
       "question": "While a long synchronous loop runs, what happens to clicks?",
       "options": [
-        "They're handled immediately",
         "They wait; the page is frozen until the loop ends",
+        "They're handled immediately",
         "They're lost forever",
         "They run in parallel on another thread"
       ],
-      "correct": 1,
+      "correct": 0,
       "explanation": "JavaScript runs one thing at a time. A long task blocks everything, including clicks and painting."
     },
     {
@@ -29,11 +29,11 @@
       "question": "Which runs first: a Promise .then callback or a setTimeout(…, 0) callback queued at the same time?",
       "options": [
         "setTimeout",
-        "The Promise callback",
         "They run at the same time",
-        "It's random"
+        "It's random",
+        "The Promise callback"
       ],
-      "correct": 1,
+      "correct": 3,
       "explanation": "Promise callbacks go to the microtask queue, which empties before the next task like a timer."
     },
     {
@@ -41,11 +41,11 @@
       "question": "What is event delegation?",
       "options": [
         "Letting an agent handle events",
-        "One listener on a parent handling events from its children",
         "Removing all listeners",
+        "One listener on a parent handling events from its children",
         "Delaying events with setTimeout"
       ],
-      "correct": 1,
+      "correct": 2,
       "explanation": "Events bubble up, so one parent listener can handle clicks on all children, even new ones."
     },
     {
@@ -64,12 +64,12 @@
       "stage": "post",
       "question": "A click handler fires several times per click. What's a likely bug?",
       "options": [
-        "The mouse is faulty",
         "addEventListener is called again on every render, stacking listeners",
+        "The mouse is faulty",
         "Events don't bubble",
         "The handler is async"
       ],
-      "correct": 1,
+      "correct": 0,
       "explanation": "Every addEventListener call adds another listener. Register once, or remove the old one."
     }
   ]

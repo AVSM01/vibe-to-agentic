@@ -41,8 +41,9 @@ When the host is unknown, use the natural-language form.
 
 If you cannot write files (for example a plain chat with no project folder),
 say so before the interview: the plan and progress can't be saved here, so
-every session would start from zero. Suggest an agent with a folder (Claude
-Code, Codex, Cursor, or a Claude project with files). If the learner wants to
+every session would start from zero. Suggest an agent that works in a folder
+on their computer: Claude Code, Codex, Cursor, or the Claude desktop app with
+a local folder connected. If the learner wants to
 continue anyway, run the onboarding and print the full `VTA-LEARNING.md` at the
 end so they can save it themselves.
 
@@ -53,8 +54,9 @@ the last three progress rows) and offer exactly three paths:
 
 - **Resume**: hand off to `vta-learn`; skip the interview and placement.
 - **Re-run placement**: run Step 2 again, then update only the Placement
-  section and the Status column of the Path; keep Mission, Stack, the
-  Progress log and the Review queue untouched.
+  section and the Status column of the Path; never change a `Done` unit's
+  status. Keep Mission, Stack, the Progress log and the Review queue
+  untouched.
 - **Start over**: only after explicit confirmation, rename the current file to
   `VTA-LEARNING-YYYY-MM-DD.md` as an archive, then run the full onboarding.
   Never delete or overwrite their history silently.
@@ -131,6 +133,10 @@ Show the tracks from `curriculum.json` with when each starts, and recommend:
   unless the learner opts out.
 - **Specialization** and **Stack electives** — on only if chosen.
 
+Every chosen track gets status `Do` in the Path, with its start from
+`curriculum.json` in the Starts column. Tracks run alongside the core: the
+tutor offers a track's sessions once its start has come, not after Phase 11.
+
 ## Step 4: Write VTA-LEARNING.md
 
 Create `VTA-LEARNING.md` in the current folder with exactly these sections:
@@ -159,7 +165,7 @@ Mine: (their choice; "same as reference" if default)
 |------|-------|--------|--------|
 (every phase 0–11, then every chosen track. Status is Skip, Review, Do or
 Done. Phases below the entry point are Skip, except Phase 0 is always Do;
-the entry point and above are Do.)
+the entry point and above are Do. Every chosen track is Do.)
 
 ## Progress log
 | Date | Lesson | Quiz | Shipped | Note |

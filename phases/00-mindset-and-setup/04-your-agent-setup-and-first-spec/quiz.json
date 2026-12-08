@@ -5,11 +5,11 @@
       "question": "You prompt an agent: 'Build me a booking app.' Who decides how double bookings are handled?",
       "options": [
         "You, because you asked for it",
-        "The agent, by guessing, since you never said",
         "The database, automatically",
-        "Nobody; booking apps don't have that problem"
+        "Nobody; booking apps don't have that problem",
+        "The agent, by guessing, since you never said"
       ],
-      "correct": 1,
+      "correct": 3,
       "explanation": "Anything you leave unsaid, the agent decides for you. A spec moves those decisions back to you."
     },
     {
@@ -17,11 +17,11 @@
       "question": "What belongs in CLAUDE.md (or AGENTS.md)?",
       "options": [
         "The full spec for every feature",
-        "Short standing rules the agent needs every session: stack, conventions, never-do items",
         "Your passwords and API keys",
+        "Short standing rules the agent needs every session: stack, conventions, never-do items",
         "A copy of every lesson in the course"
       ],
-      "correct": 1,
+      "correct": 2,
       "explanation": "Project rules are read on every turn, so they should be short and always relevant. Feature details go in specs."
     },
     {
@@ -40,12 +40,12 @@
       "stage": "check",
       "question": "In a spec, what is the 'out of scope' section for?",
       "options": [
-        "Listing features for the marketing page",
         "Naming things v1 will not include, so the agent doesn't build them",
+        "Listing features for the marketing page",
         "Listing bugs to fix later",
         "Describing the competition"
       ],
-      "correct": 1,
+      "correct": 0,
       "explanation": "Agents tend to add features they think are helpful. Writing down what's out keeps v1 small and finishable."
     },
     {
@@ -53,11 +53,11 @@
       "question": "The agent's plan includes a login system your spec put out of scope. What does that tell you?",
       "options": [
         "The spec is wrong and must include logins",
-        "Either the spec wasn't clear enough or the agent ignored it; fix whichever it is",
         "Agents always know better, so accept it",
-        "Nothing; plans don't matter"
+        "Nothing; plans don't matter",
+        "Either the spec wasn't clear enough or the agent ignored it; fix whichever it is"
       ],
-      "correct": 1,
+      "correct": 3,
       "explanation": "Every mismatch between plan and spec is information: tighten the spec or correct the agent. That's the spec-plan-check loop."
     },
     {
@@ -65,11 +65,11 @@
       "question": "Which split of work matches agentic engineering?",
       "options": [
         "The agent writes the spec; you write the code",
-        "You own the top-level decisions in the spec; the agent fills in code; you check it against the spec",
         "The agent does everything; you only deploy",
+        "You own the top-level decisions in the spec; the agent fills in code; you check it against the spec",
         "You write everything; the agent only reviews"
       ],
-      "correct": 1,
+      "correct": 2,
       "explanation": "You decide and verify; the agent implements. That's the working split for the rest of the course."
     }
   ]

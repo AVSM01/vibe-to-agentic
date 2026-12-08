@@ -47,3 +47,11 @@ export function validateCurriculum(c: unknown, fileExists: (p: string) => boolea
   }
   return errors;
 }
+
+/** Report lesson folders (repo-relative, like "phases/01-x/15-new") that no lesson in curriculum.json points to. */
+export function findUnregisteredLessons(lessonDirs: string[], c: Curriculum): string[] {
+  const registered = new Set(c.units.flatMap((u) => u.lessons ?? []).map((l) => l.path).filter(Boolean));
+  return lessonDirs
+    .filter((d) => !registered.has(d))
+    .map((d) => `${d}: lesson folder is not registered in curriculum.json (add a lesson entry with this path)`);
+}

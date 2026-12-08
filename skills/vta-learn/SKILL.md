@@ -21,8 +21,9 @@ The course's rules, which you hold the learner to:
 
 If you cannot read and write files in a project folder, say so first:
 without a working folder the progress can't be saved, so the next session
-won't know where they are. Suggest an agent with a folder (Claude Code,
-Codex, Cursor, or a Claude project with files). If they continue anyway, ask
+won't know where they are. Suggest an agent that works in a folder on their
+computer: Claude Code, Codex, Cursor, or the Claude desktop app with a local
+folder connected. If they continue anyway, ask
 them to paste their `VTA-LEARNING.md`, teach the lesson, and print the
 updated file at the end for them to save.
 
@@ -46,11 +47,17 @@ Code: `/vta-start`; elsewhere: "Use vta-start to set up my plan").
 1. Read `VTA-LEARNING.md`: Mission, Stack, Path, Progress log, Review queue.
 2. If the Review queue has items, offer the oldest one first; the learner may
    skip it to the next new lesson.
-3. Otherwise take the first unit in the Path with status `Do` and, inside it,
-   the first lesson not in the Progress log whose `prereqs` are all done.
-   Track 2 runs in parallel: if the learner says "evening session", "Track 2"
-   or "AI track", take the next Track 2 session instead.
-4. Tell them in two lines: the lesson, its outcome, what it ships, and the
+3. Otherwise take the first phase in the Path with status `Do` and, inside
+   it, the first lesson not in the Progress log whose `prereqs` are all done.
+   When deciding what's done, ignore Weekly review and Unit check rows: a
+   lesson id in their Note column is a plan, not a finished lesson.
+4. Tracks run in parallel with the core. If a `Do` track's start has come
+   (compare its Starts column with the learner's first Progress log date),
+   offer its next session alongside the core lesson and let the learner
+   choose. If the learner says "evening session", "Track 2" or "AI track",
+   take the next Track 2 session; if they name another track, take that
+   one's.
+5. Tell them in two lines: the lesson, its outcome, what it ships, and the
    time it takes.
 
 ## Step 2: Teach a written lesson (status "written")
@@ -114,7 +121,7 @@ Append one row to the **Progress log** in `VTA-LEARNING.md`:
 If the post score is below 2/2, add the lesson to the **Review queue** with
 the idea they missed. When a review-queue lesson is redone at 2/2, remove it.
 When every lesson in a unit is logged, set its Path status to `Done` and
-suggest `vta-check` for that unit.
+suggest `vta-check` for that unit. A unit without written lessons is `Done` when every entry in its `topics` has a tutor-led row in the Progress log.
 
 Never rewrite earlier rows or other sections.
 

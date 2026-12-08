@@ -16,12 +16,12 @@
       "stage": "check",
       "question": "What does await pause?",
       "options": [
-        "The whole page",
         "Only the current async function",
+        "The whole page",
         "All JavaScript on the page",
         "The network"
       ],
-      "correct": 1,
+      "correct": 0,
       "explanation": "The rest of the page keeps running. The function continues when the promise settles."
     },
     {
@@ -29,11 +29,11 @@
       "question": "Which three states should every data request design for?",
       "options": [
         "Start, middle, end",
-        "Loading, success, error",
         "Online, offline, slow",
-        "Get, post, delete"
+        "Get, post, delete",
+        "Loading, success, error"
       ],
-      "correct": 1,
+      "correct": 3,
       "explanation": "Users need to see waiting, results and what went wrong."
     },
     {
@@ -41,11 +41,11 @@
       "question": "Two independent requests are awaited one after another. How can you make it faster?",
       "options": [
         "Use var",
-        "Run them together with Promise.all",
         "Add setTimeout",
+        "Run them together with Promise.all",
         "Use innerHTML"
       ],
-      "correct": 1,
+      "correct": 2,
       "explanation": "Promise.all starts both at once, so you wait for the slower one instead of the sum."
     },
     {
@@ -64,12 +64,12 @@
       "stage": "post",
       "question": "Why can your page read files from raw.githubusercontent.com?",
       "options": [
-        "Because it's on the same domain",
         "Because that server allows cross-origin reads (CORS)",
+        "Because it's on the same domain",
         "Because GitHub is a CDN",
         "Because fetch ignores origins"
       ],
-      "correct": 1,
+      "correct": 0,
       "explanation": "Browsers block cross-origin reads unless the server sends permission headers. GitHub's raw server does."
     }
   ]

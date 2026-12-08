@@ -1,4 +1,4 @@
-import { test, expect } from "vitest";
+import { describe, it, test, expect } from "vitest";
 import { readFileSync } from "node:fs";
 import { validateCurriculum, type Curriculum } from "../scripts/lib/curriculum.js";
 
@@ -51,4 +51,20 @@ test("track 2 is an ordered route of at least 25 linked sessions", () => {
   expect(t2.lessons.length).toBeGreaterThanOrEqual(25);
   expect(t2.lessons.every((l) => l.status === "linked")).toBe(true);
   t2.lessons.forEach((l, i) => expect(l.id).toBe(`t2-s${String(i + 1).padStart(2, "0")}`));
+});
+
+import { findUnregisteredLessons } from "../scripts/lib/curriculum.js";
+describe("findUnregisteredLessons", () => {
+  const cur = { version: 1, referenceStack: "MERN + TypeScript", units: [{ id: "p01", kind: "phase", title: "t", topics: [], ships: "s", starts: "w", lessons: [
+    { id: "p01-l01", title: "a", outcome: "o", ships: "s", prereqs: [], minutes: 1, resources: [], status: "written", path: "phases/01-x/01-a" },
+  ] }] } as any;
+  it("reports a lesson folder that curriculum.json doesn't list", () => {
+    const errs = findUnregisteredLessons(["phases/01-x/01-a", "phases/01-x/15-new"], cur);
+    expect(errs).toHaveLength(1);
+    expect(errs[0]).toContain("phases/01-x/15-new");
+    expect(errs[0]).toContain("curriculum.json");
+  });
+  it("accepts folders that are all registered", () => {
+    expect(findUnregisteredLessons(["phases/01-x/01-a"], cur)).toEqual([]);
+  });
 });

@@ -16,12 +16,12 @@
       "stage": "check",
       "question": "In mobile-first CSS, what do your base styles (no media query) describe?",
       "options": [
-        "The desktop layout",
         "The phone layout",
+        "The desktop layout",
         "The print layout",
         "Nothing"
       ],
-      "correct": 1,
+      "correct": 0,
       "explanation": "Base styles are the small-screen layout; min-width queries enhance it."
     },
     {
@@ -29,11 +29,11 @@
       "question": "Why use min-width media queries when working mobile-first?",
       "options": [
         "They're faster",
-        "Each query adds to the layout as screens get bigger, so you rarely undo rules",
         "max-width doesn't exist",
-        "Browsers ignore max-width"
+        "Browsers ignore max-width",
+        "Each query adds to the layout as screens get bigger, so you rarely undo rules"
       ],
-      "correct": 1,
+      "correct": 3,
       "explanation": "min-width steps are additive, matching the mobile-first approach."
     },
     {
@@ -41,11 +41,11 @@
       "question": "Why set width and height attributes on <img>?",
       "options": [
         "To make images bigger",
-        "So the browser reserves space and the page doesn't jump while images load",
         "For SEO only",
+        "So the browser reserves space and the page doesn't jump while images load",
         "To disable lazy loading"
       ],
-      "correct": 1,
+      "correct": 2,
       "explanation": "Reserved space prevents layout shift, a key part of perceived speed."
     },
     {
@@ -64,12 +64,12 @@
       "stage": "post",
       "question": "An agent's pricing table scrolls sideways on a 360px phone. A good fix is to:",
       "options": [
-        "Tell users to rotate their phones",
         "Stack the plans as cards on small screens and show the table only when there's room",
+        "Tell users to rotate their phones",
         "Make the font 6px",
         "Remove the pricing"
       ],
-      "correct": 1,
+      "correct": 0,
       "explanation": "Restructure the content for small screens rather than squeezing a desktop layout."
     }
   ]

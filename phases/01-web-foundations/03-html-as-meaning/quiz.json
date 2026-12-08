@@ -16,12 +16,12 @@
       "stage": "check",
       "question": "When should you use <a href> instead of <button>?",
       "options": [
-        "When it looks like a link",
         "When clicking takes the user to another place",
+        "When it looks like a link",
         "Never; buttons are always better",
         "Only in footers"
       ],
-      "correct": 1,
+      "correct": 0,
       "explanation": "Links navigate; buttons perform actions. Choose by what happens, then style either way."
     },
     {
@@ -29,11 +29,11 @@
       "question": "How many <main> elements should a page normally have?",
       "options": [
         "None",
-        "One",
         "One per section",
-        "As many as you like"
+        "As many as you like",
+        "One"
       ],
-      "correct": 1,
+      "correct": 3,
       "explanation": "<main> marks the page's primary content. Assistive tech uses it to jump straight there."
     },
     {
@@ -41,11 +41,11 @@
       "question": "What does <meta name=\"viewport\" content=\"width=device-width, initial-scale=1\"> do?",
       "options": [
         "Adds SEO keywords",
-        "Tells phones to render at their real width instead of a zoomed-out desktop width",
         "Loads a font",
+        "Tells phones to render at their real width instead of a zoomed-out desktop width",
         "Makes the page load faster"
       ],
-      "correct": 1,
+      "correct": 2,
       "explanation": "Without it, phones pretend to be desktops and shrink the page, making text tiny."
     },
     {
@@ -64,12 +64,12 @@
       "stage": "post",
       "question": "Why does semantic HTML help when agents edit your pages later?",
       "options": [
-        "Agents can't read divs",
         "Clear structure tells any reader, human or agent, what each part is for",
+        "Agents can't read divs",
         "It makes files smaller",
         "It disables agent edits"
       ],
-      "correct": 1,
+      "correct": 0,
       "explanation": "Meaningful elements make the page's structure explicit, so later edits have something reliable to hold on to."
     }
   ]

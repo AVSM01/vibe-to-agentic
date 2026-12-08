@@ -42,7 +42,7 @@ stateDiagram-v2
 
 **CORS.** A page can only read responses from another origin if that server allows it. GitHub's raw file server (`raw.githubusercontent.com`) allows it, which is why the next build works.
 
-**Rendering untrusted HTML is dangerous.** Inserting HTML with `innerHTML` runs whatever it contains. Your own course files are trusted; content from users or other sites must be sanitised first (for example with DOMPurify). You'll go deeper on this in Phase 7.
+**Rendering untrusted HTML is dangerous.** `<script>` tags inserted with `innerHTML` don't run, but event-handler attributes do: `<img src=x onerror="...">` runs its code the moment the image fails to load. Your own course files are trusted; content from users or other sites must be sanitised first (for example with DOMPurify). You'll go deeper on this in Phase 7.
 
 ## Build it
 

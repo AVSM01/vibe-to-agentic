@@ -5,11 +5,11 @@
       "question": "What does DNS do?",
       "options": [
         "Encrypts your connection",
-        "Turns a domain name into an IP address",
         "Stores your website's files",
-        "Speeds up JavaScript"
+        "Speeds up JavaScript",
+        "Turns a domain name into an IP address"
       ],
-      "correct": 1,
+      "correct": 3,
       "explanation": "DNS is the internet's phone book: names in, addresses out."
     },
     {
@@ -29,23 +29,23 @@
       "question": "Which status code means 'you're not logged in'?",
       "options": [
         "200",
-        "301",
         "401",
+        "301",
         "500"
       ],
-      "correct": 2,
+      "correct": 1,
       "explanation": "401 means the request lacks valid authentication. 403 means you're known but not allowed."
     },
     {
       "stage": "check",
       "question": "A page shows 502 Bad Gateway. Where is the problem most likely?",
       "options": [
-        "In your CSS",
         "On the server side, between servers",
+        "In your CSS",
         "In the user's keyboard",
         "In DNS only"
       ],
-      "correct": 1,
+      "correct": 0,
       "explanation": "5xx codes mean the server side failed. 502 means one server got a bad answer from another behind it."
     },
     {
@@ -53,11 +53,11 @@
       "question": "You changed your domain's DNS records ten minutes ago and some people still see the old site. Why?",
       "options": [
         "The server is down",
-        "Other computers cached the old DNS answer and haven't refreshed yet",
         "HTTPS is broken",
-        "The browser doesn't support DNS"
+        "The browser doesn't support DNS",
+        "Other computers cached the old DNS answer and haven't refreshed yet"
       ],
-      "correct": 1,
+      "correct": 3,
       "explanation": "DNS answers are cached for a time. Until those caches expire, some users get the old address."
     },
     {
@@ -65,11 +65,11 @@
       "question": "Why can 40 small files load slower than 4 bigger ones of the same total size?",
       "options": [
         "Small files are corrupted",
-        "Each request has its own overhead and waiting time",
         "Browsers can only load 4 files",
+        "Each request has its own overhead and waiting time",
         "Big files compress better always"
       ],
-      "correct": 1,
+      "correct": 2,
       "explanation": "Every request costs round trips and setup. Fewer requests usually means a faster page."
     }
   ]
