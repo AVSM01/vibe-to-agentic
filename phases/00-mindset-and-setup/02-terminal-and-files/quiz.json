@@ -1,0 +1,76 @@
+{
+  "questions": [
+    {
+      "stage": "pre",
+      "question": "Why does a coding agent's work happen in the terminal?",
+      "options": [
+        "Terminals are faster than graphical apps at drawing windows",
+        "Commands are text, so an agent can type them, run them and read the results",
+        "Agents can't open files any other way on Windows",
+        "Terminals hide errors from the user"
+      ],
+      "correct": 1,
+      "explanation": "Agents work in text. The terminal lets them run programs and read the output, which is why you need to read those commands too."
+    },
+    {
+      "stage": "check",
+      "question": "You're in C:\\Users\\you\\Projects and run `cd ..`. Where are you now?",
+      "options": [
+        "C:\\",
+        "C:\\Users\\you",
+        "C:\\Users\\you\\Projects\\..",
+        "Nowhere; .. is not a valid folder"
+      ],
+      "correct": 1,
+      "explanation": "`..` means the parent folder. The parent of Projects is C:\\Users\\you."
+    },
+    {
+      "stage": "check",
+      "question": "What is the difference between an absolute and a relative path?",
+      "options": [
+        "Absolute paths are for files, relative paths are for folders",
+        "Absolute paths start from the root; relative paths start from your current folder",
+        "Relative paths only work on Mac",
+        "There is no difference; they are two names for the same thing"
+      ],
+      "correct": 1,
+      "explanation": "An absolute path works from anywhere. A relative path depends on where you are, which is why the same command can work in one folder and fail in another."
+    },
+    {
+      "stage": "check",
+      "question": "An agent suggests `rm -rf $BUILD_DIR/*`. What should you check first?",
+      "options": [
+        "Whether the command is fast",
+        "What $BUILD_DIR is set to, because if it's empty the command targets /*",
+        "Whether rm is installed",
+        "Nothing; agents only suggest safe commands"
+      ],
+      "correct": 1,
+      "explanation": "If the variable is empty, the path becomes /* and the command tries to delete everything it can. Always check what a destructive command will expand to."
+    },
+    {
+      "stage": "post",
+      "question": "You installed Node.js, but your open terminal still says `node: command not found`. Why?",
+      "options": [
+        "The installation failed",
+        "The terminal read its PATH when it started, before Node was added",
+        "Node only works in PowerShell",
+        "You need to restart the whole computer every time"
+      ],
+      "correct": 1,
+      "explanation": "Each terminal loads the PATH list when it opens. A new terminal picks up the newly installed program."
+    },
+    {
+      "stage": "post",
+      "question": "What three things does a typical terminal error message tell you?",
+      "options": [
+        "Your username, the date and the time",
+        "Which program complained, what it tried and why it failed",
+        "How to fix it, who wrote the program and its version",
+        "Nothing useful; errors should be ignored"
+      ],
+      "correct": 1,
+      "explanation": "Reading errors slowly — program, attempt, reason — is the start of debugging. It's also how you check what an agent ran into."
+    }
+  ]
+}

@@ -1,0 +1,76 @@
+{
+  "questions": [
+    {
+      "stage": "pre",
+      "question": "An agent changed many files and something broke. What does version control give you?",
+      "options": [
+        "Automatic bug fixes",
+        "An exact list of what changed, and a way to undo any of it",
+        "Faster code",
+        "A backup of your whole computer"
+      ],
+      "correct": 1,
+      "explanation": "Git records every change as snapshots. You can see exactly what the agent did and roll back the parts you don't want."
+    },
+    {
+      "stage": "check",
+      "question": "What is the difference between Git and GitHub?",
+      "options": [
+        "They are the same thing",
+        "Git tracks history on your computer; GitHub hosts copies of repos online",
+        "GitHub tracks history; Git is the website",
+        "Git is for teams, GitHub is for individuals"
+      ],
+      "correct": 1,
+      "explanation": "Git is the tool on your machine. GitHub is a hosting service for Git repos, used for backup, sharing and collaboration."
+    },
+    {
+      "stage": "check",
+      "question": "You ran `git add notes.md` but not `git commit`. Where is the change?",
+      "options": [
+        "In the commit history",
+        "On GitHub",
+        "In the staging area, waiting for the next commit",
+        "Deleted"
+      ],
+      "correct": 2,
+      "explanation": "`git add` stages a change. It joins history only when you commit."
+    },
+    {
+      "stage": "check",
+      "question": "Which command shows exactly which lines an agent changed before you commit?",
+      "options": [
+        "git log",
+        "git diff",
+        "git push",
+        "git init"
+      ],
+      "correct": 1,
+      "explanation": "`git diff` shows the line-by-line changes in your working folder. It's your main tool for reviewing agent output."
+    },
+    {
+      "stage": "post",
+      "question": "Why try an agent's risky change on a branch?",
+      "options": [
+        "Branches make code run faster",
+        "If it fails you can throw the branch away and main stays untouched",
+        "GitHub only accepts code from branches",
+        "Branches stop agents from making mistakes"
+      ],
+      "correct": 1,
+      "explanation": "A branch isolates an experiment. Merge it if it works, delete it if it doesn't, and main stays safe either way."
+    },
+    {
+      "stage": "post",
+      "question": "You already pushed a bad commit. Which undo is safe for others who pulled it?",
+      "options": [
+        "git reset --hard, then force-push",
+        "git revert, which adds a new commit undoing the bad one",
+        "Delete the repo and create a new one",
+        "Edit the files back by hand without committing"
+      ],
+      "correct": 1,
+      "explanation": "`git revert` keeps history intact and adds an undo commit. Rewriting pushed history with reset and force-push breaks other people's copies."
+    }
+  ]
+}

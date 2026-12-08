@@ -1,0 +1,76 @@
+{
+  "questions": [
+    {
+      "stage": "pre",
+      "question": "An AI built you an app and it runs on your laptop. What does that prove?",
+      "options": [
+        "That the app is ready for real users",
+        "That it works for the cases you tried, and little else",
+        "That the code has no security problems",
+        "That the agent understood your business correctly"
+      ],
+      "correct": 1,
+      "explanation": "Running once proves it works for the inputs you tried. Real users bring other devices, other data and mistakes you didn't imagine. That gap is what this course closes."
+    },
+    {
+      "stage": "check",
+      "question": "Which job stays yours when you work with a coding agent?",
+      "options": [
+        "Remembering the exact names of library functions",
+        "Typing boilerplate code",
+        "Deciding what should exist and verifying what the agent produced",
+        "Trying out many syntax variations quickly"
+      ],
+      "correct": 2,
+      "explanation": "Agents are great at recall and typing. Deciding what to build, owning the design and checking the result are the human side of agentic engineering."
+    },
+    {
+      "stage": "check",
+      "question": "What does 'you can hand off the typing, not the understanding' mean in practice?",
+      "options": [
+        "You should memorize all syntax before using an agent",
+        "You can skip learning how code works as long as it runs",
+        "You don't need exact API names, but you must know what the code does to your data",
+        "You should never let an agent write code"
+      ],
+      "correct": 2,
+      "explanation": "Exact syntax is cheap to look up. Knowing what the code does is what lets you catch a confident mistake."
+    },
+    {
+      "stage": "check",
+      "question": "Why is matching customers by email address a risky choice an agent might make?",
+      "options": [
+        "Email addresses are too long to store",
+        "The same person can use different emails, and emails can change",
+        "Databases can't search text fields",
+        "Email matching is illegal in India"
+      ],
+      "correct": 1,
+      "explanation": "Emails are not stable identifiers. A safer design matches on an ID your system controls. It's the kind of assumption an agent makes without telling you."
+    },
+    {
+      "stage": "post",
+      "question": "Vibe coding raises the floor. What does agentic engineering raise?",
+      "options": [
+        "The number of tools you use",
+        "The ceiling: quality that holds up, at speed",
+        "The amount of code you type yourself",
+        "The cost of building software"
+      ],
+      "correct": 1,
+      "explanation": "Vibe coding lets anyone build something. Agentic engineering keeps the professional quality bar while still moving fast."
+    },
+    {
+      "stage": "post",
+      "question": "An agent fixes a bug by changing six files, and two new bugs appear. What's the agentic engineer's next move?",
+      "options": [
+        "Ask the agent to try again until everything passes",
+        "Delete the project and start over",
+        "Find which change caused which effect, then fix the cause",
+        "Ship it and fix the new bugs later"
+      ],
+      "correct": 2,
+      "explanation": "Re-rolling hides the cause. Tracing what changed and why is how you keep a system working — and why version control (lesson 3) matters."
+    }
+  ]
+}
