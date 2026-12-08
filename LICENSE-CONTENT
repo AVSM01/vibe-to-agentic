@@ -1,0 +1,16 @@
+Lesson content license
+
+The lesson text, quizzes, templates and reference menus in this repository
+(everything under phases/, tracks/, templates/ and reference/, plus
+curriculum.json) are licensed under the Creative Commons Attribution 4.0
+International License (CC BY 4.0).
+
+You may share and adapt this material for any purpose, including
+commercially, as long as you give appropriate credit, link to the license,
+and indicate if changes were made.
+
+Credit line: "Vibe to Agentic by Shaktidev01, CC BY 4.0"
+License text: https://creativecommons.org/licenses/by/4.0/legalcode
+
+Code in this repository (scripts/, tests/, skills/, site/) is under the MIT
+License in LICENSE.

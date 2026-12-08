@@ -1,0 +1,23 @@
+{
+  "name": "vibe-to-agentic",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "A course I'm taking in public, with an AI tutor: vibe coder to agentic fullstack engineer.",
+  "license": "MIT",
+  "scripts": {
+    "test": "vitest run",
+    "check": "tsx scripts/check.ts",
+    "check:links": "tsx scripts/check-links.ts"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.11",
+    "tsx": "^4.23.15",
+    "typescript": "^7.0.2",
+    "vitest": "^5.1.2",
+    "yaml": "^2.9.1"
+  }
+}
