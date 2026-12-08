@@ -63,3 +63,24 @@ describe("vta-learn contract", () => {
     expect(read("vta-learn")).toMatch(/(no|without a) working folder[^.]*can(no|')t be saved/i);
   });
 });
+
+describe("vta-check contract", () => {
+  it("runs a 10-question quiz for a phase or track and queues weak lessons", () => {
+    const md = read("vta-check");
+    expect(md).toMatch(/phase/i);
+    expect(md).toMatch(/track/i);
+    expect(md).toContain("10 questions");
+    expect(md).toContain("Review queue");
+  });
+});
+
+describe("vta-review contract", () => {
+  it("grades the week, names one fix and plans next week in VTA-LEARNING.md", () => {
+    const md = read("vta-review");
+    expect(md).toMatch(/week/i);
+    expect(md).toMatch(/grade/i);
+    expect(md).toMatch(/one thing to fix/i);
+    expect(md).toMatch(/next week/i);
+    expect(md).toContain("VTA-LEARNING.md");
+  });
+});
