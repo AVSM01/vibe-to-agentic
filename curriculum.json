@@ -1,0 +1,1492 @@
+{
+  "version": 1,
+  "referenceStack": "MERN + TypeScript",
+  "units": [
+    {
+      "id": "p00",
+      "kind": "phase",
+      "number": 0,
+      "title": "Mindset and setup",
+      "topics": [
+        "vibe coding vs agentic engineering",
+        "terminal",
+        "Git and GitHub",
+        "coding agent setup",
+        "first spec",
+        "Day 1 post"
+      ],
+      "ships": "Course repo and Day 1 post",
+      "starts": "Week 1",
+      "lessons": [
+        {
+          "id": "p00-l01",
+          "title": "Vibe coding vs agentic engineering",
+          "outcome": "Explain the difference between raising the floor and keeping the quality bar, and what stays your job when agents write the code.",
+          "ships": "Your 'why I'm doing this' note and Day 1 post draft",
+          "prereqs": [],
+          "minutes": 45,
+          "resources": [
+            {
+              "title": "Karpathy on agentic engineering (X)",
+              "url": "https://x.com/karpathy"
+            }
+          ],
+          "status": "written",
+          "path": "phases/00-mindset-and-setup/01-vibe-coding-vs-agentic-engineering"
+        },
+        {
+          "id": "p00-l02",
+          "title": "Terminal and files",
+          "outcome": "Move around your computer, create and inspect files, and run programs from a terminal without fear.",
+          "ships": "A working project folder made entirely from the terminal",
+          "prereqs": [
+            "p00-l01"
+          ],
+          "minutes": 60,
+          "resources": [
+            {
+              "title": "MDN: Command line crash course",
+              "url": "https://developer.mozilla.org/en-US/docs/Learn_web_development/Getting_started/Environment_setup/Command_line"
+            }
+          ],
+          "status": "written",
+          "path": "phases/00-mindset-and-setup/02-terminal-and-files"
+        },
+        {
+          "id": "p00-l03",
+          "title": "Git and GitHub",
+          "outcome": "Explain what a commit, a branch and a remote are, and why version control protects you when agents edit your code.",
+          "ships": "The public vibe-to-agentic repo (or your own course repo) on GitHub",
+          "prereqs": [
+            "p00-l02"
+          ],
+          "minutes": 75,
+          "resources": [
+            {
+              "title": "Pro Git book (free)",
+              "url": "https://git-scm.com/book/en/v2"
+            },
+            {
+              "title": "GitHub Skills",
+              "url": "https://skills.github.com"
+            }
+          ],
+          "status": "written",
+          "path": "phases/00-mindset-and-setup/03-git-and-github"
+        },
+        {
+          "id": "p00-l04",
+          "title": "Your agent setup and your first spec",
+          "outcome": "Set up a coding agent with project rules, and write a one-page spec before any code exists.",
+          "ships": "Your first spec (templates/prd.md) and your Day 1 post",
+          "prereqs": [
+            "p00-l03"
+          ],
+          "minutes": 90,
+          "resources": [
+            {
+              "title": "Claude Code docs",
+              "url": "https://docs.claude.com/en/docs/claude-code/overview"
+            }
+          ],
+          "status": "written",
+          "path": "phases/00-mindset-and-setup/04-your-agent-setup-and-first-spec"
+        }
+      ]
+    },
+    {
+      "id": "p01",
+      "kind": "phase",
+      "number": 1,
+      "title": "How computers and the web work, plus taste",
+      "topics": [
+        "how a computer runs code",
+        "DNS, TCP, HTTP",
+        "semantic HTML",
+        "CSS box model, cascade",
+        "flexbox",
+        "grid",
+        "responsive",
+        "accessibility",
+        "taste",
+        "JavaScript and the DOM",
+        "event loop",
+        "TypeScript basics",
+        "fetch and async",
+        "deploying"
+      ],
+      "ships": "Site v1",
+      "starts": "Months 1–2",
+      "lessons": [
+        {
+          "id": "p01-l01",
+          "title": "How a computer runs code",
+          "outcome": "Describe what CPU, memory and storage do when a program runs, and why that explains 'slow' and 'out of memory'.",
+          "ships": "A one-paragraph explanation in your own words, in your notes",
+          "prereqs": [
+            "p00-l04"
+          ],
+          "minutes": 45,
+          "resources": [
+            {
+              "title": "Crash Course Computer Science (YouTube)",
+              "url": "https://www.youtube.com/playlist?list=PL8dPuuaLjXtNlUrzyH5r6jN9ulIgZBpdo"
+            }
+          ],
+          "status": "written",
+          "path": "phases/01-web-foundations/01-how-a-computer-runs-code"
+        },
+        {
+          "id": "p01-l02",
+          "title": "How the internet works",
+          "outcome": "Trace what happens between typing a URL and seeing a page: DNS, TCP, HTTP request and response.",
+          "ships": "A traced request saved from your browser's Network tab",
+          "prereqs": [
+            "p01-l01"
+          ],
+          "minutes": 60,
+          "resources": [
+            {
+              "title": "MDN: How the web works",
+              "url": "https://developer.mozilla.org/en-US/docs/Learn_web_development/Getting_started/Web_standards/How_the_web_works"
+            },
+            {
+              "title": "MDN: An overview of HTTP",
+              "url": "https://developer.mozilla.org/en-US/docs/Web/HTTP/Guides/Overview"
+            }
+          ],
+          "status": "written",
+          "path": "phases/01-web-foundations/02-how-the-internet-works"
+        },
+        {
+          "id": "p01-l03",
+          "title": "HTML as meaning",
+          "outcome": "Choose HTML elements by what content is, not how it looks, and explain who relies on that.",
+          "ships": "Home and lesson page skeletons for site v1",
+          "prereqs": [
+            "p01-l02"
+          ],
+          "minutes": 60,
+          "resources": [
+            {
+              "title": "MDN: HTML basics",
+              "url": "https://developer.mozilla.org/en-US/docs/Learn_web_development/Getting_started/Your_first_website/Creating_the_content"
+            },
+            {
+              "title": "MDN: Semantics",
+              "url": "https://developer.mozilla.org/en-US/docs/Glossary/Semantics"
+            }
+          ],
+          "status": "written",
+          "path": "phases/01-web-foundations/03-html-as-meaning"
+        },
+        {
+          "id": "p01-l04",
+          "title": "The CSS box model and cascade",
+          "outcome": "Predict an element's size and which rule wins when several rules apply.",
+          "ships": "A base stylesheet for site v1",
+          "prereqs": [
+            "p01-l03"
+          ],
+          "minutes": 60,
+          "resources": [
+            {
+              "title": "MDN: The box model",
+              "url": "https://developer.mozilla.org/en-US/docs/Learn_web_development/Core/Styling_basics/Box_model"
+            },
+            {
+              "title": "MDN: Cascade, specificity and inheritance",
+              "url": "https://developer.mozilla.org/en-US/docs/Learn_web_development/Core/Styling_basics/Handling_conflicts"
+            }
+          ],
+          "status": "written",
+          "path": "phases/01-web-foundations/04-css-box-model-and-cascade"
+        },
+        {
+          "id": "p01-l05",
+          "title": "Flexbox",
+          "outcome": "Lay out items in one direction and explain how flex distributes free space.",
+          "ships": "The site header and lesson navigation",
+          "prereqs": [
+            "p01-l04"
+          ],
+          "minutes": 60,
+          "resources": [
+            {
+              "title": "MDN: Flexbox",
+              "url": "https://developer.mozilla.org/en-US/docs/Learn_web_development/Core/CSS_layout/Flexbox"
+            },
+            {
+              "title": "Kevin Powell (YouTube)",
+              "url": "https://www.youtube.com/@KevinPowell"
+            }
+          ],
+          "status": "written",
+          "path": "phases/01-web-foundations/05-flexbox"
+        },
+        {
+          "id": "p01-l06",
+          "title": "Grid",
+          "outcome": "Lay out a page in two dimensions and choose between grid and flex.",
+          "ships": "The lesson page layout: content plus sidebar",
+          "prereqs": [
+            "p01-l05"
+          ],
+          "minutes": 60,
+          "resources": [
+            {
+              "title": "MDN: Grids",
+              "url": "https://developer.mozilla.org/en-US/docs/Learn_web_development/Core/CSS_layout/Grids"
+            }
+          ],
+          "status": "written",
+          "path": "phases/01-web-foundations/06-grid"
+        },
+        {
+          "id": "p01-l07",
+          "title": "Responsive, mobile-first design",
+          "outcome": "Make one page work from a 360px phone to a desktop, starting from the phone.",
+          "ships": "Site v1 working on your phone",
+          "prereqs": [
+            "p01-l06"
+          ],
+          "minutes": 60,
+          "resources": [
+            {
+              "title": "web.dev: Learn Responsive Design",
+              "url": "https://web.dev/learn/design"
+            }
+          ],
+          "status": "written",
+          "path": "phases/01-web-foundations/07-responsive-mobile-first"
+        },
+        {
+          "id": "p01-l08",
+          "title": "Accessibility basics",
+          "outcome": "Use a page with only a keyboard and a screen reader, and fix what blocks people.",
+          "ships": "Site v1 passing a keyboard-only walkthrough",
+          "prereqs": [
+            "p01-l07"
+          ],
+          "minutes": 60,
+          "resources": [
+            {
+              "title": "web.dev: Learn Accessibility",
+              "url": "https://web.dev/learn/accessibility"
+            },
+            {
+              "title": "WCAG at a glance",
+              "url": "https://www.w3.org/WAI/standards-guidelines/wcag/glance/"
+            }
+          ],
+          "status": "written",
+          "path": "phases/01-web-foundations/08-accessibility-basics"
+        },
+        {
+          "id": "p01-l09",
+          "title": "Taste: why some products feel premium",
+          "outcome": "Name the specific decisions (spacing, type, contrast, motion, copy) that make a product feel crafted, and apply three of them.",
+          "ships": "A before/after of site v1 and a post about it",
+          "prereqs": [
+            "p01-l08"
+          ],
+          "minutes": 60,
+          "resources": [
+            {
+              "title": "Refactoring UI (book)",
+              "url": "https://www.refactoringui.com"
+            },
+            {
+              "title": "Linear",
+              "url": "https://linear.app"
+            },
+            {
+              "title": "Stripe",
+              "url": "https://stripe.com"
+            }
+          ],
+          "status": "written",
+          "path": "phases/01-web-foundations/09-taste"
+        },
+        {
+          "id": "p01-l10",
+          "title": "JavaScript values, functions and the DOM",
+          "outcome": "Explain values, references and functions, and change a page from code through the DOM.",
+          "ships": "A dark-mode toggle on site v1",
+          "prereqs": [
+            "p01-l09"
+          ],
+          "minutes": 75,
+          "resources": [
+            {
+              "title": "javascript.info: The JavaScript language",
+              "url": "https://javascript.info/first-steps"
+            },
+            {
+              "title": "MDN: Manipulating documents",
+              "url": "https://developer.mozilla.org/en-US/docs/Learn_web_development/Core/Scripting/DOM_scripting"
+            }
+          ],
+          "status": "written",
+          "path": "phases/01-web-foundations/10-javascript-values-functions-dom"
+        },
+        {
+          "id": "p01-l11",
+          "title": "Events and the event loop",
+          "outcome": "Explain why JavaScript never blocks the page while waiting, and predict the order code runs in.",
+          "ships": "Keyboard shortcuts for lesson navigation",
+          "prereqs": [
+            "p01-l10"
+          ],
+          "minutes": 75,
+          "resources": [
+            {
+              "title": "javascript.info: Event loop",
+              "url": "https://javascript.info/event-loop"
+            },
+            {
+              "title": "MDN: Introducing events",
+              "url": "https://developer.mozilla.org/en-US/docs/Learn_web_development/Core/Scripting/Events"
+            }
+          ],
+          "status": "written",
+          "path": "phases/01-web-foundations/11-events-and-the-event-loop"
+        },
+        {
+          "id": "p01-l12",
+          "title": "From JavaScript to TypeScript",
+          "outcome": "Explain what types catch before the code runs, and convert site v1's scripts to TypeScript.",
+          "ships": "Site v1 scripts in TypeScript, compiled with tsc",
+          "prereqs": [
+            "p01-l11"
+          ],
+          "minutes": 75,
+          "resources": [
+            {
+              "title": "TypeScript handbook",
+              "url": "https://www.typescriptlang.org/docs/handbook/intro.html"
+            },
+            {
+              "title": "TypeScript for JavaScript programmers",
+              "url": "https://www.typescriptlang.org/docs/handbook/typescript-in-5-minutes.html"
+            }
+          ],
+          "status": "written",
+          "path": "phases/01-web-foundations/12-from-javascript-to-typescript"
+        },
+        {
+          "id": "p01-l13",
+          "title": "Fetch and async: loading lessons into the page",
+          "outcome": "Explain promises and async/await, and load lesson.md files into the page with fetch.",
+          "ships": "Site v1 rendering lessons from the repo's markdown",
+          "prereqs": [
+            "p01-l12"
+          ],
+          "minutes": 90,
+          "resources": [
+            {
+              "title": "javascript.info: Promises, async/await",
+              "url": "https://javascript.info/async"
+            },
+            {
+              "title": "MDN: Using the Fetch API",
+              "url": "https://developer.mozilla.org/en-US/docs/Web/API/Fetch_API/Using_Fetch"
+            }
+          ],
+          "status": "written",
+          "path": "phases/01-web-foundations/13-fetch-and-async"
+        },
+        {
+          "id": "p01-l14",
+          "title": "Ship site v1",
+          "outcome": "Deploy a site, connect it to Git so every push redeploys, and announce it.",
+          "ships": "Site v1 live on Vercel and your first launch post",
+          "prereqs": [
+            "p01-l13"
+          ],
+          "minutes": 60,
+          "resources": [
+            {
+              "title": "Vercel docs: Deploying Git repositories",
+              "url": "https://vercel.com/docs/git"
+            }
+          ],
+          "status": "written",
+          "path": "phases/01-web-foundations/14-ship-site-v1"
+        }
+      ]
+    },
+    {
+      "id": "p02",
+      "kind": "phase",
+      "number": 2,
+      "title": "Frontend engineering",
+      "topics": [
+        "TypeScript in depth",
+        "React: components, state, re-renders",
+        "Next.js: routing, server vs client rendering",
+        "Tailwind and shadcn/ui",
+        "TanStack Query: server state",
+        "performance and Core Web Vitals",
+        "SEO"
+      ],
+      "ships": "Site v2 in Next.js on Vercel",
+      "starts": "Months 2–4",
+      "lessons": []
+    },
+    {
+      "id": "p03",
+      "kind": "phase",
+      "number": 3,
+      "title": "Motion, interaction and 3D",
+      "topics": [
+        "Framer Motion",
+        "GSAP and ScrollTrigger",
+        "page and view transitions",
+        "flows and diagrams: Mermaid, D3, React Flow",
+        "Three.js and React Three Fiber",
+        "motion performance",
+        "reduced motion"
+      ],
+      "ships": "Site v3: animated lessons, interactive diagrams, a 3D hero",
+      "starts": "Months 3–4",
+      "lessons": []
+    },
+    {
+      "id": "p04",
+      "kind": "phase",
+      "number": 4,
+      "title": "Agentic development workflow",
+      "topics": [
+        "the Core Four: context, model, prompt, tools",
+        "context engineering",
+        "skills",
+        "using MCP servers",
+        "subagents",
+        "git worktrees",
+        "in-loop vs out-loop work",
+        "reviewing agent code and spotting bloat",
+        "debugging as a method"
+      ],
+      "ships": "Your own agent setup and skills",
+      "starts": "Month 4",
+      "lessons": []
+    },
+    {
+      "id": "p05",
+      "kind": "phase",
+      "number": 5,
+      "title": "Backend with MERN",
+      "topics": [
+        "Node.js and the runtime",
+        "Express with TypeScript",
+        "REST design and status codes",
+        "OpenAPI docs",
+        "data modeling: MongoDB documents",
+        "SQL and Postgres",
+        "indexes and query plans",
+        "Redis basics",
+        "auth from first principles: sessions and JWTs",
+        "first system design ideas"
+      ],
+      "ships": "Platform API: users, progress, content",
+      "starts": "Months 4–6",
+      "lessons": []
+    },
+    {
+      "id": "p06",
+      "kind": "phase",
+      "number": 6,
+      "title": "Spec-first full stack and launch",
+      "topics": [
+        "PRD first",
+        "should this app exist?",
+        "vertical slices",
+        "UPI and Razorpay",
+        "WhatsApp and SMS",
+        "email",
+        "file uploads",
+        "real-time with WebSockets",
+        "background jobs, queues, cron",
+        "webhooks",
+        "n8n",
+        "Telugu and Hindi (i18n)",
+        "DPDP Act and privacy",
+        "analytics",
+        "domains and DNS",
+        "communication: docs and demos"
+      ],
+      "ships": "Platform live as a SaaS with real learners; your own business app live",
+      "starts": "Months 6–7",
+      "lessons": []
+    },
+    {
+      "id": "p07",
+      "kind": "phase",
+      "number": 7,
+      "title": "Quality bar",
+      "topics": [
+        "unit, integration and end-to-end tests",
+        "OWASP Top 10",
+        "code review",
+        "red-team your app with agents"
+      ],
+      "ships": "A security audit of your own app",
+      "starts": "Months 7–8",
+      "lessons": []
+    },
+    {
+      "id": "p08",
+      "kind": "phase",
+      "number": 8,
+      "title": "LLM layer and generative UI",
+      "topics": [
+        "tokens and context windows",
+        "streaming",
+        "tool calling and structured output",
+        "embeddings and RAG with Atlas Vector Search",
+        "generative UI: AI-streamed React components",
+        "evals",
+        "LLM cost: tokens, semantic caching, model choice",
+        "local models with Ollama",
+        "jagged intelligence: trust, verify, override"
+      ],
+      "ships": "'Ask the course' tutor on the platform; PDF extractor exercise",
+      "starts": "Months 8–9",
+      "lessons": []
+    },
+    {
+      "id": "p09",
+      "kind": "phase",
+      "number": 9,
+      "title": "Agentic core and agent-native infrastructure",
+      "topics": [
+        "the reason-act-observe loop",
+        "agent memory",
+        "building MCP servers",
+        "LangGraph",
+        "Langfuse tracing",
+        "agent security: prompt injection, tool permissions, data leaks",
+        "agent-native docs: llms.txt",
+        "onboarding as 'the text you paste to your agent'"
+      ],
+      "ships": "A platform agent that takes actions",
+      "starts": "Months 9–10",
+      "lessons": []
+    },
+    {
+      "id": "p10",
+      "kind": "phase",
+      "number": 10,
+      "title": "Production and DevOps core",
+      "topics": [
+        "Docker",
+        "CI/CD with GitHub Actions",
+        "monitoring and alerts",
+        "rate limiting",
+        "secrets management",
+        "zero-downtime deploys"
+      ],
+      "ships": "Zero-downtime deploys with monitoring",
+      "starts": "Months 10–11",
+      "lessons": []
+    },
+    {
+      "id": "p11",
+      "kind": "phase",
+      "number": 11,
+      "title": "Harness engineering",
+      "topics": [
+        "tools, context, permissions, hooks",
+        "evals and traces",
+        "harness security",
+        "orchestrator agents",
+        "out-loop agents that work while you sleep",
+        "private benchmarks"
+      ],
+      "ships": "Your own agent harness: the vta-learn tutor rebuilt as one",
+      "starts": "Months 11–12",
+      "lessons": []
+    },
+    {
+      "id": "python",
+      "kind": "track",
+      "title": "Python",
+      "topics": [
+        "syntax by reading, not memorizing",
+        "data structures",
+        "functions and modules",
+        "virtual environments",
+        "notebooks"
+      ],
+      "ships": "Enough Python for Track 2 and AI tools",
+      "starts": "Month 1, evenings",
+      "lessons": []
+    },
+    {
+      "id": "track-2-ai",
+      "kind": "track",
+      "title": "Track 2: how AI works",
+      "topics": [
+        "AI Engineering from Scratch lessons",
+        "Karpathy's Neural Networks: Zero to Hero",
+        "merges with Phase 8 at month 8"
+      ],
+      "ships": "Understanding of what runs inside the models you build with",
+      "starts": "Month 1, evenings, ongoing",
+      "lessons": [
+        {
+          "id": "t2-s01",
+          "title": "Python for AI engineering",
+          "outcome": "Month 1 of Track 2: understand python for ai engineering well enough to explain it and run it.",
+          "ships": "Notes and a working notebook in your Track 2 folder",
+          "prereqs": [],
+          "minutes": 90,
+          "resources": [],
+          "status": "linked",
+          "source": {
+            "kind": "aie",
+            "ref": "phases/00-setup-and-tooling/13-python-for-ai-engineering",
+            "url": "https://github.com/rohitg00/ai-engineering-from-scratch/tree/main/phases/00-setup-and-tooling/13-python-for-ai-engineering"
+          }
+        },
+        {
+          "id": "t2-s02",
+          "title": "Python environments",
+          "outcome": "Month 1 of Track 2: understand python environments well enough to explain it and run it.",
+          "ships": "Notes and a working notebook in your Track 2 folder",
+          "prereqs": [
+            "t2-s01"
+          ],
+          "minutes": 45,
+          "resources": [],
+          "status": "linked",
+          "source": {
+            "kind": "aie",
+            "ref": "phases/00-setup-and-tooling/06-python-environments",
+            "url": "https://github.com/rohitg00/ai-engineering-from-scratch/tree/main/phases/00-setup-and-tooling/06-python-environments"
+          }
+        },
+        {
+          "id": "t2-s03",
+          "title": "Jupyter notebooks",
+          "outcome": "Month 1 of Track 2: understand jupyter notebooks well enough to explain it and run it.",
+          "ships": "Notes and a working notebook in your Track 2 folder",
+          "prereqs": [
+            "t2-s02"
+          ],
+          "minutes": 45,
+          "resources": [],
+          "status": "linked",
+          "source": {
+            "kind": "aie",
+            "ref": "phases/00-setup-and-tooling/05-jupyter-notebooks",
+            "url": "https://github.com/rohitg00/ai-engineering-from-scratch/tree/main/phases/00-setup-and-tooling/05-jupyter-notebooks"
+          }
+        },
+        {
+          "id": "t2-s04",
+          "title": "Vectors and matrices",
+          "outcome": "Month 1 of Track 2: understand vectors and matrices well enough to explain it and run it.",
+          "ships": "Notes and a working notebook in your Track 2 folder",
+          "prereqs": [
+            "t2-s03"
+          ],
+          "minutes": 60,
+          "resources": [],
+          "status": "linked",
+          "source": {
+            "kind": "aie",
+            "ref": "phases/01-math-foundations/02-vectors-matrices-operations",
+            "url": "https://github.com/rohitg00/ai-engineering-from-scratch/tree/main/phases/01-math-foundations/02-vectors-matrices-operations"
+          }
+        },
+        {
+          "id": "t2-s05",
+          "title": "Calculus for ML",
+          "outcome": "Month 1 of Track 2: understand calculus for ml well enough to explain it and run it.",
+          "ships": "Notes and a working notebook in your Track 2 folder",
+          "prereqs": [
+            "t2-s04"
+          ],
+          "minutes": 60,
+          "resources": [],
+          "status": "linked",
+          "source": {
+            "kind": "aie",
+            "ref": "phases/01-math-foundations/04-calculus-for-ml",
+            "url": "https://github.com/rohitg00/ai-engineering-from-scratch/tree/main/phases/01-math-foundations/04-calculus-for-ml"
+          }
+        },
+        {
+          "id": "t2-s06",
+          "title": "The chain rule and autodiff",
+          "outcome": "Month 1 of Track 2: understand the chain rule and autodiff well enough to explain it and run it.",
+          "ships": "Notes and a working notebook in your Track 2 folder",
+          "prereqs": [
+            "t2-s05"
+          ],
+          "minutes": 60,
+          "resources": [],
+          "status": "linked",
+          "source": {
+            "kind": "aie",
+            "ref": "phases/01-math-foundations/05-chain-rule-and-autodiff",
+            "url": "https://github.com/rohitg00/ai-engineering-from-scratch/tree/main/phases/01-math-foundations/05-chain-rule-and-autodiff"
+          }
+        },
+        {
+          "id": "t2-s07",
+          "title": "Probability and distributions",
+          "outcome": "Month 1 of Track 2: understand probability and distributions well enough to explain it and run it.",
+          "ships": "Notes and a working notebook in your Track 2 folder",
+          "prereqs": [
+            "t2-s06"
+          ],
+          "minutes": 60,
+          "resources": [],
+          "status": "linked",
+          "source": {
+            "kind": "aie",
+            "ref": "phases/01-math-foundations/06-probability-and-distributions",
+            "url": "https://github.com/rohitg00/ai-engineering-from-scratch/tree/main/phases/01-math-foundations/06-probability-and-distributions"
+          }
+        },
+        {
+          "id": "t2-s08",
+          "title": "Optimization",
+          "outcome": "Month 1 of Track 2: understand optimization well enough to explain it and run it.",
+          "ships": "Notes and a working notebook in your Track 2 folder",
+          "prereqs": [
+            "t2-s07"
+          ],
+          "minutes": 60,
+          "resources": [],
+          "status": "linked",
+          "source": {
+            "kind": "aie",
+            "ref": "phases/01-math-foundations/08-optimization",
+            "url": "https://github.com/rohitg00/ai-engineering-from-scratch/tree/main/phases/01-math-foundations/08-optimization"
+          }
+        },
+        {
+          "id": "t2-s09",
+          "title": "Zero to Hero: micrograd",
+          "outcome": "Month 2 of Track 2: understand micrograd well enough to explain it and run it.",
+          "ships": "Notes and a working notebook in your Track 2 folder",
+          "prereqs": [
+            "t2-s08"
+          ],
+          "minutes": 300,
+          "resources": [],
+          "status": "linked",
+          "source": {
+            "kind": "video",
+            "ref": "VMj-3S1tku0",
+            "url": "https://www.youtube.com/watch?v=VMj-3S1tku0"
+          }
+        },
+        {
+          "id": "t2-s10",
+          "title": "The perceptron",
+          "outcome": "Month 2 of Track 2: understand the perceptron well enough to explain it and run it.",
+          "ships": "Notes and a working notebook in your Track 2 folder",
+          "prereqs": [
+            "t2-s09"
+          ],
+          "minutes": 45,
+          "resources": [],
+          "status": "linked",
+          "source": {
+            "kind": "aie",
+            "ref": "phases/03-deep-learning-core/01-the-perceptron",
+            "url": "https://github.com/rohitg00/ai-engineering-from-scratch/tree/main/phases/03-deep-learning-core/01-the-perceptron"
+          }
+        },
+        {
+          "id": "t2-s11",
+          "title": "Multi-layer networks",
+          "outcome": "Month 2 of Track 2: understand multi-layer networks well enough to explain it and run it.",
+          "ships": "Notes and a working notebook in your Track 2 folder",
+          "prereqs": [
+            "t2-s10"
+          ],
+          "minutes": 60,
+          "resources": [],
+          "status": "linked",
+          "source": {
+            "kind": "aie",
+            "ref": "phases/03-deep-learning-core/02-multi-layer-networks",
+            "url": "https://github.com/rohitg00/ai-engineering-from-scratch/tree/main/phases/03-deep-learning-core/02-multi-layer-networks"
+          }
+        },
+        {
+          "id": "t2-s12",
+          "title": "Backpropagation",
+          "outcome": "Month 2 of Track 2: understand backpropagation well enough to explain it and run it.",
+          "ships": "Notes and a working notebook in your Track 2 folder",
+          "prereqs": [
+            "t2-s11"
+          ],
+          "minutes": 60,
+          "resources": [],
+          "status": "linked",
+          "source": {
+            "kind": "aie",
+            "ref": "phases/03-deep-learning-core/03-backpropagation",
+            "url": "https://github.com/rohitg00/ai-engineering-from-scratch/tree/main/phases/03-deep-learning-core/03-backpropagation"
+          }
+        },
+        {
+          "id": "t2-s13",
+          "title": "Activation functions",
+          "outcome": "Month 3 of Track 2: understand activation functions well enough to explain it and run it.",
+          "ships": "Notes and a working notebook in your Track 2 folder",
+          "prereqs": [
+            "t2-s12"
+          ],
+          "minutes": 45,
+          "resources": [],
+          "status": "linked",
+          "source": {
+            "kind": "aie",
+            "ref": "phases/03-deep-learning-core/04-activation-functions",
+            "url": "https://github.com/rohitg00/ai-engineering-from-scratch/tree/main/phases/03-deep-learning-core/04-activation-functions"
+          }
+        },
+        {
+          "id": "t2-s14",
+          "title": "Loss functions",
+          "outcome": "Month 3 of Track 2: understand loss functions well enough to explain it and run it.",
+          "ships": "Notes and a working notebook in your Track 2 folder",
+          "prereqs": [
+            "t2-s13"
+          ],
+          "minutes": 45,
+          "resources": [],
+          "status": "linked",
+          "source": {
+            "kind": "aie",
+            "ref": "phases/03-deep-learning-core/05-loss-functions",
+            "url": "https://github.com/rohitg00/ai-engineering-from-scratch/tree/main/phases/03-deep-learning-core/05-loss-functions"
+          }
+        },
+        {
+          "id": "t2-s15",
+          "title": "Optimizers",
+          "outcome": "Month 3 of Track 2: understand optimizers well enough to explain it and run it.",
+          "ships": "Notes and a working notebook in your Track 2 folder",
+          "prereqs": [
+            "t2-s14"
+          ],
+          "minutes": 60,
+          "resources": [],
+          "status": "linked",
+          "source": {
+            "kind": "aie",
+            "ref": "phases/03-deep-learning-core/06-optimizers",
+            "url": "https://github.com/rohitg00/ai-engineering-from-scratch/tree/main/phases/03-deep-learning-core/06-optimizers"
+          }
+        },
+        {
+          "id": "t2-s16",
+          "title": "Build a mini framework",
+          "outcome": "Month 3 of Track 2: understand build a mini framework well enough to explain it and run it.",
+          "ships": "Notes and a working notebook in your Track 2 folder",
+          "prereqs": [
+            "t2-s15"
+          ],
+          "minutes": 90,
+          "resources": [],
+          "status": "linked",
+          "source": {
+            "kind": "aie",
+            "ref": "phases/03-deep-learning-core/10-mini-framework",
+            "url": "https://github.com/rohitg00/ai-engineering-from-scratch/tree/main/phases/03-deep-learning-core/10-mini-framework"
+          }
+        },
+        {
+          "id": "t2-s17",
+          "title": "Zero to Hero: makemore part 1 (bigrams)",
+          "outcome": "Month 4 of Track 2: understand makemore part 1 (bigrams) well enough to explain it and run it.",
+          "ships": "Notes and a working notebook in your Track 2 folder",
+          "prereqs": [
+            "t2-s16"
+          ],
+          "minutes": 240,
+          "resources": [],
+          "status": "linked",
+          "source": {
+            "kind": "video",
+            "ref": "PaCmpygFfXo",
+            "url": "https://www.youtube.com/watch?v=PaCmpygFfXo"
+          }
+        },
+        {
+          "id": "t2-s18",
+          "title": "Zero to Hero: makemore part 2 (MLP)",
+          "outcome": "Month 4 of Track 2: understand makemore part 2 (mlp) well enough to explain it and run it.",
+          "ships": "Notes and a working notebook in your Track 2 folder",
+          "prereqs": [
+            "t2-s17"
+          ],
+          "minutes": 180,
+          "resources": [],
+          "status": "linked",
+          "source": {
+            "kind": "video",
+            "ref": "TCH_1BHY58I",
+            "url": "https://www.youtube.com/watch?v=TCH_1BHY58I"
+          }
+        },
+        {
+          "id": "t2-s19",
+          "title": "Regularization",
+          "outcome": "Month 4 of Track 2: understand regularization well enough to explain it and run it.",
+          "ships": "Notes and a working notebook in your Track 2 folder",
+          "prereqs": [
+            "t2-s18"
+          ],
+          "minutes": 45,
+          "resources": [],
+          "status": "linked",
+          "source": {
+            "kind": "aie",
+            "ref": "phases/03-deep-learning-core/07-regularization",
+            "url": "https://github.com/rohitg00/ai-engineering-from-scratch/tree/main/phases/03-deep-learning-core/07-regularization"
+          }
+        },
+        {
+          "id": "t2-s20",
+          "title": "Weight initialization",
+          "outcome": "Month 4 of Track 2: understand weight initialization well enough to explain it and run it.",
+          "ships": "Notes and a working notebook in your Track 2 folder",
+          "prereqs": [
+            "t2-s19"
+          ],
+          "minutes": 45,
+          "resources": [],
+          "status": "linked",
+          "source": {
+            "kind": "aie",
+            "ref": "phases/03-deep-learning-core/08-weight-initialization",
+            "url": "https://github.com/rohitg00/ai-engineering-from-scratch/tree/main/phases/03-deep-learning-core/08-weight-initialization"
+          }
+        },
+        {
+          "id": "t2-s21",
+          "title": "Intro to PyTorch",
+          "outcome": "Month 4 of Track 2: understand intro to pytorch well enough to explain it and run it.",
+          "ships": "Notes and a working notebook in your Track 2 folder",
+          "prereqs": [
+            "t2-s20"
+          ],
+          "minutes": 60,
+          "resources": [],
+          "status": "linked",
+          "source": {
+            "kind": "aie",
+            "ref": "phases/03-deep-learning-core/11-intro-to-pytorch",
+            "url": "https://github.com/rohitg00/ai-engineering-from-scratch/tree/main/phases/03-deep-learning-core/11-intro-to-pytorch"
+          }
+        },
+        {
+          "id": "t2-s22",
+          "title": "Zero to Hero: makemore part 3 (activations, gradients, BatchNorm)",
+          "outcome": "Month 5 of Track 2: understand makemore part 3 (activations, gradients, batchnorm) well enough to explain it and run it.",
+          "ships": "Notes and a working notebook in your Track 2 folder",
+          "prereqs": [
+            "t2-s21"
+          ],
+          "minutes": 240,
+          "resources": [],
+          "status": "linked",
+          "source": {
+            "kind": "video",
+            "ref": "P6sfmUTpUmc",
+            "url": "https://www.youtube.com/watch?v=P6sfmUTpUmc"
+          }
+        },
+        {
+          "id": "t2-s23",
+          "title": "Zero to Hero: makemore part 4 (backprop ninja)",
+          "outcome": "Month 5 of Track 2: understand makemore part 4 (backprop ninja) well enough to explain it and run it.",
+          "ships": "Notes and a working notebook in your Track 2 folder",
+          "prereqs": [
+            "t2-s22"
+          ],
+          "minutes": 240,
+          "resources": [],
+          "status": "linked",
+          "source": {
+            "kind": "video",
+            "ref": "q8SA3rM6ckI",
+            "url": "https://www.youtube.com/watch?v=q8SA3rM6ckI"
+          }
+        },
+        {
+          "id": "t2-s24",
+          "title": "Zero to Hero: makemore part 5 (WaveNet)",
+          "outcome": "Month 5 of Track 2: understand makemore part 5 (wavenet) well enough to explain it and run it.",
+          "ships": "Notes and a working notebook in your Track 2 folder",
+          "prereqs": [
+            "t2-s23"
+          ],
+          "minutes": 120,
+          "resources": [],
+          "status": "linked",
+          "source": {
+            "kind": "video",
+            "ref": "t3YJ5hKiMQ0",
+            "url": "https://www.youtube.com/watch?v=t3YJ5hKiMQ0"
+          }
+        },
+        {
+          "id": "t2-s25",
+          "title": "Debugging neural networks",
+          "outcome": "Month 5 of Track 2: understand debugging neural networks well enough to explain it and run it.",
+          "ships": "Notes and a working notebook in your Track 2 folder",
+          "prereqs": [
+            "t2-s24"
+          ],
+          "minutes": 60,
+          "resources": [],
+          "status": "linked",
+          "source": {
+            "kind": "aie",
+            "ref": "phases/03-deep-learning-core/13-debugging-neural-networks",
+            "url": "https://github.com/rohitg00/ai-engineering-from-scratch/tree/main/phases/03-deep-learning-core/13-debugging-neural-networks"
+          }
+        },
+        {
+          "id": "t2-s26",
+          "title": "Zero to Hero: Let's build GPT",
+          "outcome": "Month 6 of Track 2: understand let's build gpt well enough to explain it and run it.",
+          "ships": "Notes and a working notebook in your Track 2 folder",
+          "prereqs": [
+            "t2-s25"
+          ],
+          "minutes": 300,
+          "resources": [],
+          "status": "linked",
+          "source": {
+            "kind": "video",
+            "ref": "kCc8FmEb1nY",
+            "url": "https://www.youtube.com/watch?v=kCc8FmEb1nY"
+          }
+        },
+        {
+          "id": "t2-s27",
+          "title": "Why transformers",
+          "outcome": "Month 6 of Track 2: understand why transformers well enough to explain it and run it.",
+          "ships": "Notes and a working notebook in your Track 2 folder",
+          "prereqs": [
+            "t2-s26"
+          ],
+          "minutes": 45,
+          "resources": [],
+          "status": "linked",
+          "source": {
+            "kind": "aie",
+            "ref": "phases/07-transformers-deep-dive/01-why-transformers",
+            "url": "https://github.com/rohitg00/ai-engineering-from-scratch/tree/main/phases/07-transformers-deep-dive/01-why-transformers"
+          }
+        },
+        {
+          "id": "t2-s28",
+          "title": "Self-attention from scratch",
+          "outcome": "Month 6 of Track 2: understand self-attention from scratch well enough to explain it and run it.",
+          "ships": "Notes and a working notebook in your Track 2 folder",
+          "prereqs": [
+            "t2-s27"
+          ],
+          "minutes": 60,
+          "resources": [],
+          "status": "linked",
+          "source": {
+            "kind": "aie",
+            "ref": "phases/07-transformers-deep-dive/02-self-attention-from-scratch",
+            "url": "https://github.com/rohitg00/ai-engineering-from-scratch/tree/main/phases/07-transformers-deep-dive/02-self-attention-from-scratch"
+          }
+        },
+        {
+          "id": "t2-s29",
+          "title": "Multi-head attention",
+          "outcome": "Month 6 of Track 2: understand multi-head attention well enough to explain it and run it.",
+          "ships": "Notes and a working notebook in your Track 2 folder",
+          "prereqs": [
+            "t2-s28"
+          ],
+          "minutes": 60,
+          "resources": [],
+          "status": "linked",
+          "source": {
+            "kind": "aie",
+            "ref": "phases/07-transformers-deep-dive/03-multi-head-attention",
+            "url": "https://github.com/rohitg00/ai-engineering-from-scratch/tree/main/phases/07-transformers-deep-dive/03-multi-head-attention"
+          }
+        },
+        {
+          "id": "t2-s30",
+          "title": "Positional encoding",
+          "outcome": "Month 6 of Track 2: understand positional encoding well enough to explain it and run it.",
+          "ships": "Notes and a working notebook in your Track 2 folder",
+          "prereqs": [
+            "t2-s29"
+          ],
+          "minutes": 45,
+          "resources": [],
+          "status": "linked",
+          "source": {
+            "kind": "aie",
+            "ref": "phases/07-transformers-deep-dive/04-positional-encoding",
+            "url": "https://github.com/rohitg00/ai-engineering-from-scratch/tree/main/phases/07-transformers-deep-dive/04-positional-encoding"
+          }
+        },
+        {
+          "id": "t2-s31",
+          "title": "The full transformer",
+          "outcome": "Month 6 of Track 2: understand the full transformer well enough to explain it and run it.",
+          "ships": "Notes and a working notebook in your Track 2 folder",
+          "prereqs": [
+            "t2-s30"
+          ],
+          "minutes": 60,
+          "resources": [],
+          "status": "linked",
+          "source": {
+            "kind": "aie",
+            "ref": "phases/07-transformers-deep-dive/05-full-transformer",
+            "url": "https://github.com/rohitg00/ai-engineering-from-scratch/tree/main/phases/07-transformers-deep-dive/05-full-transformer"
+          }
+        },
+        {
+          "id": "t2-s32",
+          "title": "GPT: causal language modeling",
+          "outcome": "Month 6 of Track 2: understand causal language modeling well enough to explain it and run it.",
+          "ships": "Notes and a working notebook in your Track 2 folder",
+          "prereqs": [
+            "t2-s31"
+          ],
+          "minutes": 60,
+          "resources": [],
+          "status": "linked",
+          "source": {
+            "kind": "aie",
+            "ref": "phases/07-transformers-deep-dive/07-gpt-causal-language-modeling",
+            "url": "https://github.com/rohitg00/ai-engineering-from-scratch/tree/main/phases/07-transformers-deep-dive/07-gpt-causal-language-modeling"
+          }
+        },
+        {
+          "id": "t2-s33",
+          "title": "Transformer capstone",
+          "outcome": "Month 6 of Track 2: understand transformer capstone well enough to explain it and run it.",
+          "ships": "Notes and a working notebook in your Track 2 folder",
+          "prereqs": [
+            "t2-s32"
+          ],
+          "minutes": 120,
+          "resources": [],
+          "status": "linked",
+          "source": {
+            "kind": "aie",
+            "ref": "phases/07-transformers-deep-dive/14-build-a-transformer-capstone",
+            "url": "https://github.com/rohitg00/ai-engineering-from-scratch/tree/main/phases/07-transformers-deep-dive/14-build-a-transformer-capstone"
+          }
+        },
+        {
+          "id": "t2-s34",
+          "title": "Zero to Hero: Let's build the GPT tokenizer",
+          "outcome": "Month 7 of Track 2: understand let's build the gpt tokenizer well enough to explain it and run it.",
+          "ships": "Notes and a working notebook in your Track 2 folder",
+          "prereqs": [
+            "t2-s33"
+          ],
+          "minutes": 240,
+          "resources": [],
+          "status": "linked",
+          "source": {
+            "kind": "video",
+            "ref": "zduSFxRajkE",
+            "url": "https://www.youtube.com/watch?v=zduSFxRajkE"
+          }
+        },
+        {
+          "id": "t2-s35",
+          "title": "Tokenizers",
+          "outcome": "Month 7 of Track 2: understand tokenizers well enough to explain it and run it.",
+          "ships": "Notes and a working notebook in your Track 2 folder",
+          "prereqs": [
+            "t2-s34"
+          ],
+          "minutes": 45,
+          "resources": [],
+          "status": "linked",
+          "source": {
+            "kind": "aie",
+            "ref": "phases/10-llms-from-scratch/01-tokenizers",
+            "url": "https://github.com/rohitg00/ai-engineering-from-scratch/tree/main/phases/10-llms-from-scratch/01-tokenizers"
+          }
+        },
+        {
+          "id": "t2-s36",
+          "title": "Building a tokenizer",
+          "outcome": "Month 7 of Track 2: understand building a tokenizer well enough to explain it and run it.",
+          "ships": "Notes and a working notebook in your Track 2 folder",
+          "prereqs": [
+            "t2-s35"
+          ],
+          "minutes": 60,
+          "resources": [],
+          "status": "linked",
+          "source": {
+            "kind": "aie",
+            "ref": "phases/10-llms-from-scratch/02-building-a-tokenizer",
+            "url": "https://github.com/rohitg00/ai-engineering-from-scratch/tree/main/phases/10-llms-from-scratch/02-building-a-tokenizer"
+          }
+        },
+        {
+          "id": "t2-s37",
+          "title": "Pre-train a mini GPT (on your GPU)",
+          "outcome": "Month 7 of Track 2: understand pre-train a mini gpt (on your gpu) well enough to explain it and run it.",
+          "ships": "Notes and a working notebook in your Track 2 folder",
+          "prereqs": [
+            "t2-s36"
+          ],
+          "minutes": 120,
+          "resources": [],
+          "status": "linked",
+          "source": {
+            "kind": "aie",
+            "ref": "phases/10-llms-from-scratch/04-pre-training-mini-gpt",
+            "url": "https://github.com/rohitg00/ai-engineering-from-scratch/tree/main/phases/10-llms-from-scratch/04-pre-training-mini-gpt"
+          }
+        },
+        {
+          "id": "t2-s38",
+          "title": "Intro to Large Language Models (talk)",
+          "outcome": "Month 8 of Track 2: understand intro to large language models (talk) well enough to explain it and run it.",
+          "ships": "Notes and a working notebook in your Track 2 folder",
+          "prereqs": [
+            "t2-s37"
+          ],
+          "minutes": 60,
+          "resources": [],
+          "status": "linked",
+          "source": {
+            "kind": "video",
+            "ref": "zjkBMFhNj_g",
+            "url": "https://www.youtube.com/watch?v=zjkBMFhNj_g"
+          }
+        },
+        {
+          "id": "t2-s39",
+          "title": "Instruction tuning (SFT)",
+          "outcome": "Month 8 of Track 2: understand instruction tuning (sft) well enough to explain it and run it.",
+          "ships": "Notes and a working notebook in your Track 2 folder",
+          "prereqs": [
+            "t2-s38"
+          ],
+          "minutes": 60,
+          "resources": [],
+          "status": "linked",
+          "source": {
+            "kind": "aie",
+            "ref": "phases/10-llms-from-scratch/06-instruction-tuning-sft",
+            "url": "https://github.com/rohitg00/ai-engineering-from-scratch/tree/main/phases/10-llms-from-scratch/06-instruction-tuning-sft"
+          }
+        },
+        {
+          "id": "t2-s40",
+          "title": "Evaluation",
+          "outcome": "Month 8 of Track 2: understand evaluation well enough to explain it and run it.",
+          "ships": "Notes and a working notebook in your Track 2 folder",
+          "prereqs": [
+            "t2-s39"
+          ],
+          "minutes": 60,
+          "resources": [],
+          "status": "linked",
+          "source": {
+            "kind": "aie",
+            "ref": "phases/10-llms-from-scratch/10-evaluation",
+            "url": "https://github.com/rohitg00/ai-engineering-from-scratch/tree/main/phases/10-llms-from-scratch/10-evaluation"
+          }
+        },
+        {
+          "id": "t2-s41",
+          "title": "Quantization",
+          "outcome": "Month 8 of Track 2: understand quantization well enough to explain it and run it.",
+          "ships": "Notes and a working notebook in your Track 2 folder",
+          "prereqs": [
+            "t2-s40"
+          ],
+          "minutes": 60,
+          "resources": [],
+          "status": "linked",
+          "source": {
+            "kind": "aie",
+            "ref": "phases/10-llms-from-scratch/11-quantization",
+            "url": "https://github.com/rohitg00/ai-engineering-from-scratch/tree/main/phases/10-llms-from-scratch/11-quantization"
+          }
+        },
+        {
+          "id": "t2-s42",
+          "title": "Embedding models",
+          "outcome": "Month 8 of Track 2: understand embedding models well enough to explain it and run it.",
+          "ships": "Notes and a working notebook in your Track 2 folder",
+          "prereqs": [
+            "t2-s41"
+          ],
+          "minutes": 60,
+          "resources": [],
+          "status": "linked",
+          "source": {
+            "kind": "aie",
+            "ref": "phases/05-nlp-foundations-to-advanced/22-embedding-models-deep-dive",
+            "url": "https://github.com/rohitg00/ai-engineering-from-scratch/tree/main/phases/05-nlp-foundations-to-advanced/22-embedding-models-deep-dive"
+          }
+        },
+        {
+          "id": "t2-s43",
+          "title": "Chunking strategies for RAG",
+          "outcome": "Month 8 of Track 2: understand chunking strategies for rag well enough to explain it and run it.",
+          "ships": "Notes and a working notebook in your Track 2 folder",
+          "prereqs": [
+            "t2-s42"
+          ],
+          "minutes": 60,
+          "resources": [],
+          "status": "linked",
+          "source": {
+            "kind": "aie",
+            "ref": "phases/05-nlp-foundations-to-advanced/23-chunking-strategies-rag",
+            "url": "https://github.com/rohitg00/ai-engineering-from-scratch/tree/main/phases/05-nlp-foundations-to-advanced/23-chunking-strategies-rag"
+          }
+        }
+      ]
+    },
+    {
+      "id": "system-design",
+      "kind": "track",
+      "title": "System design",
+      "topics": [
+        "scaling",
+        "caching",
+        "queues",
+        "event-driven design",
+        "data partitioning",
+        "case studies"
+      ],
+      "ships": "Design docs for your own systems",
+      "starts": "Months 11–12",
+      "lessons": []
+    },
+    {
+      "id": "devops",
+      "kind": "track",
+      "title": "DevOps in depth",
+      "topics": [
+        "cloud fundamentals (AWS)",
+        "Kubernetes",
+        "Terraform",
+        "observability: logs, metrics, traces"
+      ],
+      "ships": "Infrastructure as code for the platform",
+      "starts": "Months 12–13",
+      "lessons": []
+    },
+    {
+      "id": "product-gtm",
+      "kind": "track",
+      "title": "Product and GTM",
+      "topics": [
+        "PRDs and user research",
+        "positioning",
+        "pricing",
+        "sales",
+        "content and launch",
+        "India business basics: GST, invoicing, contracts, registration"
+      ],
+      "ships": "A launch and your first paying customers",
+      "starts": "First users at Phase 6; dedicated at months 13–14",
+      "lessons": []
+    },
+    {
+      "id": "fde",
+      "kind": "track",
+      "title": "Forward Deployed Engineer (capstone)",
+      "topics": [
+        "discovery with customers",
+        "integrating with messy systems",
+        "deploying agents in the customer's environment",
+        "evals in production",
+        "customer communication"
+      ],
+      "ships": "Agents deployed for 2–3 real businesses in any industry",
+      "starts": "Months 14–16",
+      "lessons": []
+    },
+    {
+      "id": "build-in-public",
+      "kind": "track",
+      "title": "Build in public",
+      "topics": [
+        "X daily",
+        "LinkedIn weekly",
+        "YouTube weekly",
+        "Reddit and Instagram per milestone",
+        "one post per lesson's ship-it step"
+      ],
+      "ships": "A public record of the whole journey",
+      "starts": "Day 1, ongoing",
+      "lessons": []
+    },
+    {
+      "id": "specialization",
+      "kind": "track",
+      "title": "Specialization",
+      "topics": [
+        "AI SaaS products",
+        "fine-tuning and model adaptation",
+        "agentic infrastructure",
+        "multimodal AI"
+      ],
+      "ships": "A specialist edge",
+      "starts": "Month 16+",
+      "lessons": []
+    },
+    {
+      "id": "career",
+      "kind": "track",
+      "title": "Career",
+      "topics": [
+        "portfolio",
+        "resume",
+        "coding interview practice",
+        "open source",
+        "freelancing"
+      ],
+      "ships": "Job- or client-ready profile",
+      "starts": "From month 9",
+      "lessons": []
+    },
+    {
+      "id": "stack-electives",
+      "kind": "track",
+      "title": "Stack electives",
+      "topics": [
+        "Rust: Axum, SQLx, Leptos",
+        "Next.js with FastAPI",
+        "Android: Kotlin, Compose",
+        "iOS: Swift, SwiftUI",
+        "Flutter",
+        "React Native and Expo",
+        "desktop: Electron, Tauri"
+      ],
+      "ships": "Your app on another stack",
+      "starts": "After Phase 5, any time",
+      "lessons": []
+    }
+  ]
+}
