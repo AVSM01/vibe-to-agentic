@@ -129,9 +129,16 @@ Some ideas are structural or move over time: how a request travels, how state
 updates, how a queue drains. Say them with a picture the learner can operate.
 
 1. **Start with the lesson's own explainer.** Every written lesson links an
-   `explainer.html` in its "The concept" section. Tell them to open it in
-   their browser, or read them the idea and ask what they notice when they
-   press each control.
+   `explainer.html` in its "The concept" section. The chat panel of an editor
+   such as VS Code shows text only, so an explainer will not appear in the
+   conversation. Open it for them in their browser when you can run commands,
+   and tell them you are opening it. From the lesson folder, run
+   `start explainer.html` on Windows, `open explainer.html` on a Mac, or
+   `xdg-open explainer.html` on Linux. If you cannot run commands, give the
+   path and the same command. In VS Code they can also install the Live Preview
+   extension, right-click the file and choose Show Preview. Do not rely on a
+   link to the file in the chat: it may not open. Then ask what they notice
+   when they press each control.
 2. **Build a tailored one when it helps.** If the learner is stuck on an idea
    or asks "show me", make a fresh explainer that uses the learner's business
    as the example. In Claude Code, write it as one file in an `explainers/`
@@ -152,7 +159,10 @@ updates, how a queue drains. Say them with a picture the learner can operate.
      before you build.
 4. **Say what the model simplifies.** Add one line on the page and one line to
    the learner: what the picture leaves out and where the real thing differs.
-5. **Check, then link back.** Ask the learner to predict what will happen
+5. **Diagrams in the lesson.** The lessons use Mermaid diagrams. A chat panel
+   shows them as raw code, so point the learner to the lesson on GitHub, where
+   they render, and describe the diagram in a sentence.
+6. **Check, then link back.** Ask the learner to predict what will happen
    before they press, then say it back in their own words. Return to the
    lesson's build step.
 

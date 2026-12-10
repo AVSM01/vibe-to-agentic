@@ -177,3 +177,23 @@ describe("every vta skill uses the learner's name", () => {
     });
   }
 });
+
+describe("vta-learn opens explainers where the chat cannot show them", () => {
+  const md = () => read("vta-learn");
+  it("opens the file for the learner with the right command for their system", () => {
+    const m = md();
+    for (const cmd of ["start explainer.html", "open explainer.html", "xdg-open explainer.html"]) expect(m).toContain(cmd);
+    expect(m).toMatch(/say (so|that you are opening)|tell them you are opening/i);
+  });
+  it("offers Live Preview inside VS Code and warns that chat links may not open", () => {
+    const m = md();
+    expect(m).toContain("Live Preview");
+    expect(m).toMatch(/chat panel/i);
+    expect(m).toMatch(/link[^.\n]*(may not|might not|not)[^.\n]*open/i);
+  });
+  it("says diagrams in the chat panel appear as code and points to where they render", () => {
+    const m = md();
+    expect(m).toMatch(/Mermaid[\s\S]{0,90}raw code/i);
+    expect(m).toMatch(/GitHub/);
+  });
+});
