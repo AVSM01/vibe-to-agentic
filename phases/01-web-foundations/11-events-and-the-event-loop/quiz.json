@@ -17,9 +17,9 @@
       "question": "While a long synchronous loop runs, what happens to clicks?",
       "options": [
         "They wait; the page is frozen until the loop ends",
-        "They're handled immediately",
-        "They're lost forever",
-        "They run in parallel on another thread"
+        "They are handled immediately by a second thread running alongside",
+        "They are lost, so the user has to click again after the loop",
+        "They run in parallel with the loop on another processor core"
       ],
       "correct": 0,
       "explanation": "JavaScript runs one thing at a time. A long task blocks everything, including clicks and painting."
@@ -40,10 +40,10 @@
       "stage": "check",
       "question": "What is event delegation?",
       "options": [
-        "Letting an agent handle events",
-        "Removing all listeners",
+        "Letting an agent decide which events the page should handle",
+        "Removing every listener once the first event has fired",
         "One listener on a parent handling events from its children",
-        "Delaying events with setTimeout"
+        "Delaying events with setTimeout so they run in a better order"
       ],
       "correct": 2,
       "explanation": "Events bubble up, so one parent listener can handle clicks on all children, even new ones."
@@ -52,10 +52,10 @@
       "stage": "post",
       "question": "A 'Saved!' message flickers when Save is clicked three times fast. Likely cause?",
       "options": [
-        "CSS is broken",
+        "The CSS animation is broken and restarts on every click",
         "Old timers from earlier clicks still fire and hide the new message",
-        "fetch failed",
-        "The DOM is read-only"
+        "The fetch call failed and the message is being re-rendered",
+        "The DOM is read-only while a request is in flight"
       ],
       "correct": 1,
       "explanation": "Each click starts a timer. Clearing the previous timer before starting a new one fixes it."
@@ -65,9 +65,9 @@
       "question": "A click handler fires several times per click. What's a likely bug?",
       "options": [
         "addEventListener is called again on every render, stacking listeners",
-        "The mouse is faulty",
-        "Events don't bubble",
-        "The handler is async"
+        "The mouse is faulty and sends several clicks at once",
+        "Events do not bubble, so every parent receives them separately",
+        "The handler is async, which makes it run several times"
       ],
       "correct": 0,
       "explanation": "Every addEventListener call adds another listener. Register once, or remove the old one."

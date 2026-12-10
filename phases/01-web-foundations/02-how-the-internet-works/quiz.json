@@ -4,9 +4,9 @@
       "stage": "pre",
       "question": "What does DNS do?",
       "options": [
-        "Encrypts your connection",
-        "Stores your website's files",
-        "Speeds up JavaScript",
+        "It encrypts your connection so others cannot read it",
+        "It stores your website's files on servers around the world",
+        "It speeds up JavaScript by compiling it ahead of time",
         "Turns a domain name into an IP address"
       ],
       "correct": 3,
@@ -16,10 +16,10 @@
       "stage": "check",
       "question": "What does the S in HTTPS add?",
       "options": [
-        "Speed",
-        "Search engine ranking only",
+        "Speed, because encrypted pages are smaller and load faster",
+        "Search ranking only, with no effect on what travels over the network",
         "Encryption (TLS) so others can't read or change the traffic",
-        "A second server"
+        "A second backup server that takes over if the first fails"
       ],
       "correct": 2,
       "explanation": "TLS encrypts the connection between browser and server."
@@ -41,9 +41,9 @@
       "question": "A page shows 502 Bad Gateway. Where is the problem most likely?",
       "options": [
         "On the server side, between servers",
-        "In your CSS",
-        "In the user's keyboard",
-        "In DNS only"
+        "In your CSS, where a bad rule has hidden the whole page",
+        "In the visitor's keyboard or browser settings",
+        "In the DNS records, which are the only thing that can cause it"
       ],
       "correct": 0,
       "explanation": "5xx codes mean the server side failed. 502 means one server got a bad answer from another behind it."
@@ -52,9 +52,9 @@
       "stage": "post",
       "question": "You changed your domain's DNS records ten minutes ago and some people still see the old site. Why?",
       "options": [
-        "The server is down",
-        "HTTPS is broken",
-        "The browser doesn't support DNS",
+        "The server is down for everyone and must be restarted by the host",
+        "HTTPS is broken, so browsers refuse to open the new address",
+        "Browsers do not support DNS changes until the next major update",
         "Other computers cached the old DNS answer and haven't refreshed yet"
       ],
       "correct": 3,
@@ -64,10 +64,10 @@
       "stage": "post",
       "question": "Why can 40 small files load slower than 4 bigger ones of the same total size?",
       "options": [
-        "Small files are corrupted",
-        "Browsers can only load 4 files",
+        "Small files are more likely to be corrupted on the way",
+        "Browsers can only keep four files open at the same time",
         "Each request has its own overhead and waiting time",
-        "Big files compress better always"
+        "Big files always compress much better than small ones do"
       ],
       "correct": 2,
       "explanation": "Every request costs round trips and setup. Fewer requests usually means a faster page."

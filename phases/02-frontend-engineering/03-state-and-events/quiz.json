@@ -4,9 +4,9 @@
       "stage": "pre",
       "question": "A user types in a search box and the list should narrow as they type. What must change when they type?",
       "options": [
-        "The HTML file on the server",
-        "A global variable the browser watches",
-        "Nothing, filtering is automatic",
+        "The HTML file on the server, which is regenerated on each keystroke",
+        "A global variable that the browser watches and redraws from",
+        "Nothing needs to change, because the browser filters lists by itself",
         "State holding the search text, which re-runs the component"
       ],
       "correct": 3,
@@ -17,9 +17,9 @@
       "question": "Inside one render, you call setCount(count + 1) three times and count was 0. What will count be on the next render?",
       "options": [
         "1, because every call sees the same snapshot of count",
-        "3",
-        "0",
-        "Undefined behaviour"
+        "3, because each call adds one to the latest value",
+        "0, because state never changes inside event handlers",
+        "Undefined, because the behaviour depends on the browser used"
       ],
       "correct": 0,
       "explanation": "State is a snapshot per render. Use setCount(c => c + 1) when the new value depends on the old one."
@@ -40,10 +40,10 @@
       "stage": "check",
       "question": "A filtered list can be worked out from lessons and query. How should you store it?",
       "options": [
-        "In its own useState, updated when the query changes",
-        "In localStorage",
+        "Store it in its own useState, updated whenever the query changes",
+        "Save it in localStorage so it survives a page refresh",
         "Do not store it: calculate it during render from lessons and query",
-        "In a ref"
+        "Keep it in a ref so changing it does not trigger a render"
       ],
       "correct": 2,
       "explanation": "Derived values kept in state create two sources of truth that can disagree."
@@ -53,9 +53,9 @@
       "question": "What is wrong with <button onClick={deleteItem(id)}>?",
       "options": [
         "It runs deleteItem during render instead of on click",
-        "Nothing, this is the right form",
-        "It is missing a key",
-        "It needs useEffect"
+        "It runs when the user clicks, which is what you want",
+        "It is missing a key, so React cannot track the button",
+        "It needs to be wrapped in useEffect before it will work"
       ],
       "correct": 0,
       "explanation": "Pass the function itself: onClick={() => deleteItem(id)}. Calling it in JSX runs it while rendering."
@@ -64,9 +64,9 @@
       "stage": "post",
       "question": "A search box and a list both need the query. Where should the state live?",
       "options": [
-        "Duplicated in both components",
-        "In a global variable",
-        "In the list only",
+        "Duplicate the state in both components and keep them in sync",
+        "Put it in a global variable that both components read",
+        "Keep it in the list component and let the search box read it",
         "In their closest common parent, passed down with a change handler"
       ],
       "correct": 3,

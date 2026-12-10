@@ -4,10 +4,10 @@
       "stage": "pre",
       "question": "A div styled to look like a button: what's missing compared to a real <button>?",
       "options": [
-        "Nothing, they're identical",
+        "Nothing is missing, because they look and click the same",
         "Keyboard focus, Enter/Space activation and screen-reader meaning",
-        "Colour",
-        "The ability to be clicked with a mouse"
+        "Colour and rounded corners, which only a real button can have",
+        "The ability to be clicked with a mouse or a finger"
       ],
       "correct": 1,
       "explanation": "Real buttons come with keyboard and assistive-tech behaviour built in. Fake ones need it rebuilt by hand."
@@ -17,9 +17,9 @@
       "question": "When should you use <a href> instead of <button>?",
       "options": [
         "When clicking takes the user to another place",
-        "When it looks like a link",
-        "Never; buttons are always better",
-        "Only in footers"
+        "When it looks like a link, even if it only runs code on the page",
+        "Never, because buttons are always the better choice for everything",
+        "Only in footers, where links are traditionally placed"
       ],
       "correct": 0,
       "explanation": "Links navigate; buttons perform actions. Choose by what happens, then style either way."
@@ -40,10 +40,10 @@
       "stage": "check",
       "question": "What does <meta name=\"viewport\" content=\"width=device-width, initial-scale=1\"> do?",
       "options": [
-        "Adds SEO keywords",
-        "Loads a font",
-        "Tells phones to render at their real width instead of a zoomed-out desktop width",
-        "Makes the page load faster"
+        "It adds SEO keywords that tell search engines what the page is about",
+        "It loads a web font so the text looks the same on every device",
+        "Tells phones to render at their real width, not a zoomed-out one",
+        "It makes the page load faster by skipping the CSS on phones"
       ],
       "correct": 2,
       "explanation": "Without it, phones pretend to be desktops and shrink the page, making text tiny."
@@ -52,10 +52,10 @@
       "stage": "post",
       "question": "Which heading structure is correct for a lesson page?",
       "options": [
-        "Several h1s for each section",
+        "Several h1s, one for each section, so every part stands out",
         "One h1 for the lesson, h2 for each section, h3 inside sections",
-        "Only h3s, because they look nicer",
-        "Bold paragraphs instead of headings"
+        "Only h3s, because they look nicer than the larger headings",
+        "Bold paragraphs in place of headings, styled to look the same"
       ],
       "correct": 1,
       "explanation": "Headings form an outline. One h1, then levels in order, without skipping."
@@ -65,9 +65,9 @@
       "question": "Why does semantic HTML help when agents edit your pages later?",
       "options": [
         "Clear structure tells any reader, human or agent, what each part is for",
-        "Agents can't read divs",
-        "It makes files smaller",
-        "It disables agent edits"
+        "Agents cannot read div elements, so only semantic tags can be edited",
+        "It makes the files smaller so agents spend fewer tokens on them",
+        "It disables agent edits to the parts of the page that matter"
       ],
       "correct": 0,
       "explanation": "Meaningful elements make the page's structure explicit, so later edits have something reliable to hold on to."

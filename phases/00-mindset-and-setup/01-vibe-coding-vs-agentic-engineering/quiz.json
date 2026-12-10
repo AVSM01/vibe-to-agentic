@@ -4,10 +4,10 @@
       "stage": "pre",
       "question": "An AI built you an app and it runs on your laptop. What does that prove?",
       "options": [
-        "That the app is ready for real users",
+        "That the app is ready for real users, since it already works",
         "That it works for the cases you tried, and little else",
-        "That the code has no security problems",
-        "That the agent understood your business correctly"
+        "That the code has no security problems, since nothing broke",
+        "That the agent understood your business rules correctly"
       ],
       "correct": 1,
       "explanation": "Running once proves it works for the inputs you tried. Real users bring other devices, other data and mistakes you didn't imagine. That gap is what this course closes."
@@ -17,9 +17,9 @@
       "question": "Which job stays yours when you work with a coding agent?",
       "options": [
         "Deciding what should exist and verifying what the agent produced",
-        "Remembering the exact names of library functions",
-        "Typing boilerplate code",
-        "Trying out many syntax variations quickly"
+        "Remembering the exact names of library functions and their options",
+        "Typing out repetitive boilerplate code by hand each time",
+        "Trying many syntax variations quickly until one compiles"
       ],
       "correct": 0,
       "explanation": "Agents are great at recall and typing. Deciding what to build, owning the design and checking the result are the human side of agentic engineering."
@@ -28,10 +28,10 @@
       "stage": "check",
       "question": "What does 'you can hand off the typing, not the understanding' mean in practice?",
       "options": [
-        "You should memorize all syntax before using an agent",
-        "You can skip learning how code works as long as it runs",
-        "You should never let an agent write code",
-        "You don't need exact API names, but you must know what the code does to your data"
+        "You should memorise all the syntax before you ever use an agent",
+        "You can skip learning how code works as long as it runs on your laptop",
+        "You should never let an agent write code that touches real data",
+        "You don't need exact API names, but must know what code does to your data"
       ],
       "correct": 3,
       "explanation": "Exact syntax is cheap to look up. Knowing what the code does is what lets you catch a confident mistake."
@@ -40,10 +40,10 @@
       "stage": "check",
       "question": "Why is matching customers by email address a risky choice an agent might make?",
       "options": [
-        "Email addresses are too long to store",
-        "Databases can't search text fields",
+        "Email addresses are too long to store reliably in most databases",
+        "Databases cannot search text fields, so emails need a separate system",
         "The same person can use different emails, and emails can change",
-        "Email matching is illegal in India"
+        "Matching on email is restricted by law for businesses in India"
       ],
       "correct": 2,
       "explanation": "Emails are not stable identifiers. A safer design matches on an ID your system controls. It's the kind of assumption an agent makes without telling you."
@@ -52,10 +52,10 @@
       "stage": "post",
       "question": "Vibe coding raises the floor. What does agentic engineering raise?",
       "options": [
-        "The number of tools you use",
+        "The number of tools and plugins you can install into your editor",
         "The ceiling: quality that holds up, at speed",
-        "The amount of code you type yourself",
-        "The cost of building software"
+        "The amount of code you type yourself without any help from the agent",
+        "The cost of building software, because agents charge per project"
       ],
       "correct": 1,
       "explanation": "Vibe coding lets anyone build something. Agentic engineering keeps the professional quality bar while still moving fast."
@@ -65,9 +65,9 @@
       "question": "An agent fixes a bug by changing six files, and two new bugs appear. What's the agentic engineer's next move?",
       "options": [
         "Find which change caused which effect, then fix the cause",
-        "Ask the agent to try again until everything passes",
-        "Delete the project and start over",
-        "Ship it and fix the new bugs later"
+        "Ask the agent to try again repeatedly until all the checks pass",
+        "Delete the project and start over from an empty folder",
+        "Ship it now and fix the two new bugs in the next release"
       ],
       "correct": 0,
       "explanation": "Re-rolling hides the cause. Tracing what changed and why is how you keep a system working — and why version control (lesson 3) matters."

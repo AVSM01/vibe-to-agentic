@@ -4,10 +4,10 @@
       "stage": "pre",
       "question": "What does LCP measure?",
       "options": [
-        "How long until the first byte arrives",
-        "How long until the largest visible element, such as a hero image, appears",
-        "How much the layout moves while loading",
-        "How fast clicks get a visual response"
+        "How long until the first byte arrives from the server",
+        "How long until the largest visible element appears",
+        "How much the layout moves around while the page loads",
+        "How fast a click gets a visual response from the page"
       ],
       "correct": 1,
       "explanation": "LCP is about loading: the biggest thing in view, with 2.5 seconds or less as good."
@@ -16,10 +16,10 @@
       "stage": "check",
       "question": "Why should you run Lighthouse against a production build instead of the dev server?",
       "options": [
-        "Lighthouse refuses to run in dev",
-        "Production builds have no JavaScript",
+        "Lighthouse refuses to run against the dev server at all",
+        "Production builds have no JavaScript, so the numbers are cleaner",
         "The dev server is deliberately slower and bigger, so its numbers mislead",
-        "The dev server has no CSS"
+        "The dev server has no CSS, so the page looks different"
       ],
       "correct": 2,
       "explanation": "Development mode adds checks and unminified code. Measure what visitors get."
@@ -28,10 +28,10 @@
       "stage": "check",
       "question": "Which change most directly reduces layout shift (CLS) from images?",
       "options": [
-        "Giving images width and height, as next/image requires, so space is reserved",
-        "Lazy-loading the image",
-        "Compressing the image to JPEG",
-        "Adding more alt text"
+        "Giving images width and height so space is reserved",
+        "Lazy-loading every image so it loads only when scrolled to",
+        "Compressing every image to JPEG at the highest quality",
+        "Adding longer alt text so screen readers wait for each image"
       ],
       "correct": 0,
       "explanation": "The browser can reserve the right amount of space before the image loads, so nothing jumps."
@@ -40,10 +40,10 @@
       "stage": "check",
       "question": "Lighthouse reports Total Blocking Time rather than INP. Why?",
       "options": [
-        "INP was removed from the web",
-        "INP needs a real user interacting, and a lab run has none, so TBT stands in for it",
-        "TBT is more accurate than INP in all cases",
-        "Lighthouse cannot measure JavaScript"
+        "INP was removed from the web and is no longer measured",
+        "INP needs a real user, so lab runs use TBT as a stand-in",
+        "TBT is more accurate than INP in every possible situation",
+        "Lighthouse cannot measure JavaScript execution at all"
       ],
       "correct": 1,
       "explanation": "Lab tools cannot click for the visitor. A low TBT usually means the main thread is free to respond."
@@ -52,10 +52,10 @@
       "stage": "post",
       "question": "An agent adds React.memo and useMemo to every component to speed up the site. What should you ask first?",
       "options": [
-        "Why it did not memoise more",
-        "Whether it can add lazy loading to the hero image",
-        "What measurement showed renders were the bottleneck, and what was the before and after?",
-        "Nothing: memoisation is always faster"
+        "Why it did not memoise even more of the components",
+        "Whether it can add lazy loading to the hero image as well",
+        "What measurement showed renders were the bottleneck?",
+        "Nothing, because memoisation is always faster and never harmful"
       ],
       "correct": 2,
       "explanation": "Optimising without measuring is guesswork. On this kind of site network and JavaScript size matter more than renders."
@@ -64,10 +64,10 @@
       "stage": "post",
       "question": "Your hero image is the LCP element. Which treatment is correct?",
       "options": [
-        "Lazy-load it so it does not block anything",
-        "Load it with a script after the page is ready",
+        "Lazy-load it, so it does not block anything else on the page",
+        "Load it from a script after the page is ready",
         "Replace it with a CSS background so it cannot be measured",
-        "Load it eagerly with a preload hint and reserved size, and never lazy-load it"
+        "Preload it with reserved size, and never lazy-load it"
       ],
       "correct": 3,
       "explanation": "Lazy-loading the largest above-the-fold element delays LCP. Mark it for preload and give it dimensions."

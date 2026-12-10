@@ -4,10 +4,10 @@
       "stage": "pre",
       "question": "In JSX, why is a component called LessonCard and not lessonCard?",
       "options": [
-        "Lowercase names are reserved for hooks",
+        "A capital letter is only a naming convention, and React ignores case",
         "A capital letter tells React it is your component, not an HTML tag",
-        "TypeScript requires capitals",
-        "Capital letters make it render faster"
+        "Lowercase names are reserved for hooks, so components must be capitalised",
+        "TypeScript requires capitals for any function that returns JSX"
       ],
       "correct": 1,
       "explanation": "React treats lowercase tags as built-in HTML elements and capitalised ones as components."
@@ -40,9 +40,9 @@
       "stage": "check",
       "question": "Which is a good reason to extract a piece of JSX into its own component?",
       "options": [
-        "Every div should be its own component",
-        "It makes the bundle smaller by itself",
-        "It is required before you can use props",
+        "Every div should be its own component, so each piece can be reused",
+        "It makes the bundle smaller by itself, whatever the component contains",
+        "It is required before a component is allowed to receive any props",
         "It repeats, or it has a name you would say out loud, like the lesson card"
       ],
       "correct": 3,
@@ -52,10 +52,10 @@
       "stage": "post",
       "question": "You run create-next-app. Which statement about the components in src/app is true by default?",
       "options": [
-        "They all run only in the browser",
+        "They run only in the browser, so the first HTML is empty",
         "They are Server Components unless a file says \"use client\"",
-        "They need \"use client\" to render",
-        "They cannot receive props"
+        "They need \"use client\" at the top to render at all in the App Router",
+        "They cannot receive props, so data must come from global variables"
       ],
       "correct": 1,
       "explanation": "In the App Router every component is a Server Component by default, which is fine for components that only show data."
@@ -64,10 +64,10 @@
       "stage": "post",
       "question": "An agent writes <div onClick={...}> for a button and puts all the data, markup and styling for a pricing section in one 300-line file. What do you ask for?",
       "options": [
-        "Nothing: it works",
-        "Add more divs for spacing",
-        "A real <button>, typed props, and the data separated from a smaller component",
-        "Make every line its own file"
+        "Leave it as it is, since it works and the page renders",
+        "Add more divs for spacing and a comment explaining the layout",
+        "A real button, typed props, and the data apart from a smaller component",
+        "Make every line of the file its own separate component"
       ],
       "correct": 2,
       "explanation": "Semantic elements give keyboard and screen reader behaviour for free, and small typed components are easier to review and reuse."

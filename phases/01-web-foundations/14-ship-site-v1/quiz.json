@@ -4,10 +4,10 @@
       "stage": "pre",
       "question": "What does a CDN do for your static site?",
       "options": [
-        "Writes your code",
-        "Replaces DNS",
-        "Compiles TypeScript",
-        "Stores copies on servers worldwide and serves them close to each visitor"
+        "It writes your site's code and fixes errors in it",
+        "It replaces DNS so that visitors reach your site directly",
+        "It compiles TypeScript into JavaScript for each visitor",
+        "Serves copies from servers close to each visitor"
       ],
       "correct": 3,
       "explanation": "Shorter distance means faster loads for people everywhere."
@@ -16,10 +16,10 @@
       "stage": "check",
       "question": "With Vercel connected to GitHub, what happens when you push to main?",
       "options": [
-        "Nothing until you upload files",
-        "The repo is deleted",
+        "Nothing happens until you upload the files yourself",
+        "The repository is deleted and recreated from the new commit",
         "A build runs and a new version deploys automatically",
-        "Only a preview is created"
+        "Only a preview deployment is created, and production stays unchanged"
       ],
       "correct": 2,
       "explanation": "Continuous deployment: each push to the main branch builds and ships."
@@ -28,10 +28,10 @@
       "stage": "check",
       "question": "What is a preview URL for?",
       "options": [
-        "Your final production site",
+        "Your final production site, shared with every visitor",
         "Checking a pull request's changes live before merging",
-        "Sharing your password",
-        "Search engines only"
+        "Sharing your password with a teammate so they can test it",
+        "Making the site visible to search engines before launch"
       ],
       "correct": 1,
       "explanation": "Each pull request gets its own deploy, so you can check changes safely."
@@ -41,9 +41,9 @@
       "question": "Your site works locally but the live lesson page is blank. What do you check first?",
       "options": [
         "The browser console and Network tab on the live URL",
-        "Rewrite the site",
-        "Buy a domain",
-        "Change the font"
+        "Rewrite the whole site from scratch in another framework",
+        "Buy a custom domain so the address looks more professional",
+        "Change the font in case it is failing to load"
       ],
       "correct": 0,
       "explanation": "Errors and failed requests show you exactly what broke, such as a missing build output or wrong path."
@@ -52,9 +52,9 @@
       "stage": "post",
       "question": "What do og:title, og:description and og:image control?",
       "options": [
-        "Page load speed",
-        "The browser tab colour",
-        "Keyboard shortcuts",
+        "The speed at which the page loads on mobile networks",
+        "The colour of the browser tab for visitors",
+        "The keyboard shortcuts available on the page",
         "How your link looks when shared on social platforms"
       ],
       "correct": 3,
@@ -64,10 +64,10 @@
       "stage": "post",
       "question": "An agent says your site is 'launch ready'. What should you do?",
       "options": [
-        "Launch immediately",
-        "Ask a different agent",
+        "Launch immediately, since an agent has already checked it",
+        "Ask a second agent to say the same thing again",
         "Check its claims yourself in the browser against your checklist",
-        "Ignore it"
+        "Ignore its review and rely on your first impression"
       ],
       "correct": 2,
       "explanation": "An agent's review is a draft. You verify before you ship."

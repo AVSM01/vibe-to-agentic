@@ -4,10 +4,10 @@
       "stage": "pre",
       "question": "Why design for phones first?",
       "options": [
-        "Phones are the only devices",
-        "Most users are on phones, and adding to a simple layout is easier than repairing a complex one",
-        "Desktop CSS doesn't work",
-        "It's required by Google"
+        "Phones are the only devices people use to open websites now",
+        "Most users are on phones, and adding to a simple layout is easier",
+        "Desktop CSS does not work on phones, so it has to come second",
+        "It is required by Google, or the site will not be indexed"
       ],
       "correct": 1,
       "explanation": "Starting small means bigger screens add layout rather than undoing it."
@@ -28,9 +28,9 @@
       "stage": "check",
       "question": "Why use min-width media queries when working mobile-first?",
       "options": [
-        "They're faster",
-        "max-width doesn't exist",
-        "Browsers ignore max-width",
+        "They are faster for the browser to evaluate than max-width queries",
+        "max-width queries do not exist in current versions of CSS",
+        "Browsers ignore max-width queries when they are mixed with other rules",
         "Each query adds to the layout as screens get bigger, so you rarely undo rules"
       ],
       "correct": 3,
@@ -40,10 +40,10 @@
       "stage": "check",
       "question": "Why set width and height attributes on <img>?",
       "options": [
-        "To make images bigger",
-        "For SEO only",
-        "So the browser reserves space and the page doesn't jump while images load",
-        "To disable lazy loading"
+        "To make the images bigger on screen, whatever their real size",
+        "For SEO only, because search engines read these two attributes",
+        "So the browser reserves space and the page doesn't jump as images load",
+        "To disable lazy loading so every image appears straight away"
       ],
       "correct": 2,
       "explanation": "Reserved space prevents layout shift, a key part of perceived speed."
@@ -52,10 +52,10 @@
       "stage": "post",
       "question": "How should you choose breakpoints?",
       "options": [
-        "Use a list of popular device sizes",
+        "Copy a list of popular device sizes and use exactly those",
         "Resize slowly and add one where your content starts to look wrong",
-        "Always use 768px only",
-        "Never use breakpoints"
+        "Always use 768px only, because it is the standard tablet width",
+        "Never use breakpoints, because flexible layouts need none"
       ],
       "correct": 1,
       "explanation": "Content-driven breakpoints work for every device, including ones that don't exist yet."
@@ -64,10 +64,10 @@
       "stage": "post",
       "question": "An agent's pricing table scrolls sideways on a 360px phone. A good fix is to:",
       "options": [
-        "Stack the plans as cards on small screens and show the table only when there's room",
-        "Tell users to rotate their phones",
-        "Make the font 6px",
-        "Remove the pricing"
+        "Stack plans as cards on small screens; show the table when there's room",
+        "Tell users to rotate their phones so the table has room",
+        "Make the font 6px so the whole table fits on the screen",
+        "Remove the pricing table and ask visitors to email you"
       ],
       "correct": 0,
       "explanation": "Restructure the content for small screens rather than squeezing a desktop layout."

@@ -16,10 +16,10 @@
       "stage": "check",
       "question": "What belongs in CLAUDE.md (or AGENTS.md)?",
       "options": [
-        "The full spec for every feature",
-        "Your passwords and API keys",
-        "Short standing rules the agent needs every session: stack, conventions, never-do items",
-        "A copy of every lesson in the course"
+        "The full spec for every feature you plan to build this year",
+        "Your passwords and API keys so the agent can sign in for you",
+        "Short standing rules: the stack, conventions and never-do items",
+        "A copy of every lesson in the course so the agent can read them"
       ],
       "correct": 2,
       "explanation": "Project rules are read on every turn, so they should be short and always relevant. Feature details go in specs."
@@ -28,10 +28,10 @@
       "stage": "check",
       "question": "Why ask 'should this app exist?' before writing a spec?",
       "options": [
-        "To delay the work",
-        "Because a simpler tool or one model call might solve the problem without building an app",
-        "Because agents refuse to build apps without it",
-        "It's required by law"
+        "To delay the work until you feel completely ready to start",
+        "A simpler tool or one model call may solve it without an app",
+        "Because agents refuse to build any app unless you have asked it first",
+        "Because it is required by law before any software is built in India"
       ],
       "correct": 1,
       "explanation": "Some apps copy how software used to be built. Checking first can save weeks of building the wrong thing."
@@ -41,9 +41,9 @@
       "question": "In a spec, what is the 'out of scope' section for?",
       "options": [
         "Naming things v1 will not include, so the agent doesn't build them",
-        "Listing features for the marketing page",
-        "Listing bugs to fix later",
-        "Describing the competition"
+        "Listing features for the marketing page of the finished product",
+        "Listing bugs that you plan to fix in a later version of the app",
+        "Describing the competition and how your app is different from theirs"
       ],
       "correct": 0,
       "explanation": "Agents tend to add features they think are helpful. Writing down what's out keeps v1 small and finishable."
@@ -52,10 +52,10 @@
       "stage": "post",
       "question": "The agent's plan includes a login system your spec put out of scope. What does that tell you?",
       "options": [
-        "The spec is wrong and must include logins",
-        "Agents always know better, so accept it",
-        "Nothing; plans don't matter",
-        "Either the spec wasn't clear enough or the agent ignored it; fix whichever it is"
+        "The spec is wrong and must be changed to include logins",
+        "Agents always know better than the spec, so you should accept it",
+        "Nothing important, because plans do not affect what the agent builds",
+        "The spec wasn't clear enough, or the agent ignored it; fix whichever"
       ],
       "correct": 3,
       "explanation": "Every mismatch between plan and spec is information: tighten the spec or correct the agent. That's the spec-plan-check loop."
@@ -64,10 +64,10 @@
       "stage": "post",
       "question": "Which split of work matches agentic engineering?",
       "options": [
-        "The agent writes the spec; you write the code",
-        "The agent does everything; you only deploy",
-        "You own the top-level decisions in the spec; the agent fills in code; you check it against the spec",
-        "You write everything; the agent only reviews"
+        "The agent writes the spec and decisions while you write all the code",
+        "The agent does everything end to end and you only press deploy",
+        "You own the decisions in the spec; the agent writes code; you check it",
+        "You write everything yourself and the agent only reviews your finished work"
       ],
       "correct": 2,
       "explanation": "You decide and verify; the agent implements. That's the working split for the rest of the course."

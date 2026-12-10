@@ -41,3 +41,15 @@ export function checkAnswerBalance(corrects: number[]): string[] {
   }
   return errors;
 }
+
+/** Across all quizzes: the correct option may be the single longest option in at most 40% of questions (checked from 20 questions up). */
+export function checkLengthBias(questions: { options: string[]; correct: number }[]): string[] {
+  if (questions.length < 20) return [];
+  const longest = questions.filter(({ options, correct }) => {
+    const len = options.map((o) => o.length);
+    const max = Math.max(...len);
+    return len[correct] === max && len.filter((n) => n === max).length === 1;
+  }).length;
+  if (longest / questions.length <= 0.4) return [];
+  return [`quizzes: the correct answer is the longest option in ${longest} of ${questions.length} questions; make wrong options as long and as plausible as the right one`];
+}

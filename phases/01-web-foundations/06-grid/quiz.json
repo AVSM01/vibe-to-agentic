@@ -4,10 +4,10 @@
       "stage": "pre",
       "question": "What makes grid different from flexbox?",
       "options": [
-        "Grid only works on phones",
-        "Grid can't use gaps",
-        "There's no difference",
-        "Grid handles rows and columns together; flex lines things up in one direction"
+        "Grid only works on phones and flexbox only works on desktops",
+        "Grid cannot use gaps between items, but flexbox can",
+        "There is no difference, because they do exactly the same job",
+        "Grid handles rows and columns; flex works in one direction"
       ],
       "correct": 3,
       "explanation": "Grid is two-dimensional; flex is one-dimensional."
@@ -16,10 +16,10 @@
       "stage": "check",
       "question": "What does 1fr mean?",
       "options": [
-        "1 pixel",
-        "1% of the page",
+        "One pixel of width, applied to every column in the grid",
+        "One percent of the page width, regardless of the other columns",
         "One fraction of the leftover space",
-        "One frame per second"
+        "One frame per second of animation on the grid items"
       ],
       "correct": 2,
       "explanation": "fr shares out the space left after fixed tracks."
@@ -28,10 +28,10 @@
       "stage": "check",
       "question": "What does repeat(auto-fit, minmax(260px, 1fr)) do?",
       "options": [
-        "Always makes 260 columns",
+        "It always makes exactly 260 columns whatever the screen width",
         "Fits as many columns of at least 260px as the width allows",
-        "Makes one column",
-        "Breaks on phones"
+        "It makes a single column that is at most 260px wide",
+        "It breaks on phones because 260px is too wide for them"
       ],
       "correct": 1,
       "explanation": "It creates a responsive card grid in one line: more columns when there's room, fewer when there isn't."
@@ -52,10 +52,10 @@
       "stage": "post",
       "question": "Why are grid-template-areas useful for page layouts?",
       "options": [
-        "They make CSS shorter in every case",
-        "They're required for grid",
-        "They make pages load faster",
-        "They describe the layout visually by name, so it's easy to read and rearrange"
+        "They make the CSS shorter in every case and so load faster",
+        "They are required for any grid layout to work at all",
+        "They make pages load faster by skipping layout calculation",
+        "They describe the layout by name, so it is easy to rearrange"
       ],
       "correct": 3,
       "explanation": "Named areas read like a map of the page, and rearranging them in a media query is easy."
@@ -64,10 +64,10 @@
       "stage": "post",
       "question": "An agent built a dashboard with five levels of nested flex containers. What's a likely improvement?",
       "options": [
-        "Add more nesting",
-        "Switch to tables",
+        "Add even more nested containers so each part has its own box",
+        "Switch the whole layout to a table, which is simpler to maintain",
         "Use one grid with named areas for the big layout",
-        "Use absolute positioning"
+        "Use absolute positioning for every box so nothing moves"
       ],
       "correct": 2,
       "explanation": "Grid can describe the whole page layout directly, removing deep nesting."

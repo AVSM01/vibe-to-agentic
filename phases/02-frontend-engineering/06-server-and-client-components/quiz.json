@@ -16,10 +16,10 @@
       "stage": "check",
       "question": "What does putting \"use client\" at the top of a file do?",
       "options": [
-        "Makes the component run only on the server",
-        "Marks a boundary: that file and what it imports are shipped to the browser",
-        "Disables rendering on the server",
-        "Makes it faster by itself"
+        "Makes the component run only on the server and never ship code",
+        "Marks a boundary: that file and its imports ship to the browser",
+        "Disables rendering on the server, so the page starts blank",
+        "Makes the component faster by itself, with no other change"
       ],
       "correct": 1,
       "explanation": "Everything inside the boundary becomes part of the browser bundle, so keep the boundary small."
@@ -28,10 +28,10 @@
       "stage": "check",
       "question": "Which prop can a Server Component pass to a Client Component?",
       "options": [
-        "An onClick function it defined",
-        "A class instance with methods",
+        "An onClick function that it defined next to the component",
+        "A class instance with methods that the child can call",
         "A plain object containing strings and numbers",
-        "A database connection"
+        "An open database connection that the child can reuse"
       ],
       "correct": 2,
       "explanation": "Props crossing the boundary must be serialisable. Functions and class instances cannot cross."
@@ -40,10 +40,10 @@
       "stage": "check",
       "question": "Why is NEXT_PUBLIC_API_SECRET a mistake?",
       "options": [
-        "Next.js blocks the name",
-        "It slows the build",
-        "It can only be read on the server",
-        "NEXT_PUBLIC_ variables are included in the browser bundle for everyone to read"
+        "Next.js blocks the name and the build fails immediately",
+        "It slows the build because every page is rendered twice",
+        "It can only be read on the server, so it stays secret",
+        "NEXT_PUBLIC_ variables go into the browser bundle for everyone"
       ],
       "correct": 3,
       "explanation": "Public-prefixed variables are inlined into client JavaScript. Keep secrets in server-only variables."
@@ -53,9 +53,9 @@
       "question": "A page with generateStaticParams that reads only build-time files is best described as:",
       "options": [
         "Static: built once into HTML at build time",
-        "Rendered on every request",
-        "Rendered only in the browser",
-        "Impossible in the App Router"
+        "Rendered fresh on every request by the server",
+        "Rendered only in the browser, after the JavaScript loads",
+        "Impossible in the App Router, which has no static pages"
       ],
       "correct": 0,
       "explanation": "No request-time data means Next.js can pre-render it and serve it from a CDN."
@@ -64,10 +64,10 @@
       "stage": "post",
       "question": "An agent builds a client-side fetch in useEffect with a loading spinner to show five GitHub commits on the home page. What is the better design?",
       "options": [
-        "Keep it, since effects are for fetching",
-        "Fetch in an async Server Component and render the result as HTML",
-        "Move it to the layout",
-        "Store the commits in localStorage"
+        "Keep it as it is, since effects are meant for fetching",
+        "Fetch in an async Server Component and render HTML",
+        "Move the fetch into the layout so it runs only once",
+        "Store the commits in localStorage and read them back"
       ],
       "correct": 1,
       "explanation": "The server can fetch and send finished HTML, so no spinner, no extra JavaScript and content visible to search engines."

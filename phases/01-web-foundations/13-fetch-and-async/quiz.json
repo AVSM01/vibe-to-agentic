@@ -4,10 +4,10 @@
       "stage": "pre",
       "question": "A fetch returns 404. What does fetch do by default?",
       "options": [
-        "Throws an error",
+        "Throws an error that you can catch with try and catch",
         "Resolves normally; you must check res.ok",
-        "Retries automatically",
-        "Returns null"
+        "Retries the request automatically up to three times",
+        "Returns null instead of a response object"
       ],
       "correct": 1,
       "explanation": "fetch only rejects on network failure. HTTP error codes still resolve, so check res.ok."
@@ -17,9 +17,9 @@
       "question": "What does await pause?",
       "options": [
         "Only the current async function",
-        "The whole page",
-        "All JavaScript on the page",
-        "The network"
+        "The whole page, until the awaited promise settles",
+        "All JavaScript running on the page, in every function",
+        "The network, so no other request can be sent"
       ],
       "correct": 0,
       "explanation": "The rest of the page keeps running. The function continues when the promise settles."
@@ -28,9 +28,9 @@
       "stage": "check",
       "question": "Which three states should every data request design for?",
       "options": [
-        "Start, middle, end",
-        "Online, offline, slow",
-        "Get, post, delete",
+        "Start, middle and end of the page's lifetime",
+        "Online, offline and slow, depending on the connection",
+        "Get, post and delete, the three request methods",
         "Loading, success, error"
       ],
       "correct": 3,
@@ -40,10 +40,10 @@
       "stage": "check",
       "question": "Two independent requests are awaited one after another. How can you make it faster?",
       "options": [
-        "Use var",
-        "Add setTimeout",
+        "Declare the variables with var instead of let",
+        "Add a setTimeout between the two requests",
         "Run them together with Promise.all",
-        "Use innerHTML"
+        "Put the results into innerHTML as they arrive"
       ],
       "correct": 2,
       "explanation": "Promise.all starts both at once, so you wait for the slower one instead of the sum."
@@ -52,10 +52,10 @@
       "stage": "post",
       "question": "When is it unsafe to put fetched content into innerHTML?",
       "options": [
-        "Never",
-        "When the content comes from users or other sites and isn't sanitised",
-        "Only on mobile",
-        "Only for markdown"
+        "Never, because the browser sanitises it before showing it",
+        "When it comes from users or other sites and isn't sanitised",
+        "Only on mobile browsers, which are less strict",
+        "Only when the content is markdown rather than plain text"
       ],
       "correct": 1,
       "explanation": "innerHTML runs any HTML it's given, including scripts in some forms. Sanitise untrusted content."
@@ -65,9 +65,9 @@
       "question": "Why can your page read files from raw.githubusercontent.com?",
       "options": [
         "Because that server allows cross-origin reads (CORS)",
-        "Because it's on the same domain",
-        "Because GitHub is a CDN",
-        "Because fetch ignores origins"
+        "Because that server is on the same domain as your page",
+        "Because GitHub is a CDN, which is allowed to share any file",
+        "Because fetch ignores origin rules for text files"
       ],
       "correct": 0,
       "explanation": "Browsers block cross-origin reads unless the server sends permission headers. GitHub's raw server does."

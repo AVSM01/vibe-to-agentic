@@ -4,9 +4,9 @@
       "stage": "pre",
       "question": "Which of these is part of making a site 'operable'?",
       "options": [
-        "Adding alt text",
-        "Using valid HTML",
-        "Writing clear labels",
+        "Adding alt text to every informative image on the page",
+        "Using valid HTML that passes the validator without errors",
+        "Writing clear labels on every form field and button",
         "Making everything work with a keyboard"
       ],
       "correct": 3,
@@ -16,10 +16,10 @@
       "stage": "check",
       "question": "Why is `outline: none` on focused elements harmful?",
       "options": [
-        "It slows the page down",
-        "It breaks screen readers completely",
+        "It slows the page down because the browser redraws the element",
+        "It breaks screen readers completely so they stop reading",
         "Keyboard users can no longer see where they are",
-        "It changes the font"
+        "It changes the font on the focused element"
       ],
       "correct": 2,
       "explanation": "Without a visible focus indicator, keyboard users are navigating blind. Style the outline; don't remove it."
@@ -28,10 +28,10 @@
       "stage": "check",
       "question": "A purely decorative background flourish is an <img>. What alt text should it have?",
       "options": [
-        "A detailed description",
+        "A detailed description of what the flourish looks like",
         "alt=\"\" so screen readers skip it",
-        "alt=\"image\"",
-        "No alt attribute at all"
+        "alt=\"image\", so screen readers announce that something is there",
+        "No alt attribute at all, which is always treated as empty"
       ],
       "correct": 1,
       "explanation": "Empty alt tells assistive tech the image carries no information. A missing alt makes some readers announce the file name."
@@ -64,10 +64,10 @@
       "stage": "post",
       "question": "Why prefer <button> over <div role=\"button\" tabindex=\"0\">?",
       "options": [
-        "Divs can't be styled",
-        "ARIA is not allowed in HTML",
+        "Divs can't be styled to look like buttons in modern CSS",
+        "ARIA is not allowed inside HTML documents, so the role is ignored",
         "The native element includes keyboard behaviour and semantics for free",
-        "Buttons load faster"
+        "Buttons load faster because browsers cache them differently"
       ],
       "correct": 2,
       "explanation": "The first rule of ARIA: use native HTML when it does the job. The div version needs key handling rebuilt by hand."

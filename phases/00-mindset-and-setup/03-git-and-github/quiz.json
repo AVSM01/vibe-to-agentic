@@ -4,10 +4,10 @@
       "stage": "pre",
       "question": "An agent changed many files and something broke. What does version control give you?",
       "options": [
-        "Automatic bug fixes",
+        "Automatic bug fixes for the code the agent changed in those files",
         "An exact list of what changed, and a way to undo any of it",
-        "Faster code",
-        "A backup of your whole computer"
+        "Faster code, because Git removes unused lines from every commit",
+        "A full backup of your whole computer, including files outside the project"
       ],
       "correct": 1,
       "explanation": "Git records every change as snapshots. You can see exactly what the agent did and roll back the parts you don't want."
@@ -17,9 +17,9 @@
       "question": "What is the difference between Git and GitHub?",
       "options": [
         "Git tracks history on your computer; GitHub hosts copies of repos online",
-        "They are the same thing",
-        "GitHub tracks history; Git is the website",
-        "Git is for teams, GitHub is for individuals"
+        "They are the same thing; GitHub is just Git's name on the web",
+        "GitHub tracks history on your computer and Git is the website",
+        "Git is meant for teams while GitHub is meant for individual developers"
       ],
       "correct": 0,
       "explanation": "Git is the tool on your machine. GitHub is a hosting service for Git repos, used for backup, sharing and collaboration."
@@ -28,9 +28,9 @@
       "stage": "check",
       "question": "You ran `git add notes.md` but not `git commit`. Where is the change?",
       "options": [
-        "In the commit history",
-        "On GitHub",
-        "Deleted",
+        "In the commit history, where it is saved permanently",
+        "On GitHub, where other people can already see it",
+        "Deleted, because it was never committed to the repository",
         "In the staging area, waiting for the next commit"
       ],
       "correct": 3,
@@ -52,10 +52,10 @@
       "stage": "post",
       "question": "Why try an agent's risky change on a branch?",
       "options": [
-        "Branches make code run faster",
+        "Branches make code run faster than it does on the main branch",
         "If it fails you can throw the branch away and main stays untouched",
-        "GitHub only accepts code from branches",
-        "Branches stop agents from making mistakes"
+        "GitHub only accepts code that was written on a branch",
+        "Branches stop agents from making mistakes in the files they edit"
       ],
       "correct": 1,
       "explanation": "A branch isolates an experiment. Merge it if it works, delete it if it doesn't, and main stays safe either way."
@@ -65,9 +65,9 @@
       "question": "You already pushed a bad commit. Which undo is safe for others who pulled it?",
       "options": [
         "git revert, which adds a new commit undoing the bad one",
-        "git reset --hard, then force-push",
-        "Delete the repo and create a new one",
-        "Edit the files back by hand without committing"
+        "git reset --hard followed by a force-push to rewrite the shared history",
+        "Delete the repository and create a fresh one with the fixed files",
+        "Edit the files back by hand and leave the bad commit in place uncommitted"
       ],
       "correct": 0,
       "explanation": "`git revert` keeps history intact and adds an undo commit. Rewriting pushed history with reset and force-push breaks other people's copies."

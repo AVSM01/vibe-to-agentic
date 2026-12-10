@@ -4,9 +4,9 @@
       "stage": "pre",
       "question": "What happens to TypeScript types when the code runs in the browser?",
       "options": [
-        "They are checked again at runtime",
-        "They slow the page down",
-        "The browser ignores the file",
+        "They are checked again at runtime, which slows the page down",
+        "They are sent to the browser, which ignores them quietly",
+        "They are turned into comments that the browser can still read",
         "They were removed by the compiler; only plain JS runs"
       ],
       "correct": 3,
@@ -16,10 +16,10 @@
       "stage": "check",
       "question": "Why does TypeScript make you handle null after document.querySelector?",
       "options": [
-        "To annoy you",
-        "Because querySelector is deprecated",
+        "To annoy you into adding comments to every line of code",
+        "Because querySelector is deprecated and will soon be removed",
         "It returns Element | null, and using null would crash at runtime",
-        "It doesn't"
+        "Because the DOM does not actually allow elements to be missing"
       ],
       "correct": 2,
       "explanation": "With strict mode on, TypeScript surfaces the 'cannot read properties of null' bug before it happens."
@@ -28,10 +28,10 @@
       "stage": "check",
       "question": "Which is the safest fix for a type error an agent can't solve?",
       "options": [
-        "Add `any`",
+        "Add `any` to the variable so the error goes away at once",
         "Understand the real type and handle the missing case",
-        "Add // @ts-ignore",
-        "Turn off strict mode"
+        "Add // @ts-ignore above the line and move on to the next error",
+        "Turn off strict mode for the whole project so it stops complaining"
       ],
       "correct": 1,
       "explanation": "Escape hatches silence the checker without fixing the bug it found."
@@ -41,9 +41,9 @@
       "question": "What does `status: \"written\" | \"planned\"` allow?",
       "options": [
         "Only the two strings written and planned",
-        "Any string",
-        "Only booleans",
-        "Nothing until assigned"
+        "Any string at all, since strings are one type in the end",
+        "Only booleans, because the bar means or between true and false",
+        "Nothing, until a value has been assigned to the variable"
       ],
       "correct": 0,
       "explanation": "A union of literal types restricts the value to the listed options."
@@ -52,9 +52,9 @@
       "stage": "post",
       "question": "Do you usually need to annotate `const n = 3`?",
       "options": [
-        "Yes, always",
-        "Only in strict mode",
-        "Only in functions",
+        "Yes, always, or the compiler will refuse to build",
+        "Only when strict mode is turned on in the config",
+        "Only inside functions, never at the top level of a file",
         "No, TypeScript infers number"
       ],
       "correct": 3,
@@ -64,10 +64,10 @@
       "stage": "post",
       "question": "An agent used `el!.textContent = 'Hi'`. What's the risk?",
       "options": [
-        "None",
-        "It makes the code slower",
-        "If el is ever missing, it crashes at runtime despite passing type checks",
-        "It changes the type to any"
+        "No risk, since the exclamation mark checks for null first",
+        "It makes the code slower because it adds a runtime check",
+        "If el is ever missing it crashes, despite passing the type check",
+        "It silently changes the element's type to any"
       ],
       "correct": 2,
       "explanation": "The ! assertion tells the compiler 'trust me'. If you're wrong, users find out."

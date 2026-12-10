@@ -5,9 +5,9 @@
       "question": "Which of these is server state?",
       "options": [
         "A list of commits fetched from the GitHub API",
-        "Whether a dialog is open",
-        "The text typed in a search box",
-        "Which tab is selected"
+        "Whether a dialog is currently open",
+        "The text the visitor has typed in a search box",
+        "Which tab on the lesson page is currently selected"
       ],
       "correct": 0,
       "explanation": "Server state is a copy of data owned elsewhere. It can be stale, shared and refetched. UI state belongs only to the browser."
@@ -16,10 +16,10 @@
       "stage": "check",
       "question": "Your queryFn calls fetch and the server returns a 404 with an HTML error page. Query shows success. Why?",
       "options": [
-        "Query ignores HTTP status codes by design",
-        "404 is treated as success in v5",
-        "The queryKey was wrong",
-        "fetch does not throw on 404, so the function resolved; you must check res.ok and throw"
+        "Query ignores HTTP status codes by design and always reports success",
+        "A 404 is treated as success in version 5, unlike earlier versions",
+        "The queryKey was wrong, so Query found a cached error page",
+        "fetch does not throw on 404, so you must check res.ok and throw"
       ],
       "correct": 3,
       "explanation": "A resolved promise means success to Query. Throw an error when the response is not OK so the error state works."
@@ -28,10 +28,10 @@
       "stage": "check",
       "question": "What is the difference between isPending and isFetching?",
       "options": [
-        "They are aliases",
-        "isPending means no data yet; isFetching means a request is in flight, even with data shown",
-        "isPending is for mutations only",
-        "isFetching means the request failed"
+        "They are aliases for the same flag, kept for compatibility",
+        "isPending means no data yet; isFetching means a request is in flight",
+        "isPending is for mutations only, and isFetching is for queries",
+        "isFetching means that the request has already failed"
       ],
       "correct": 1,
       "explanation": "You can have data on screen while a background refetch is running, which is when isFetching is true and isPending is false."
@@ -40,10 +40,10 @@
       "stage": "check",
       "question": "What should go into the queryKey for the commits of a chosen repo?",
       "options": [
-        "Only the word commits",
-        "The component's name",
+        "Only the word commits, since the function already knows the repo",
+        "The component's name, so each component has its own cache",
         "Every input the data depends on, such as [\"commits\", owner, repo]",
-        "A random id on each render"
+        "A random id generated on each render to avoid collisions"
       ],
       "correct": 2,
       "explanation": "Same key means same cache entry, and a changed key triggers a fetch. Leaving out an input shows the wrong repo's data."
@@ -52,10 +52,10 @@
       "stage": "post",
       "question": "By default, when is cached query data considered stale, and what follows?",
       "options": [
-        "Immediately, so Query may refetch on mount, focus or reconnect unless you set staleTime",
-        "After one hour, then it is deleted",
-        "Never, it is permanent",
-        "Only when you call invalidateQueries"
+        "Immediately, so it may refetch on mount or focus unless staleTime is set",
+        "After one hour, and then it is deleted from the cache",
+        "Never, because cached data is permanent until the page closes",
+        "Only when you call invalidateQueries by hand"
       ],
       "correct": 0,
       "explanation": "staleTime defaults to zero. Set a longer staleTime for data that rarely changes to avoid needless refetching."
@@ -64,10 +64,10 @@
       "stage": "post",
       "question": "An agent builds data loading with useEffect and three useState calls for a request the user can refresh. What is the better design?",
       "options": [
-        "Keep it, but add more useEffect hooks",
-        "Store the response in the URL",
-        "Fetch in the layout and ignore errors",
-        "useQuery, which provides caching, retries, refetching and the three states"
+        "Keep it, but add more useEffect hooks to cover the missing cases",
+        "Store the response in the URL so it survives a refresh",
+        "Fetch in the layout and ignore errors to keep the code short",
+        "useQuery, which handles caching, retries, refetching and the three states"
       ],
       "correct": 3,
       "explanation": "A server-state library handles the cases hand-written effects usually get wrong, such as races, duplicates and retries."

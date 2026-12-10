@@ -1,6 +1,6 @@
 import { readFileSync, existsSync, readdirSync } from "node:fs";
 import { join } from "node:path";
-import { validateQuiz, checkAnswerBalance } from "./lib/quiz.js";
+import { validateQuiz, checkAnswerBalance, checkLengthBias } from "./lib/quiz.js";
 import { validateLesson } from "./lib/lesson.js";
 import { validateCurriculum, findUnregisteredLessons, type Curriculum } from "./lib/curriculum.js";
 import { validateSkill } from "./lib/skill.js";
@@ -22,6 +22,7 @@ if (!curriculum || !Array.isArray(curriculum.units)) {
 }
 
 const corrects: number[] = [];
+const allQuestions: { options: string[]; correct: number }[] = [];
 for (const l of curriculum.units.flatMap((u) => u.lessons ?? [])) {
   if (!l.path) continue;
   const md = join(l.path, "lesson.md"), quiz = join(l.path, "quiz.json");
@@ -30,11 +31,15 @@ for (const l of curriculum.units.flatMap((u) => u.lessons ?? [])) {
     try {
       const data = JSON.parse(readFileSync(join(root, quiz), "utf8"));
       errors.push(...validateQuiz(data, quiz));
-      for (const q of data.questions ?? []) if (typeof q.correct === "number") corrects.push(q.correct);
+      for (const q of data.questions ?? []) if (typeof q.correct === "number") {
+        corrects.push(q.correct);
+        if (Array.isArray(q.options) && q.options.every((o: unknown) => typeof o === "string")) allQuestions.push({ options: q.options, correct: q.correct });
+      }
     } catch (e) { errors.push(`${quiz}: not valid JSON (${(e as Error).message})`); }
   }
 }
 errors.push(...checkAnswerBalance(corrects));
+errors.push(...checkLengthBias(allQuestions));
 
 const lessonDirs: string[] = [];
 for (const top of ["phases", "tracks"]) {

@@ -4,10 +4,10 @@
       "stage": "pre",
       "question": "What does display: flex do to a container's children?",
       "options": [
-        "Hides them",
+        "It hides the children until the container is clicked",
         "Lays them out along one axis and lets them share space",
-        "Makes them all the same colour",
-        "Turns them into a table"
+        "It makes every child the same colour as the container",
+        "It turns the children into a table with rows and columns"
       ],
       "correct": 1,
       "explanation": "Direct children become flex items arranged along the main axis."
@@ -52,10 +52,10 @@
       "stage": "post",
       "question": "An agent centred a box with fixed pixel margins. What's the risk?",
       "options": [
-        "None",
+        "There is no risk, since fixed margins always centre a box",
         "It breaks when the screen size or content changes",
-        "Pixels aren't valid CSS",
-        "It only works in Firefox"
+        "Pixels are not valid CSS values for margins at all",
+        "It only works in Firefox and fails in every other browser"
       ],
       "correct": 1,
       "explanation": "Magic numbers fit one situation. Flexbox centring adapts to any size."
@@ -65,9 +65,9 @@
       "question": "What does flex: 1 on several items mean?",
       "options": [
         "They grow to fill the free space and share it equally",
-        "Each item is 1px wide",
-        "Only the first item grows",
-        "They can't shrink"
+        "Each item becomes exactly 1px wide and the rest is empty",
+        "Only the first item grows and all the others stay fixed",
+        "They cannot grow at all, they only shrink when space runs out"
       ],
       "correct": 0,
       "explanation": "flex: 1 lets items grow and share leftover space evenly."

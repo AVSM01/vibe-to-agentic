@@ -4,9 +4,9 @@
       "stage": "pre",
       "question": "In the Next.js App Router, which file makes the URL /phases/p02 show a page?",
       "options": [
-        "app/phases/p02.tsx",
-        "app/routes/phases.tsx",
-        "app/phases/layout.tsx",
+        "app/phases/p02.tsx, with the folder name as the file name",
+        "app/routes/phases.tsx, since routes live in a routes folder",
+        "app/phases/layout.tsx, which renders at the matching URL",
         "app/phases/[phase]/page.tsx"
       ],
       "correct": 3,
@@ -40,10 +40,10 @@
       "stage": "check",
       "question": "What does generateStaticParams do for a dynamic route?",
       "options": [
-        "Fetches params in the browser",
-        "Validates params at runtime only",
+        "Fetches the params in the browser after the page has loaded",
+        "Checks the params at runtime only, never at build time",
         "Tells Next.js which ids to pre-build as static pages at build time",
-        "Disables the 404 page"
+        "Disables the 404 page so every id shows some content"
       ],
       "correct": 2,
       "explanation": "It returns the list of param sets, so each lesson page is built once into static HTML."
@@ -64,10 +64,10 @@
       "stage": "post",
       "question": "An agent writes <a href=\"/phases/p02\"> for internal links across your app. What is the better choice, and why?",
       "options": [
-        "Keep <a>, because it is faster",
+        "Keep the plain anchor, because it is faster than any component",
         "next/link's Link, which prefetches and navigates without a full reload",
-        "Use window.location in every click handler",
-        "Use an iframe"
+        "Use window.location inside click handlers for every link",
+        "Use an iframe so each page loads in isolation from the others"
       ],
       "correct": 1,
       "explanation": "Link gives client-side navigation and prefetching for internal routes. Plain anchors are for external sites."

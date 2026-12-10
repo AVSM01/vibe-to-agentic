@@ -47,3 +47,24 @@ describe("checkAnswerBalance", () => {
     expect(checkAnswerBalance([0, 1, 2, 3, 0, 1, 2, 3, 0, 1, 2, 3, 0, 1, 2, 3, 0, 1, 2, 3])).toEqual([]);
   });
 });
+
+import { checkLengthBias } from "../scripts/lib/quiz.js";
+describe("checkLengthBias", () => {
+  const longest = { options: ["a", "bb", "this one is clearly the longest", "dd"], correct: 2 };
+  const shortest = { options: ["much longer wrong answer", "x", "another long wrong one", "wrong again here"], correct: 1 };
+  it("rejects a set where the correct option is the longest more than 40% of the time", () => {
+    const errs = checkLengthBias([...Array(18).fill(longest), shortest, shortest]);
+    expect(errs).toHaveLength(1);
+    expect(errs[0]).toMatch(/longest option/i);
+  });
+  it("accepts a set where the correct option is rarely the longest", () => {
+    expect(checkLengthBias([...Array(5).fill(longest), ...Array(15).fill(shortest)])).toEqual([]);
+  });
+  it("skips sets under 20 questions", () => {
+    expect(checkLengthBias(Array(10).fill(longest))).toEqual([]);
+  });
+  it("does not count a tie for longest", () => {
+    const tie = { options: ["same", "same", "same", "same"], correct: 0 };
+    expect(checkLengthBias(Array(20).fill(tie))).toEqual([]);
+  });
+});

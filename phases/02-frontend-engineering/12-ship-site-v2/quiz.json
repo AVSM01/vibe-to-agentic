@@ -5,9 +5,9 @@
       "question": "Your journey repo contains site-v2 as a subfolder. What must you set in Vercel for the build to find your app?",
       "options": [
         "The project's Root Directory set to site-v2",
-        "The Output Directory set to dist",
-        "A custom domain",
-        "Nothing: Vercel searches every folder"
+        "Nothing, because Vercel searches every folder for an app",
+        "The Output Directory, set to dist, and nothing else",
+        "A custom domain, so the build knows where to look"
       ],
       "correct": 0,
       "explanation": "The host builds from the root directory you choose. If it is wrong the build fails or builds the wrong thing."
@@ -16,10 +16,10 @@
       "stage": "check",
       "question": "Which belongs in an environment variable on the host rather than in git?",
       "options": [
-        "The page titles",
+        "The page titles that visitors see in the browser tab",
         "An API key or secret the server needs",
-        "The component CSS",
-        "The lesson markdown"
+        "The component CSS that styles the lesson cards",
+        "The lesson markdown that the pages render"
       ],
       "correct": 1,
       "explanation": "Secrets must never be committed. Remember that NEXT_PUBLIC_ variables are readable by every visitor."
@@ -28,10 +28,10 @@
       "stage": "check",
       "question": "Your build passes locally but fails on the host. What is a sensible first check?",
       "options": [
-        "Delete the lockfile",
-        "Disable type-checking",
-        "Redeploy repeatedly until it passes",
-        "Run a clean install and build locally (npm ci, then build) and read the host's build log"
+        "Delete the lockfile and let the host resolve versions again",
+        "Disable type-checking in the host so the build can finish",
+        "Redeploy repeatedly until it happens to pass",
+        "Run a clean install and build locally, then read the host's log"
       ],
       "correct": 3,
       "explanation": "A clean install reproduces what the host does. The log usually names the exact failing step."
@@ -40,10 +40,10 @@
       "stage": "check",
       "question": "The build output shows your lesson pages as dynamic, not static. Where do you look first?",
       "options": [
-        "For request-time APIs such as cookies(), headers() or searchParams in those routes",
-        "In the CSS file",
-        "In package.json's description",
-        "In the favicon"
+        "For request-time APIs like cookies(), headers() or searchParams",
+        "In the CSS file, where a rule may force dynamic rendering",
+        "In package.json's description field",
+        "In the favicon, which is requested on every visit"
       ],
       "correct": 0,
       "explanation": "Reading request data makes a route render per request. Remove it, or move it into a smaller part of the page."
@@ -52,10 +52,10 @@
       "stage": "post",
       "question": "A release is broken in production. What is the fastest safe response?",
       "options": [
-        "Edit files directly on the live server",
-        "Promote the previous deployment back to production, then fix forward",
-        "Delete the repository",
-        "Wait for the next scheduled build"
+        "Edit the files directly on the live server and restart it",
+        "Promote the previous deployment, then fix forward",
+        "Delete the repository and create a new one",
+        "Wait for the next scheduled build to replace it"
       ],
       "correct": 1,
       "explanation": "Each deployment is kept, so rolling back takes seconds. Then you can fix the cause calmly."
@@ -64,10 +64,10 @@
       "stage": "post",
       "question": "An agent says your site is launch-ready after reviewing only the source code. What do you do?",
       "options": [
-        "Accept it and post the launch",
-        "Ask it to review the code again",
-        "Ask what it actually saw on the live site, and verify its claims in the browser and logs",
-        "Delete the checklist"
+        "Accept it and post the launch, since the code looks fine",
+        "Ask it to review the code a second time",
+        "Ask what it actually saw on the live site, and verify it yourself",
+        "Delete the checklist, because the agent has made it unnecessary"
       ],
       "correct": 2,
       "explanation": "An agent's review is a draft. Your check on the live URL, with Lighthouse and a keyboard walkthrough, is the review."

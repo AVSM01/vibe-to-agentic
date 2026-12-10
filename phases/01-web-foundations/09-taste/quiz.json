@@ -4,10 +4,10 @@
       "stage": "pre",
       "question": "Which instruction to an agent is most likely to improve a page's look?",
       "options": [
-        "Make it look better",
-        "Use one accent colour only for the primary action and keep body lines under 70 characters",
-        "Make it pop",
-        "Make it modern"
+        "Make it look better and more professional overall",
+        "One accent colour for the main action; body lines under 70 characters",
+        "Make it pop with bolder colours and larger effects",
+        "Make it modern, with whatever style is trending this year"
       ],
       "correct": 1,
       "explanation": "Named, specific decisions are something an agent can follow and you can check."
@@ -17,9 +17,9 @@
       "question": "Why does a consistent spacing scale make a page feel calmer?",
       "options": [
         "Repeated, related gaps create rhythm the eye reads as order",
-        "It loads faster",
-        "Search engines prefer it",
-        "It hides content"
+        "It loads faster because the browser reuses the same values",
+        "Search engines rank pages with consistent spacing higher",
+        "It hides content that would otherwise look cluttered"
       ],
       "correct": 0,
       "explanation": "People rarely notice the scale, but they feel the consistency."
@@ -28,10 +28,10 @@
       "stage": "check",
       "question": "What is a sign of the generic 'AI default' landing page?",
       "options": [
-        "A single clear headline",
-        "Real screenshots of the product",
-        "Short, specific copy",
-        "Centred hero, purple gradient, three emoji feature cards and vague copy"
+        "A single clear headline with one obvious next step",
+        "Real screenshots of the product in use with honest captions",
+        "Short, specific copy that says what the product does",
+        "Centred hero, purple gradient, emoji cards and vague copy"
       ],
       "correct": 3,
       "explanation": "These patterns appear so often they now read as low effort."
@@ -65,9 +65,9 @@
       "question": "Which detail most often separates crafted products from generic ones?",
       "options": [
         "Designed hover, focus, empty, loading and error states",
-        "More colours",
-        "Bigger logos",
-        "More animations"
+        "More colours and gradients on every page",
+        "Bigger logos placed at the top of every screen",
+        "More animations on every element as the page loads"
       ],
       "correct": 0,
       "explanation": "Crafted products design every state, not only the happy path."

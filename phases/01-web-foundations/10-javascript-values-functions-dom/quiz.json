@@ -16,10 +16,10 @@
       "stage": "check",
       "question": "What does `const` guarantee?",
       "options": [
-        "The value can never change",
-        "The object is frozen",
+        "The value can never change, even inside the object",
+        "The object it points to is frozen and cannot be edited",
         "The variable can't be reassigned to something else",
-        "The variable is global"
+        "The variable becomes global and visible to every script"
       ],
       "correct": 2,
       "explanation": "const stops reassignment. An object held in a const can still be modified."
@@ -28,10 +28,10 @@
       "stage": "check",
       "question": "Your script runs in <head> without type=\"module\" and querySelector returns null. Why?",
       "options": [
-        "querySelector is broken",
+        "querySelector is broken in scripts that load before the page",
         "The element hasn't been parsed yet when the script runs",
-        "The ID must start with a dot",
-        "JavaScript can't read HTML"
+        "The ID in the selector must start with a dot to work",
+        "JavaScript is not able to read HTML elements at all"
       ],
       "correct": 1,
       "explanation": "Classic scripts in the head run before the body exists. Modules or end-of-body scripts avoid this."
@@ -41,9 +41,9 @@
       "question": "What's the better way to switch to dark mode from JavaScript?",
       "options": [
         "Toggle a class and let CSS define the colours",
-        "Set dozens of inline styles",
-        "Reload the page with new CSS",
-        "Rewrite the HTML"
+        "Set dozens of inline styles on each element one by one",
+        "Reload the whole page with a different stylesheet attached",
+        "Rewrite the page's HTML with new colour values each time"
       ],
       "correct": 0,
       "explanation": "JS manages state; CSS manages looks. A class toggle keeps them separate."
@@ -64,10 +64,10 @@
       "stage": "post",
       "question": "What does `ids.map(lessonUrl)` do?",
       "options": [
-        "Calls lessonUrl once with the whole array",
-        "Changes ids in place",
+        "Calls lessonUrl once, passing it the whole array of ids",
+        "Changes the ids array in place and returns nothing at all",
         "Calls lessonUrl for each id and returns a new array of results",
-        "Throws because functions can't be passed"
+        "Throws an error, because functions cannot be passed as arguments"
       ],
       "correct": 2,
       "explanation": "Functions are values. map calls the one you pass for each element and collects the results."

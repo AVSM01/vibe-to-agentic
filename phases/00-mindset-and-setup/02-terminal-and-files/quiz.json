@@ -4,9 +4,9 @@
       "stage": "pre",
       "question": "Why does a coding agent's work happen in the terminal?",
       "options": [
-        "Terminals are faster than graphical apps at drawing windows",
-        "Agents can't open files any other way on Windows",
-        "Terminals hide errors from the user",
+        "Terminals draw windows faster than graphical apps do on most computers",
+        "Agents cannot open or edit files any other way on Windows machines",
+        "Terminals hide errors from the user so the agent can keep working",
         "Commands are text, so an agent can type them, run them and read the results"
       ],
       "correct": 3,
@@ -28,10 +28,10 @@
       "stage": "check",
       "question": "What is the difference between an absolute and a relative path?",
       "options": [
-        "Absolute paths are for files, relative paths are for folders",
+        "Absolute paths are used for files and relative paths are used for folders",
         "Absolute paths start from the root; relative paths start from your current folder",
-        "Relative paths only work on Mac",
-        "There is no difference; they are two names for the same thing"
+        "Relative paths only work on Mac computers, not on Windows or Linux",
+        "There is no difference; they are two names for the same kind of path"
       ],
       "correct": 1,
       "explanation": "An absolute path works from anywhere. A relative path depends on where you are, which is why the same command can work in one folder and fail in another."
@@ -41,9 +41,9 @@
       "question": "An agent suggests `rm -rf $BUILD_DIR/*`. What should you check first?",
       "options": [
         "What $BUILD_DIR is set to, because if it's empty the command targets /*",
-        "Whether the command is fast",
-        "Whether rm is installed",
-        "Nothing; agents only suggest safe commands"
+        "Whether the command runs fast enough on a large build folder",
+        "Whether rm is installed on your computer in the right version",
+        "Nothing, because agents only ever suggest commands that are safe to run"
       ],
       "correct": 0,
       "explanation": "If the variable is empty, the path becomes /* and the command tries to delete everything it can. Always check what a destructive command will expand to."
@@ -52,9 +52,9 @@
       "stage": "post",
       "question": "You installed Node.js, but your open terminal still says `node: command not found`. Why?",
       "options": [
-        "The installation failed",
-        "Node only works in PowerShell",
-        "You need to restart the whole computer every time",
+        "The installation failed halfway through and left Node unusable",
+        "Node only works inside PowerShell, not in other terminals",
+        "You must restart the whole computer after every new installation",
         "The terminal read its PATH when it started, before Node was added"
       ],
       "correct": 3,
@@ -64,10 +64,10 @@
       "stage": "post",
       "question": "What three things does a typical terminal error message tell you?",
       "options": [
-        "Your username, the date and the time",
-        "How to fix it, who wrote the program and its version",
+        "Your username, the current date and the time the error happened",
+        "How to fix it, who wrote the program and which version you have",
         "Which program complained, what it tried and why it failed",
-        "Nothing useful; errors should be ignored"
+        "Nothing useful, so error messages are best ignored and the command retried"
       ],
       "correct": 2,
       "explanation": "Reading errors slowly — program, attempt, reason — is the start of debugging. It's also how you check what an agent ran into."

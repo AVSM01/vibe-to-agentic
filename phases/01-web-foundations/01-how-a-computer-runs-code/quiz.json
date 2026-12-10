@@ -17,9 +17,9 @@
       "question": "What does 'out of memory' mean?",
       "options": [
         "The program needed more RAM than was available",
-        "The SSD is full",
-        "The CPU is too slow",
-        "The internet connection dropped"
+        "The SSD ran out of free storage space for your files",
+        "The CPU was too slow to finish the work in time",
+        "The internet connection dropped while data was loading"
       ],
       "correct": 0,
       "explanation": "RAM is the limited workbench. When a program's data outgrows it, the program fails or slows down badly."
@@ -28,9 +28,9 @@
       "stage": "check",
       "question": "Which is slowest to read from?",
       "options": [
-        "CPU cache",
-        "RAM",
-        "SSD",
+        "A server on the other side of the world",
+        "Data held in the CPU's own cache",
+        "Data held in the computer's RAM",
         "A server on the other side of the world"
       ],
       "correct": 3,
@@ -40,10 +40,10 @@
       "stage": "check",
       "question": "What does Node.js do for your JavaScript or TypeScript?",
       "options": [
-        "It stores your files",
-        "It designs your web pages",
+        "It stores your files and folders on the computer's disk",
+        "It designs your web pages and chooses the layout",
         "It's the runtime that executes your code on the CPU",
-        "It replaces the operating system"
+        "It replaces the operating system so code runs faster"
       ],
       "correct": 2,
       "explanation": "Node.js is a runtime: it runs JavaScript (and compiled TypeScript) outside the browser."
@@ -52,10 +52,10 @@
       "stage": "post",
       "question": "An agent loads every order into memory to find today's orders. Why is that risky?",
       "options": [
-        "It's fine at any scale",
+        "It's fine at any scale, since memory is always large enough",
         "It works with 10 orders but can exhaust memory and time with millions",
-        "JavaScript can't filter arrays",
-        "Orders can't be stored in memory"
+        "It works with 10 orders but JavaScript cannot filter arrays at all",
+        "It is risky only because orders cannot be stored in memory"
       ],
       "correct": 1,
       "explanation": "Loading everything doesn't scale. Asking the database for just today's orders keeps memory use small."
@@ -64,10 +64,10 @@
       "stage": "post",
       "question": "Why does a GPU matter for AI but not much for a simple website?",
       "options": [
-        "GPUs do thousands of simple maths operations at once, which AI training needs",
-        "GPUs make HTML render faster",
-        "Websites can't run on GPUs",
-        "GPUs store more files"
+        "GPUs do thousands of simple maths operations at once, which AI needs",
+        "GPUs make HTML and CSS render faster, which AI training also needs",
+        "Websites cannot run on a GPU, so only AI is able to use one",
+        "GPUs have much more file storage than a normal processor does"
       ],
       "correct": 0,
       "explanation": "Neural networks are mostly huge batches of maths; GPUs are built for exactly that."

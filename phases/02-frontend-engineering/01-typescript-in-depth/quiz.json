@@ -5,9 +5,9 @@
       "question": "Where do TypeScript types exist while your program is running in the browser?",
       "options": [
         "Nowhere: they are erased, so they cannot validate data arriving at runtime",
-        "They are checked on every function call",
-        "They are checked on every fetch response",
-        "They run in a separate type engine"
+        "They are checked on every function call and every fetch response while the page runs",
+        "They are converted into runtime validators that reject bad data automatically",
+        "They run in a separate type engine that the browser loads next to your code"
       ],
       "correct": 0,
       "explanation": "The compiler checks types before the code runs, then removes them. Data from a fetch, form or file still needs a runtime check."
@@ -16,10 +16,10 @@
       "stage": "check",
       "question": "What does a discriminated union give you that a plain object with optional fields does not?",
       "options": [
-        "Faster code at runtime",
+        "The code runs faster, because the compiler removes the unused variants",
         "The compiler knows which fields exist once you check the shared field",
-        "Automatic validation of API data",
-        "Fewer lines of JSX"
+        "API data is validated automatically at runtime against each variant",
+        "Components using it need fewer lines of JSX, because variants share markup"
       ],
       "correct": 1,
       "explanation": "Checking the discriminant (for example status === \"written\") narrows the type, so path is only available where it truly exists."
@@ -28,10 +28,10 @@
       "stage": "check",
       "question": "Which is the safest way to handle a value whose type you do not yet know?",
       "options": [
-        "Type it as any",
-        "Cast it with as Lesson",
+        "Type it as any, so later code can use it without complaint",
+        "Cast it with as Lesson, because you know what the API usually returns",
         "Type it as unknown and narrow it with checks before use",
-        "Add // @ts-ignore above the line"
+        "Add // @ts-ignore above the line that complains about it"
       ],
       "correct": 2,
       "explanation": "unknown forces you to check before use. any, as and ts-ignore all switch the check off and hide the bug."
@@ -41,9 +41,9 @@
       "question": "A function is declared as firstWhere<T>(items: T[], test: (item: T) => boolean): T | undefined. What does strictNullChecks make every caller do?",
       "options": [
         "Handle the possibility that nothing was found",
-        "Pass at least one item",
-        "Convert the result to a string",
-        "Wrap the call in try/catch"
+        "Pass at least one item, or the compiler rejects the call",
+        "Convert the result to a string before using it anywhere",
+        "Wrap every call in try and catch in case it throws"
       ],
       "correct": 0,
       "explanation": "The undefined in the return type must be handled before the result is used, which stops a whole class of runtime crashes."
@@ -52,9 +52,9 @@
       "stage": "post",
       "question": "An agent's diff makes a compiler error disappear by writing data as unknown as Lesson. What should you do?",
       "options": [
-        "Accept it, because the build is green",
-        "Accept it if the tests pass",
-        "Ask for the same cast in other files for consistency",
+        "Accept it, because the build is green and the types now agree",
+        "Accept it only if the existing tests still pass afterwards",
+        "Ask for the same cast in other files so they stay consistent",
         "Reject it, find why the shapes differ, and fix the type or the data"
       ],
       "correct": 3,
@@ -64,10 +64,10 @@
       "stage": "post",
       "question": "You need a type with only id and title taken from Lesson. What is the best way?",
       "options": [
-        "Copy the two fields into a new type by hand",
+        "Copy the two fields into a new type by hand and keep it nearby",
         "Pick<Lesson, \"id\" | \"title\">",
-        "Use any for the rest",
-        "Write a second interface and keep it in sync"
+        "Use any for the rest of the fields so the shape stays loose",
+        "Write a second interface and keep it in sync with the first"
       ],
       "correct": 1,
       "explanation": "Derived types stay in step with the original. A hand-copied shape drifts as soon as the original changes."

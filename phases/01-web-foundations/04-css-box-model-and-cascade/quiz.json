@@ -16,10 +16,10 @@
       "stage": "check",
       "question": "What does box-sizing: border-box change?",
       "options": [
-        "It removes borders",
-        "It adds a margin",
+        "It removes the border from every box on the page",
+        "It adds a margin around each box so they do not touch",
         "Width now includes padding and border",
-        "It makes boxes round"
+        "It makes the corners of every box round by default"
       ],
       "correct": 2,
       "explanation": "With border-box, the width you set is the width you get."
@@ -28,10 +28,10 @@
       "stage": "check",
       "question": "Two rules set an h1's colour: `.title {}` and `h1 {}`. Which wins?",
       "options": [
-        "h1, because it's shorter",
+        "h1, because the element name comes first and so it wins",
         "`.title`, because a class is more specific than an element",
-        "Whichever is first in the file",
-        "Neither; the colour is mixed"
+        "Whichever rule is written first in the file wins every time",
+        "Neither, because the browser mixes the two colours together"
       ],
       "correct": 1,
       "explanation": "Specificity: class beats element. Order only decides between equal specificity."
@@ -40,10 +40,10 @@
       "stage": "check",
       "question": "Why is adding !important a bad fix?",
       "options": [
-        "It wins this fight but makes every later override harder, starting an arms race",
-        "It doesn't work in Chrome",
-        "It slows the page",
-        "It's not valid CSS"
+        "It wins now but makes every later override harder",
+        "It doesn't work in Chrome, only in older browsers",
+        "It slows the page down because the browser checks it twice",
+        "It is not valid CSS and is ignored by modern browsers"
       ],
       "correct": 0,
       "explanation": "!important skips the normal rules. Soon you need more !important to beat it."
@@ -52,9 +52,9 @@
       "stage": "post",
       "question": "The title is black though you set it blue. What's the right first step?",
       "options": [
-        "Add !important",
-        "Delete the stylesheet",
-        "Use inline styles everywhere",
+        "Add !important to the rule so it wins at once",
+        "Delete the whole stylesheet and write it again from scratch",
+        "Switch every element to inline styles so nothing can override them",
         "Use DevTools to see which rule wins and why, then fix that cause"
       ],
       "correct": 3,
@@ -64,10 +64,10 @@
       "stage": "post",
       "question": "Why prefer rem over px for font sizes?",
       "options": [
-        "rem is faster",
-        "px doesn't work on phones",
+        "rem is faster for the browser to calculate than px",
+        "px does not work on phones or tablets, only on desktops",
         "rem scales with the user's text-size setting",
-        "rem is required by HTML"
+        "rem is required by the HTML standard for any font size"
       ],
       "correct": 2,
       "explanation": "rem respects the user's chosen base size, which helps readability and accessibility."
