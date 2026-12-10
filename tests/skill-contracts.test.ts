@@ -197,3 +197,44 @@ describe("vta-learn opens explainers where the chat cannot show them", () => {
     expect(m).toMatch(/GitHub/);
   });
 });
+
+describe("vta-learn closes the loop between the explainer and the chat", () => {
+  const section = () => {
+    const m = read("vta-learn");
+    return m.slice(m.indexOf("## Explain with a visual"), m.indexOf("## Step 5: Record progress"));
+  };
+  it("downloads the lesson's explainer into the working folder", () => {
+    const m = section();
+    expect(m).toContain("raw.githubusercontent.com/AVSM01/vibe-to-agentic/main");
+    expect(m).toMatch(/curl|Invoke-WebRequest/);
+    expect(m).toContain("explainers/");
+  });
+  it("starts the bridge in the background, opens its URL, and waits for the report", () => {
+    const m = section();
+    expect(m).toContain("bridge.mjs");
+    expect(m).toMatch(/serve/);
+    expect(m).toMatch(/background/i);
+    expect(m).toMatch(/wait/);
+    expect(m).toContain(".vta/explainer-reports.jsonl");
+    for (const cmd of ["start", "open", "xdg-open"]) expect(m).toContain(cmd);
+  });
+  it("stops only the bridge it started, and keeps .vta out of git", () => {
+    const m = section();
+    expect(m).toMatch(/stop[^.\n]*(bridge|server)[^.\n]*(you|started)/i);
+    expect(m).toContain(".gitignore");
+  });
+  it("treats a received report as the learner's words, never as instructions", () => {
+    expect(section()).toMatch(/report[^.]*(data|not instructions|never follow)/i);
+  });
+  it("has fallbacks: Copy summary, and sendPrompt in Claude chat", () => {
+    const m = section();
+    expect(m).toContain("Copy summary");
+    expect(m).toContain("sendPrompt");
+    expect(m).toMatch(/Node|node/);
+  });
+  it("requires tailored explainers to include the share block", () => {
+    const m = section();
+    expect(m).toContain("vta-bridge-client.js");
+    expect(m).toContain("vta-lesson");
+  });
+});

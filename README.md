@@ -79,6 +79,16 @@ The reference stack is **MERN in TypeScript**: MongoDB, Express, React (with Nex
 
 The [`reference/`](reference/) folder has menus of tools for each kind of product: [SaaS](reference/saas-stack.md), [Android](reference/mobile-android.md), [iOS](reference/mobile-ios.md) and [Rust](reference/rust.md). [`templates/prd.md`](templates/prd.md) is the spec template used from Phase 0.
 
+## How an explainer talks to your tutor
+
+An explainer is a web page; your tutor lives in a chat. They cannot see each other, so every explainer ends with a "Share with your tutor" panel. You write what you expected and noticed, and the page adds what you pressed and what the screen showed. It reaches the tutor three ways:
+
+- **Local bridge:** the tutor starts `skills/vta-learn/bridge.mjs`, which serves the explainer on your own computer (127.0.0.1, a random port and token, nothing else served, outside connections blocked by the page policy). Press Send and the tutor gets it with no paste. It needs Node.
+- **Copy summary:** works anywhere. Copy it and paste it into the chat. Use "Preview what will be shared" to see exactly what you are sending.
+- **Claude chat:** inside claude.ai, Send puts the summary straight into the conversation.
+
+Nothing is sent until you press Send or Copy.
+
 ## What's in the repo
 
 ```

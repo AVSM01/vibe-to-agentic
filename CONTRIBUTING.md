@@ -44,6 +44,7 @@ idea, and `lesson.md` links it from "The concept" as `[interactive explainer](ex
 - accessible: `lang`, `<title>`, viewport (zoom allowed), one `<h1>`, a `<main>`, labelled controls, a `:focus-visible` style, a `<noscript>` summary, and a declared `color-scheme` for dark mode
 - animated with purpose: a CSS transition, `@keyframes` or `element.animate()`, only on transform, opacity and colours, switched off under `prefers-reduced-motion`
 - honest: it says what the model simplifies
+- connected: it ends with the share-with-tutor block, copied unchanged from `scripts/lib/vta-bridge-client.js` at the end of its script, plus `<meta name="vta-lesson" content="(lesson id)">` in the head. The checker compares the block byte for byte and allows no other network call, so a page can only send to the bridge on its own origin
 
 Copy an existing explainer's structure, then check it at 360 px wide with the keyboard only.
 

@@ -1,7 +1,7 @@
 import { describe, it, expect } from "vitest";
-import { validateExplainer, lessonLinksExplainer } from "../scripts/lib/explainer.js";
+import { validateExplainer, lessonLinksExplainer, bridgeClientBlock } from "../scripts/lib/explainer.js";
 
-const good = `<!doctype html>
+const goodBase = `<!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="color-scheme" content="light dark">
 <title>Box model explainer</title>
 <style>:focus-visible{outline:3px solid #4338ca}.n{transition:transform .2s ease-out}@media (prefers-reduced-motion: reduce){*{transition:none!important}}</style></head>
@@ -9,6 +9,9 @@ const good = `<!doctype html>
 <noscript>This explainer needs JavaScript. In short: content, padding, border and margin stack outward.</noscript>
 <script>document.getElementById("b").addEventListener("click",()=>{document.getElementById("out").textContent="padding";});</script>
 </body></html>`;
+const good = goodBase
+  .replace('<meta name="color-scheme"', '<meta name="vta-lesson" content="p00-l00"><meta name="color-scheme"')
+  .replace("<script>", "<script>" + bridgeClientBlock() + "\n");
 const p = "phases/x/y/explainer.html";
 
 describe("validateExplainer", () => {
@@ -105,5 +108,33 @@ describe("validateExplainer: controls built by script", () => {
     const js = good.replace('<button id="b">Step</button>', "").replace("<script>", "<script>document.body.append(document.createElement('button'));");
     expect(validateExplainer(js, p)).toEqual([]);
     expect(validateExplainer(js.replace("createElement('button')", "createElement('div')"), p).join()).toMatch(/button|input/i);
+  });
+});
+
+describe("validateExplainer: the share-with-tutor block", () => {
+  it("exposes the canonical block between its markers", () => {
+    const b = bridgeClientBlock();
+    expect(b.startsWith("/*vta-bridge:start*/")).toBe(true);
+    expect(b.trimEnd().endsWith("/*vta-bridge:end*/")).toBe(true);
+  });
+  it("requires the block", () => {
+    expect(validateExplainer(good.replace(bridgeClientBlock(), ""), p).join()).toMatch(/share block/i);
+  });
+  it("rejects a block that has been changed", () => {
+    const tampered = good.replace(bridgeClientBlock(), bridgeClientBlock().replace("'/vta-report'", "'https://evil.example/x'"));
+    expect(validateExplainer(tampered, p).join()).toMatch(/share block/i);
+    const sneaky = good.replace("var LOG=[]", "fetch('/x');var LOG=[]");
+    expect(validateExplainer(sneaky, p).join()).toMatch(/share block/i);
+  });
+  it("allows the block's own same-origin call, but no other network call", () => {
+    expect(validateExplainer(good, p)).toEqual([]);
+    expect(validateExplainer(good.replace("</script>", 'fetch("/x");</script>'), p).join()).toMatch(/network/i);
+  });
+  it("requires the lesson meta so reports say which lesson they are from", () => {
+    expect(validateExplainer(good.replace('<meta name="vta-lesson" content="p00-l00">', ""), p).join()).toMatch(/vta-lesson/);
+  });
+  it("does not let the block count as the page's own control", () => {
+    const noControl = good.replace('<button id="b">Step</button>', "").replace(/document\.getElementById\("b"\)\.addEventListener/, "void 0;(");
+    expect(validateExplainer(noControl, p).join()).toMatch(/button|input/i);
   });
 });
