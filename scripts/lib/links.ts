@@ -1,7 +1,16 @@
 /** Absolute http(s) links in a markdown string, deduplicated, in order of appearance. */
 export function extractLinks(markdown: string): string[] {
   const found = markdown.match(/https?:\/\/[^\s)<>\]"'`]+/g) ?? [];
-  return [...new Set(found.map((u) => u.replace(/[.,;:!?]+$/, "")))];
+  const cleaned = found.map((u) => u.replace(/[.,;:!?]+$/, ""));
+  return [...new Set(cleaned.filter((u) => !isPlaceholder(u)))];
+}
+
+/** Template or example URLs that appear in lessons but are not real pages. */
+function isPlaceholder(url: string): boolean {
+  return /^https?:\/\/(www\.)?example\.(com|org|net)(\/|$)/.test(url)
+    || /\/(OWNER|REPO|YOUR[-_A-Z]*)(\/|$)/.test(url)
+    || /\/main\/$/.test(url)
+    || url.includes("(");
 }
 
 /** Check each URL with `fetcher` (returns an HTTP status). Returns one error per broken URL. */

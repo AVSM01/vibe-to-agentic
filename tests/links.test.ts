@@ -16,3 +16,14 @@ test("a thrown fetch error is reported", async () => {
   const out = await checkLinks(["https://down.dev"], async () => { throw new Error("ECONNREFUSED"); });
   expect(out[0]).toContain("https://down.dev");
 });
+
+test("skips placeholder and template links that are not real pages", () => {
+  const md = [
+    "https://example.com/lessons",
+    "https://api.github.com/repos/OWNER/REPO/commits?per_page=5",
+    "https://raw.githubusercontent.com/AVSM01/vibe-to-agentic/main/",
+    "https://raw.githubusercontent.com/x/y/main/(source.ref)/docs/en.md",
+    "https://web.dev/learn",
+  ].join("\n");
+  expect(extractLinks(md)).toEqual(["https://web.dev/learn"]);
+});
