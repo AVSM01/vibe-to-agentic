@@ -34,7 +34,7 @@ describe("vta-learn contract", () => {
   it("teaches one lesson from the repo with quizzes at each stage", () => {
     const md = read("vta-learn");
     expect(md).toMatch(/one lesson/i);
-    expect(md).toContain("raw.githubusercontent.com/Shaktidev01/vibe-to-agentic/main");
+    expect(md).toContain("raw.githubusercontent.com/AVSM01/vibe-to-agentic/main");
     for (const stage of ['"pre"', '"check"', '"post"']) expect(md).toContain(stage);
   });
 

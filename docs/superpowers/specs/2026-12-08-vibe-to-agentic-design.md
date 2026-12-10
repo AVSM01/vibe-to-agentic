@@ -24,7 +24,7 @@ His notes set the guiding principles:
 - **A shared core for every stack, plus add-on tracks for depth** (option 1, chosen by the author).
 - **MERN in TypeScript is the reference stack:** MongoDB, Express, React (with Next.js) and Node. Every "build it" step is written for this stack. The tutor adapts that step to whichever stack the learner chose.
 - **A lesson map for the whole course.** Phases 0 and 1 are written out in full, with quizzes. Everything else is written when the author reaches it.
-- **Three skills that anyone can install** with `npx skills add Shaktidev01/vibe-to-agentic`:
+- **Three skills that anyone can install** with `npx skills add AVSM01/vibe-to-agentic`:
   - `vta-start`: onboarding. It covers mission, stack, entry point and tracks, and writes `VTA-LEARNING.md`.
   - `vta-learn`: one lesson per session, ending with a quiz and a progress log entry.
   - `vta-check`: a quiz on a whole phase or track.
@@ -190,4 +190,4 @@ Calls made on the author's behalf, which he can change:
 - the author's own project being the platform itself
 - maps moved out of the core (they're industry-specific)
 - the author's earlier projects: AI Tutor MVP → the platform tutor; PDF extractor → a Phase 8 exercise; facility management → a candidate for his own business app
-- the GitHub owner `Shaktidev01`
+- the GitHub owner `AVSM01`

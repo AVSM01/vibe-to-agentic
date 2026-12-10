@@ -22,7 +22,7 @@ If they don't name one, read `VTA-LEARNING.md` and take the most recent unit
 whose Path status is `Done`, or the current `Do` unit if it has at least
 three lessons in the Progress log. Read `curriculum.json` from the current
 folder, or from
-`https://raw.githubusercontent.com/Shaktidev01/vibe-to-agentic/main/curriculum.json`.
+`https://raw.githubusercontent.com/AVSM01/vibe-to-agentic/main/curriculum.json`.
 
 ## Step 2: Build the quiz
 

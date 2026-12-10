@@ -31,7 +31,7 @@ updated file at the end for them to save.
 
 Read files from the current folder if the repository is cloned. Otherwise
 fetch from
-`https://raw.githubusercontent.com/Shaktidev01/vibe-to-agentic/main/`:
+`https://raw.githubusercontent.com/AVSM01/vibe-to-agentic/main/`:
 
 - `curriculum.json`: every unit and lesson, with `id`, `title`, `outcome`,
   `ships`, `prereqs`, `minutes`, `status` and, for written lessons, `path`.

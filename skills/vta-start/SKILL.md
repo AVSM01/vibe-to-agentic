@@ -21,7 +21,7 @@ it for every question; otherwise show lettered options as plain text and wait.
 
 Read `curriculum.json` from the current folder if the repository is cloned.
 Otherwise fetch
-`https://raw.githubusercontent.com/Shaktidev01/vibe-to-agentic/main/curriculum.json`.
+`https://raw.githubusercontent.com/AVSM01/vibe-to-agentic/main/curriculum.json`.
 It lists every unit: phases 0 to 11 (the shared core) and the tracks, each
 with a title, topics, what it ships, and when it starts.
 
@@ -144,7 +144,7 @@ Create `VTA-LEARNING.md` in the current folder with exactly these sections:
 ```markdown
 # My Vibe to Agentic Path
 <!-- Managed by the vibe-to-agentic skills.
-     Repo: https://github.com/Shaktidev01/vibe-to-agentic -->
+     Repo: https://github.com/AVSM01/vibe-to-agentic -->
 
 ## Mission
 Why: (their answer, in their words)

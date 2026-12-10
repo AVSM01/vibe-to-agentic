@@ -80,3 +80,13 @@ describe("p00-l03 repo name", () => {
     expect(l.ships).not.toMatch(/vibe-to-agentic repo/);
   });
 });
+
+describe("repo owner", () => {
+  it("skills, README and docs point at AVSM01/vibe-to-agentic, not the old owner", () => {
+    for (const f of ["README.md", "skills/vta-start/SKILL.md", "skills/vta-learn/SKILL.md", "skills/vta-check/SKILL.md"]) {
+      const md = readFileSync(f, "utf8");
+      expect(md, f).not.toContain("Shaktidev01");
+      expect(md, f).toContain("AVSM01/vibe-to-agentic");
+    }
+  });
+});

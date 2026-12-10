@@ -25,7 +25,7 @@
 
 ## Global Constraints
 
-- **Repo name and owner:** `vibe-to-agentic`, owned by `Shaktidev01`. Install line: `npx skills add Shaktidev01/vibe-to-agentic`.
+- **Repo name and owner:** `vibe-to-agentic`, owned by `AVSM01`. Install line: `npx skills add AVSM01/vibe-to-agentic`.
 - **Skill names** are `vta-start`, `vta-learn`, `vta-check` and `vta-review`. A skill name must not contain "claude" or "anthropic" and must match its folder name.
 - **Skill descriptions** must be 1024 characters or fewer and contain no `<` or `>`.
 - **Progress file:** `VTA-LEARNING.md` in the learner's project folder. Its sections, in order: Mission, Stack, Placement, Path, Progress log, Review queue.
@@ -75,7 +75,7 @@
   - the three scripts above
 - [ ] **Step 4:** Create the other files:
   - `.gitattributes`: `* text=auto eol=lf`.
-  - `LICENSE`: MIT, "Shaktidev01".
+  - `LICENSE`: MIT, "AVSM01".
   - `LICENSE-CONTENT`: CC BY 4.0 notice that covers `phases/` and `tracks/`.
   - `CONTRIBUTING.md`: lesson format, quiz rules, run `npm run check`, open an issue for feedback, no copied text.
 - [ ] **Step 5:** Run `npm install && npm test`. Expected: 1 passed.
@@ -263,7 +263,7 @@
 
 - [ ] **Step 1:** Add contract assertions. The text must contain:
   - "one lesson"
-  - "raw.githubusercontent.com/Shaktidev01/vibe-to-agentic/main"
+  - "raw.githubusercontent.com/AVSM01/vibe-to-agentic/main"
   - "pre", "check" and "post"
   - "Progress log"
   - "Review queue"
@@ -321,4 +321,4 @@
 - [ ] **Step 4:** In an empty temp folder, run `npx skills add /home/claude/vibe-to-agentic -l`. Expected: it lists the 4 `vta-` skills.
 - [ ] **Step 5:** Commit: `docs: README, templates, reference menus`.
 - [ ] **Step 6:** Package each skill as a zip for claude.ai upload. Copy the repo to `C:\Users\CTPLDC088\claude-skills\vibe-to-agentic\`, then hand the GitHub push to the author:
-  - `gh repo create Shaktidev01/vibe-to-agentic --public --source . --push`
+  - `gh repo create AVSM01/vibe-to-agentic --public --source . --push`

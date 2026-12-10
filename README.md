@@ -21,7 +21,7 @@ The rules of the course:
 ## Start
 
 ```bash
-npx skills add Shaktidev01/vibe-to-agentic
+npx skills add AVSM01/vibe-to-agentic
 ```
 
 Then, in your project folder, ask your agent to start (in Claude Code: `/vta-start`; elsewhere: "Use vta-start to set up my plan").
