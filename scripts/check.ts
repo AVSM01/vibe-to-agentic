@@ -15,6 +15,11 @@ try {
   process.exit(1);
 }
 errors.push(...validateCurriculum(curriculum, (p) => existsSync(join(root, p))));
+if (!curriculum || !Array.isArray(curriculum.units)) {
+  for (const e of errors) console.error(e);
+  console.error(`${errors.length} errors`);
+  process.exit(1);
+}
 
 const corrects: number[] = [];
 for (const l of curriculum.units.flatMap((u) => u.lessons ?? [])) {

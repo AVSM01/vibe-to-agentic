@@ -16,6 +16,7 @@ export function validateSkill(skillMd: string, folderName: string, path: string)
   if (typeof name !== "string" || !name) err("frontmatter needs a name");
   else {
     if (name !== folderName) err(`name "${name}" must match folder "${folderName}"`);
+    if (!/^[a-z0-9-]{1,64}$/.test(name)) err(`name "${name}" must be lowercase letters, numbers and hyphens, at most 64 characters`);
     if (/claude|anthropic/i.test(name)) err(`name "${name}" contains a reserved word (claude, anthropic)`);
   }
   if (typeof description !== "string" || !description.trim()) err("frontmatter needs a description");

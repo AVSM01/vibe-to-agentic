@@ -58,8 +58,9 @@ In `VTA-LEARNING.md`:
 
 - Append a row to the Progress log: `| (YYYY-MM-DD) | Unit check: (unit
   title) | (n)/10 | — | (the weakest idea in one line) |`.
-- Add every lesson behind a wrong answer to the Review queue, with the idea
-  missed, unless it's already there.
+- Add every lesson behind a wrong answer to the Review queue as a line in the
+  format `- (YYYY-MM-DD) (lesson id): (idea missed)`, unless it's already there, and remove the placeholder line
+  if it's still there.
 - Don't change any other section.
 
 Close with the score, the band, and the next step (the host-correct way to

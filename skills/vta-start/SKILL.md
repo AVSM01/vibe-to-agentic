@@ -163,8 +163,7 @@ Mine: (their choice; "same as reference" if default)
 ## Path
 | Unit | Title | Starts | Status |
 |------|-------|--------|--------|
-(every phase 0–11, then every chosen track. Status is Skip, Review, Do or
-Done. Phases below the entry point are Skip, except Phase 0 is always Do;
+(every phase 0–11, then every chosen track. Status is Skip, Do or Done. Phases below the entry point are Skip, except Phase 0 is always Do;
 the entry point and above are Do. Every chosen track is Do.)
 
 ## Progress log
@@ -172,7 +171,9 @@ the entry point and above are Do. Every chosen track is Do.)
 |------|--------|------|---------|------|
 
 ## Review queue
-(empty for now; vta-learn and vta-check add lessons the quizzes flag)
+(empty for now. vta-learn and vta-check add one line per lesson the quizzes flag, in this format:
+- (YYYY-MM-DD) (lesson id): (idea missed)
+and remove the placeholder line when they add the first one.)
 ```
 
 ## Step 5: Hand off

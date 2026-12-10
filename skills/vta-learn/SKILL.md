@@ -45,7 +45,7 @@ Code: `/vta-start`; elsewhere: "Use vta-start to set up my plan").
 ## Step 1: Pick the lesson
 
 1. Read `VTA-LEARNING.md`: Mission, Stack, Path, Progress log, Review queue.
-2. If the Review queue has items, offer the oldest one first; the learner may
+2. If the Review queue has items, offer the oldest one first (the date at the start of each line, in the format `- (YYYY-MM-DD) (lesson id): (idea missed)`); the learner may
    skip it to the next new lesson.
 3. Otherwise take the first phase in the Path with status `Do` and, inside
    it, the first lesson not in the Progress log whose `prereqs` are all done.
@@ -102,8 +102,11 @@ where.
   `https://raw.githubusercontent.com/rohitg00/ai-engineering-from-scratch/main/(source.ref)/docs/en.md`
   and `(source.ref)/quiz.json` from the same place (the ai-engineering-from-scratch
   course, MIT licensed). Teach it section by section, using its quiz at the
-  `"pre"`, `"check"` and `"post"` stages the same way. Credit the course by
-  name and link `source.url`.
+  `"pre"`, `"check"` and `"post"` stages the same way. If its quiz has no `stage`
+  fields or isn't split 1 / 3 / 2, ask the first question before the lesson, the
+  last two after it, the rest during it, and scale the post score to /2 (all
+  right → 2, at least half → 1, otherwise 0). If there is no quiz.json, write
+  your own six questions. Credit the course by name and link `source.url`.
 - **`source.kind` is `"video"`:** give the video link (`source.url`) and
   three checkpoint questions you write from the topic, spaced through the
   video. They watch, code along in a notebook, then answer. The post score is
@@ -118,8 +121,8 @@ Append one row to the **Progress log** in `VTA-LEARNING.md`:
 
 `| (YYYY-MM-DD) | (lesson id): (title) | (n)/2 | (what they shipped, with link if public) | (one line: what clicked or what was hard) |`
 
-If the post score is below 2/2, add the lesson to the **Review queue** with
-the idea they missed. When a review-queue lesson is redone at 2/2, remove it.
+If the post score is below 2/2, add a line to the **Review queue** in the format `- (YYYY-MM-DD) (lesson id): (idea missed)` with
+the idea they missed, and remove the placeholder line if it's still there. When a review-queue lesson is redone at 2/2, remove it.
 When every lesson in a unit is logged, set its Path status to `Done` and
 suggest `vta-check` for that unit. A unit without written lessons is `Done` when every entry in its `topics` has a tutor-led row in the Progress log.
 

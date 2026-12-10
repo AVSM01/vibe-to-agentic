@@ -56,7 +56,7 @@
           "id": "p00-l03",
           "title": "Git and GitHub",
           "outcome": "Explain what a commit, a branch and a remote are, and why version control protects you when agents edit your code.",
-          "ships": "The public vibe-to-agentic repo (or your own course repo) on GitHub",
+          "ships": "Your public vibe-to-agentic-journey repo on GitHub, with a README and your first commit",
           "prereqs": [
             "p00-l02"
           ],

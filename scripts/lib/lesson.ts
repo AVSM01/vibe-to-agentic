@@ -7,7 +7,12 @@ const HEADER_FIELDS = ["Type", "Prerequisites", "Time"] as const;
 export function validateLesson(markdown: string, path: string): string[] {
   const errors: string[] = [];
   const err = (m: string) => errors.push(`${path}: ${m}`);
-  const lines = markdown.replace(/\r\n?/g, "\n").split("\n");
+  const all = markdown.replace(/\r\n?/g, "\n").split("\n");
+  let fenced = false;
+  const lines = all.map((l) => {
+    if (/^\s*(```|~~~)/.test(l)) { fenced = !fenced; return ""; }
+    return fenced ? "" : l;
+  });
 
   if (!lines.some((l) => /^# \S/.test(l))) err("missing a level-1 title (# Title)");
   for (const f of HEADER_FIELDS)
