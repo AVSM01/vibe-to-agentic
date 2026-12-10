@@ -82,7 +82,7 @@ Give every lesson its own URL.
 5. Call `notFound()` for unknown ids and add a friendly `src/app/not-found.tsx`.
 6. Add a `loading.tsx` for the phases route (you cannot see it with static data yet; it matters in lesson 9).
 7. Highlight the current page's link in the header using `usePathname` in a small Client Component.
-8. Run `npm run build` and read the route table it prints. Which routes are static (`○` or `●`) and which are dynamic?
+8. Run `npm run build` and read the route table it prints. Read the legend printed under the table: which routes are static, which are prerendered with dynamic parts, and which are rendered per request?
 9. Commit: `site v2: lesson routes`.
 
 **Adapt it to your business:** add a `/services/[slug]` (or `/menu/[item]`) route with its own page for each item on your list.
