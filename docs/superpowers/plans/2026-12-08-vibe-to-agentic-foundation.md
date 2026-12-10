@@ -44,7 +44,7 @@
 
   Each lesson opens with a header block: `**Type:**`, `**Prerequisites:**`, `**Time:**`.
 - **Reference stack:** MERN in TypeScript. The "build it" steps target the platform itself (Phases 0–3: the site) and tell the learner to adapt them to their own business.
-- **Licences:** MIT (`LICENSE`) for code, CC BY 4.0 (`LICENSE-CONTENT`) for lessons.
+- **Licences:** PolyForm Noncommercial 1.0.0 (`LICENSE`) for code, CC BY-NC 4.0 (`LICENSE-CONTENT`) for lessons.
 - **Framing:** "a course I'm taking in public, with an AI tutor". Never written as expert teaching.
 - **Copying:** no lesson text copied from other courses. No other skills vendored into the repo.
 
@@ -75,8 +75,8 @@
   - the three scripts above
 - [ ] **Step 4:** Create the other files:
   - `.gitattributes`: `* text=auto eol=lf`.
-  - `LICENSE`: MIT, "AVSM01".
-  - `LICENSE-CONTENT`: CC BY 4.0 notice that covers `phases/` and `tracks/`.
+  - `LICENSE`: PolyForm Noncommercial 1.0.0, "AVSM01".
+  - `LICENSE-CONTENT`: CC BY-NC 4.0 notice that covers `phases/` and `tracks/`.
   - `CONTRIBUTING.md`: lesson format, quiz rules, run `npm run check`, open an issue for feedback, no copied text.
 - [ ] **Step 5:** Run `npm install && npm test`. Expected: 1 passed.
 - [ ] **Step 6:** Commit: `chore: scaffold repo, licences, test runner`.

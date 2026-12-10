@@ -96,4 +96,9 @@ Fixes and clearer explanations are welcome. See [CONTRIBUTING.md](CONTRIBUTING.m
 
 ## Licences
 
-Code (scripts, tests, skills) is [MIT](LICENSE). Lesson content (`phases/`, `tracks/`, `templates/`, `reference/` and `curriculum.json`) is [CC BY 4.0](LICENSE-CONTENT).
+Anyone can use, share and modify this for free, as long as they don't make money from it.
+
+- Code (scripts, tests, skills) is under the [PolyForm Noncommercial License 1.0.0](LICENSE).
+- Lesson content (`phases/`, `tracks/`, `templates/`, `reference/` and `curriculum.json`) is under [CC BY-NC 4.0](LICENSE-CONTENT), with credit to the author.
+
+These are source-available licences, not OSI open source, because they forbid commercial use. For commercial use, ask the author.

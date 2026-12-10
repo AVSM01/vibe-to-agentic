@@ -4,7 +4,7 @@
   "private": true,
   "type": "module",
   "description": "A course I'm taking in public, with an AI tutor: vibe coder to agentic fullstack engineer.",
-  "license": "MIT",
+  "license": "SEE LICENSE IN LICENSE",
   "scripts": {
     "test": "vitest run",
     "check": "tsx scripts/check.ts",

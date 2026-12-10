@@ -32,7 +32,7 @@ His notes set the guiding principles:
 - **Any business, any industry.** Each learner picks their own business and industry in `vta-start` (a clinic, a salon, a gym, retail, logistics...). The tutor fits every "build it" step to it. Nothing in the course assumes one industry.
 - **Four skills:** the three above, plus `vta-review`, a weekly review that reads the progress log, grades the week honestly, and plans the next one.
 - **Public-course hygiene:**
-  - an MIT licence for code and CC BY 4.0 for lesson text
+  - PolyForm Noncommercial 1.0.0 for code and CC BY-NC 4.0 for lesson text (changed after v3.1: free to use and modify, not for commercial use)
   - `CONTRIBUTING.md`
   - a feedback channel (GitHub issues)
   - CI checks on every push: quiz schema, required lesson sections, working links
