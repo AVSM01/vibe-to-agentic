@@ -12,6 +12,8 @@ A header with a logo on the left and links on the right. A row of buttons that s
 
 ## The concept
 
+
+**Explore it:** [interactive explainer](explainer.html). Open the file in your browser, or ask your tutor: "show me the explainer". It is a simplified model, so use it to see the idea, then build the real thing below.
 Put `display: flex` on a **container** and its direct children become **items** laid out along a **main axis**.
 
 ```mermaid

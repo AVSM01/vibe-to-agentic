@@ -12,6 +12,8 @@ In Phase 1 you fetched with `fetch` and wrote the three states (loading, success
 
 ## The concept
 
+
+**Explore it:** [interactive explainer](explainer.html). Open the file in your browser, or ask your tutor: "show me the explainer". It is a simplified model, so use it to see the idea, then build the real thing below.
 **UI state** belongs to the browser: whether a dialog is open, what is typed in a box. **Server state** is a copy of something owned elsewhere: GitHub commits, a user's orders, a lesson list from an API. It can change without you knowing, be shared by many components, and be out of date. It needs caching, refetching and invalidation, not just `useState`.
 
 **TanStack Query** (version 5) manages that. The core is one hook:

@@ -12,6 +12,8 @@ In Phase 1 your page downloaded JavaScript, which then fetched `lesson.md`, whic
 
 ## The concept
 
+
+**Explore it:** [interactive explainer](explainer.html). Open the file in your browser, or ask your tutor: "show me the explainer". It is a simplified model, so use it to see the idea, then build the real thing below.
 **Two kinds of component, one tree.**
 
 | | Server Component (default) | Client Component (`"use client"`) |
@@ -64,7 +66,8 @@ Render real lesson content on site v2, built into static HTML.
 4. Mermaid diagrams appear as code blocks. That is fine for now; handle them in the Hard exercise.
 5. Make the progress tick from lesson 4 a small `ProgressToggle` client component placed on the lesson page. Keep the page and the article as Server Components.
 6. Run `npm run build`. Open the `.next/server` output or the route table to confirm the lesson pages are static. Then run the production build (`npm run start`) with DevTools → *Network* open: the lesson text should be in the first HTML response, not fetched afterwards.
-7. Compare with site v1: in v1 *View source* showed an empty `<article>`. In v2 it contains the lesson. Commit: `site v2: lessons rendered on the server`.
+7. Show each lesson's interactive explainer on its page. Every lesson folder holds an `explainer.html`. `raw.githubusercontent.com` serves it as plain text, so an iframe pointed at the URL would show source code, not a page. Instead fetch it at build time like the markdown (generalise `readLessonMarkdown` into `readLessonFile(path, name)`) and pass the string to a `LessonExplainer` Server Component that renders `<iframe srcDoc={html} sandbox="allow-scripts" title="Interactive explainer: {lesson title}" loading="lazy" className="h-[28rem] w-full rounded-lg border" />`. Put it inside a `<details>` so readers open it when they want it. Never add `allow-same-origin` next to `allow-scripts`: together they let the embedded page remove its own sandbox. Without it, the page runs in an opaque origin and cannot read your cookies or storage. Render nothing when the file is missing.
+8. Compare with site v1: in v1 *View source* showed an empty `<article>`. In v2 it contains the lesson, and the explainer opens inside it. Commit: `site v2: lessons rendered on the server`.
 
 **Adapt it to your business:** write one page of your own content (an About, a service description, a policy) as markdown in a `content/` folder and render it with the same component.
 

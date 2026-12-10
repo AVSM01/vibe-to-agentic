@@ -12,6 +12,8 @@ Everything you've built in Phase 1 only runs on your machine. Nobody can see it,
 
 ## The concept
 
+
+**Explore it:** [interactive explainer](explainer.html). Open the file in your browser, or ask your tutor: "show me the explainer". It is a simplified model, so use it to see the idea, then build the real thing below.
 **Static hosting.** Site v1 is static: HTML, CSS and compiled JavaScript, with data fetched from GitHub. A static host stores those files on a **CDN** (servers around the world) and serves them over HTTPS. Vercel, Netlify, Cloudflare Pages and GitHub Pages all do this for free.
 
 **Continuous deployment.** Connect the host to your GitHub repository and every push to `main` triggers a build and a new deploy. Every pull request gets its own **preview URL** — so you can check changes before they reach the real site.

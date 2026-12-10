@@ -12,6 +12,8 @@ Most of your users — especially in India — will open your site on a phone, o
 
 ## The concept
 
+
+**Explore it:** [interactive explainer](explainer.html). Open the file in your browser, or ask your tutor: "show me the explainer". It is a simplified model, so use it to see the idea, then build the real thing below.
 **Mobile-first** means your base CSS (with no media query) is the phone layout. Then you add **media queries** that *enhance* the layout once there's room:
 
 ```css

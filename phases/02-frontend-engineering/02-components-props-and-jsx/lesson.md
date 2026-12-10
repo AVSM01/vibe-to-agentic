@@ -12,6 +12,8 @@ Site v1 is one HTML file per page and a handful of scripts. That works until the
 
 ## The concept
 
+
+**Explore it:** [interactive explainer](explainer.html). Open the file in your browser, or ask your tutor: "show me the explainer". It is a simplified model, so use it to see the idea, then build the real thing below.
 **A React component is a function that returns a description of UI.** You give it inputs (**props**) and it returns **JSX**, a syntax that looks like HTML but is JavaScript underneath.
 
 ```tsx

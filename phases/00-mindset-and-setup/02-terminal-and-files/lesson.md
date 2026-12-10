@@ -14,6 +14,8 @@ If the terminal feels like a black box, you can't supervise the agent. You end u
 
 ## The concept
 
+
+**Explore it:** [interactive explainer](explainer.html). Open the file in your browser, or ask your tutor: "show me the explainer". It is a simplified model, so use it to see the idea, then build the real thing below.
 Your computer stores everything as **files** inside **folders** (also called directories), arranged as a tree. Every file has a **path**: the list of folders you pass through to reach it.
 
 ```mermaid

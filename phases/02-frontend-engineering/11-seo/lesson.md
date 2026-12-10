@@ -12,6 +12,8 @@ You are building in public, and you want people, and search engines, to find the
 
 ## The concept
 
+
+**Explore it:** [interactive explainer](explainer.html). Open the file in your browser, or ask your tutor: "show me the explainer". It is a simplified model, so use it to see the idea, then build the real thing below.
 **What search engines need.**
 
 1. **Crawlable:** pages reachable by plain links, rendered as HTML (your static pages from lesson 6 are), not blocked by `robots.txt`.

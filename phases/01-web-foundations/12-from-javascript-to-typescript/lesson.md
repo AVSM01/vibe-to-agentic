@@ -12,6 +12,8 @@ JavaScript lets you pass a number where a string was expected, read a property t
 
 ## The concept
 
+
+**Explore it:** [interactive explainer](explainer.html). Open the file in your browser, or ask your tutor: "show me the explainer". It is a simplified model, so use it to see the idea, then build the real thing below.
 **TypeScript is JavaScript plus type annotations.** The compiler (`tsc`) checks the types, then removes them and outputs plain JavaScript the browser can run. Types never exist at runtime.
 
 ```mermaid

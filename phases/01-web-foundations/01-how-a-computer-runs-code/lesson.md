@@ -14,6 +14,8 @@ You don't need a CS degree to supervise this. You need a working model of four p
 
 ## The concept
 
+
+**Explore it:** [interactive explainer](explainer.html). Open the file in your browser, or ask your tutor: "show me the explainer". It is a simplified model, so use it to see the idea, then build the real thing below.
 ```mermaid
 graph LR
   S["Storage (SSD)<br/>slow, permanent, huge"] -->|load| M["Memory (RAM)<br/>fast, temporary, limited"]

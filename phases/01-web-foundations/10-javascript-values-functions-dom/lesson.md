@@ -12,6 +12,8 @@ Agents write JavaScript in bulk. Most of it is fine, but the bugs that slip thro
 
 ## The concept
 
+
+**Explore it:** [interactive explainer](explainer.html). Open the file in your browser, or ask your tutor: "show me the explainer". It is a simplified model, so use it to see the idea, then build the real thing below.
 **Values.** Everything in JavaScript is a value:
 
 - **Primitives:** `string` ("hi"), `number` (42), `boolean` (true/false), `null`, `undefined`. They're copied when assigned.

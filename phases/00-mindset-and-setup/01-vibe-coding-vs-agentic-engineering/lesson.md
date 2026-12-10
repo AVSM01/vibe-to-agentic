@@ -16,6 +16,8 @@ That gap — between "it works when I try it" and "I know why it works and I can
 
 ## The concept
 
+
+**Explore it:** [interactive explainer](explainer.html). Open the file in your browser, or ask your tutor: "show me the explainer". It is a simplified model, so use it to see the idea, then build the real thing below.
 Think of two ways of using the same agent.
 
 | | Vibe coding | Agentic engineering |

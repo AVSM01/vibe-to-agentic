@@ -12,6 +12,8 @@ A modal dialog sounds simple. A correct one must trap focus inside while open, r
 
 ## The concept
 
+
+**Explore it:** [interactive explainer](explainer.html). Open the file in your browser, or ask your tutor: "show me the explainer". It is a simplified model, so use it to see the idea, then build the real thing below.
 **Headless primitives** are libraries that implement the behaviour and accessibility of common widgets (dialog, tabs, dropdown, tooltip) with no styling. Radix UI and Base UI are two well-known ones.
 
 **shadcn/ui** is not a package you install and import. It is a collection of well-designed, accessible components that a command-line tool **copies into your project**, already styled with Tailwind and built on a primitive library:

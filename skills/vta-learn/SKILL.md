@@ -115,6 +115,39 @@ where.
 What it ships is the lesson's `ships`: notes and a working notebook in their
 Track 2 folder.
 
+## Explain with a visual
+
+Some ideas are structural or move over time: how a request travels, how state
+updates, how a queue drains. Say them with a picture the learner can operate.
+
+1. **Start with the lesson's own explainer.** Every written lesson links an
+   `explainer.html` in its "The concept" section. Tell them to open it in
+   their browser, or read them the idea and ask what they notice when they
+   press each control.
+2. **Build a tailored one when it helps.** If the learner is stuck on an idea
+   or asks "show me", make a fresh explainer that uses the learner's business
+   as the example. In Claude Code, write it as one file in an `explainers/`
+   folder in their working folder, then tell them how to open it. In Claude
+   chat, show it inline as a widget or an artifact instead of a file.
+3. **Meet this bar every time:**
+   - One self-contained file with no network calls and no external fonts,
+     scripts or images, so it works offline.
+   - Real controls (buttons, inputs), operable by keyboard, each with a
+     visible label, and a visible focus ring.
+   - A `<noscript>` line that says the idea in words.
+   - Motion that shows change or flow, using transform and opacity only,
+     interruptible, with a Play and Pause control for anything that runs by
+     itself, and fully off under `prefers-reduced-motion`.
+   - Text and state that never depend on colour alone, readable in light and
+     dark, and no horizontal scroll at 360 px wide.
+   - If the learner has UI/UX or accessibility skills installed, load them
+     before you build.
+4. **Say what the model simplifies.** Add one line on the page and one line to
+   the learner: what the picture leaves out and where the real thing differs.
+5. **Check, then link back.** Ask the learner to predict what will happen
+   before they press, then say it back in their own words. Return to the
+   lesson's build step.
+
 ## Step 5: Record progress
 
 Append one row to the **Progress log** in `VTA-LEARNING.md`:
@@ -125,6 +158,8 @@ If the post score is below 2/2, add a line to the **Review queue** in the format
 the idea they missed, and remove the placeholder line if it's still there. When a review-queue lesson is redone at 2/2, remove it.
 When every lesson in a unit is logged, set its Path status to `Done` and
 suggest `vta-check` for that unit. A unit without written lessons is `Done` when every entry in its `topics` has a tutor-led row in the Progress log.
+
+If you built a tailored explainer, add its file name and the idea it covered to that row's last column, for example: explainer: queue-drain.html.
 
 Never rewrite earlier rows or other sections.
 

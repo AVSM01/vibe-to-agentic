@@ -14,6 +14,8 @@ HTML elements carry meaning that browsers, assistive tech, search engines and ag
 
 ## The concept
 
+
+**Explore it:** [interactive explainer](explainer.html). Open the file in your browser, or ask your tutor: "show me the explainer". It is a simplified model, so use it to see the idea, then build the real thing below.
 An HTML document is a tree of **elements**. Each element is a tag that describes a role:
 
 ```html

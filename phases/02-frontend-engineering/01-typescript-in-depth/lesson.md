@@ -12,6 +12,8 @@ In Phase 1 you added types to a few scripts. Now the code gets bigger and an age
 
 ## The concept
 
+
+**Explore it:** [interactive explainer](explainer.html). Open the file in your browser, or ask your tutor: "show me the explainer". It is a simplified model, so use it to see the idea, then build the real thing below.
 **Types describe the shape of values.** The compiler checks them before the code runs, then erases them. At runtime there is only JavaScript, so types never validate data that arrives from outside (a `fetch` response, a form, a file). You will meet that boundary again in Phase 5.
 
 Five ideas carry most of the weight.

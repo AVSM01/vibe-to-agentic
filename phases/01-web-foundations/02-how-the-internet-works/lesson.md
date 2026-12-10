@@ -12,6 +12,8 @@ Your site works locally but not after deploy. An API call fails with a CORS erro
 
 ## The concept
 
+
+**Explore it:** [interactive explainer](explainer.html). Open the file in your browser, or ask your tutor: "show me the explainer". It is a simplified model, so use it to see the idea, then build the real thing below.
 When you type `https://example.com/lessons` and press Enter:
 
 ```mermaid

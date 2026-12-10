@@ -103,3 +103,31 @@ describe("progression fixes from review", () => {
     for (const s of ["vta-start", "vta-learn"]) expect(read(s)).not.toContain("Claude project with files");
   });
 });
+
+describe("vta-learn explains with a visual", () => {
+  const md = () => read("vta-learn");
+  it("has an Explain with a visual section, before progress is recorded", () => {
+    const m = md();
+    expect(m).toContain("## Explain with a visual");
+    expect(m.indexOf("## Explain with a visual")).toBeLessThan(m.indexOf("## Step 5: Record progress"));
+  });
+  it("opens the lesson's explainer first and builds a tailored one on request", () => {
+    const m = md();
+    expect(m).toContain("explainer.html");
+    expect(m).toMatch(/learner's business/i);
+    expect(m).toContain("explainers/");
+  });
+  it("sets the quality bar: offline, keyboard, labels, reduced motion, transform and opacity", () => {
+    const m = md();
+    for (const rule of [/self-contained/i, /offline/i, /keyboard/i, /label/i, /prefers-reduced-motion/, /transform and opacity/i, /Play and Pause|pause/i]) expect(m).toMatch(rule);
+  });
+  it("says what the model simplifies and logs it in the Progress log", () => {
+    const m = md();
+    expect(m).toMatch(/simplif/i);
+    expect(m).toMatch(/explainer/i);
+    expect(m.slice(m.indexOf("## Step 5: Record progress"))).toMatch(/explainer/i);
+  });
+  it("uses installed UI and UX skills when the learner has them", () => {
+    expect(md()).toMatch(/UI\/UX|ui-ux/i);
+  });
+});

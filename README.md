@@ -54,7 +54,7 @@ Every phase builds the course platform itself, step by step, and every lesson en
 | 10 | Production and DevOps core | Months 10–11 | Zero-downtime deploys with monitoring |
 | 11 | Harness engineering | Months 11–12 | Your own agent harness: the vta-learn tutor rebuilt as one |
 
-Phases 0, 1 and 2 are written. Later phases are being written in public as I reach them; until then `vta-learn` runs tutor-led sessions from each phase's topic list in `curriculum.json`.
+Phases 0, 1 and 2 are written, each lesson with an interactive animated explainer. Later phases are being written in public as I reach them; until then `vta-learn` runs tutor-led sessions from each phase's topic list in `curriculum.json`.
 
 ## Tracks
 
@@ -83,7 +83,7 @@ The [`reference/`](reference/) folder has menus of tools for each kind of produc
 
 ```
 curriculum.json      every phase, track and lesson: the map the skills read
-phases/              written lessons: lesson.md and quiz.json
+phases/              written lessons: lesson.md, explainer.html (interactive, animated) and quiz.json
 skills/              vta-start, vta-learn, vta-check, vta-review
 templates/           the PRD template
 reference/           stack menus

@@ -34,3 +34,12 @@ describe("Phase 2 content", () => {
     expect(query).not.toMatch(/isLoading\s*[,}]/);
   });
 });
+
+describe("phase 2 lesson 6 embeds explainers safely", () => {
+  it("teaches srcDoc with allow-scripts and warns against allow-same-origin", () => {
+    const md = readFileSync("phases/02-frontend-engineering/06-server-and-client-components/lesson.md", "utf8");
+    expect(md).toContain("srcDoc");
+    expect(md).toContain('sandbox="allow-scripts"');
+    expect(md).toMatch(/Never add `allow-same-origin`/);
+  });
+});

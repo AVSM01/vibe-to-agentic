@@ -12,6 +12,8 @@ Site v2 works, looks good and is full of libraries: React, a markdown renderer, 
 
 ## The concept
 
+
+**Explore it:** [interactive explainer](explainer.html). Open the file in your browser, or ask your tutor: "show me the explainer". It is a simplified model, so use it to see the idea, then build the real thing below.
 **Core Web Vitals** are three measurements of what users feel. Google evaluates them on real visits (the 75th percentile of page loads):
 
 | Metric | What it measures | Good |

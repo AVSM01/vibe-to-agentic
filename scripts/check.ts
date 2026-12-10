@@ -1,5 +1,6 @@
 import { readFileSync, existsSync, readdirSync } from "node:fs";
 import { join } from "node:path";
+import { validateExplainer, lessonLinksExplainer } from "./lib/explainer.js";
 import { validateQuiz, checkAnswerBalance, checkLengthBias } from "./lib/quiz.js";
 import { validateLesson } from "./lib/lesson.js";
 import { validateCurriculum, findUnregisteredLessons, type Curriculum } from "./lib/curriculum.js";
@@ -26,7 +27,14 @@ const allQuestions: { options: string[]; correct: number }[] = [];
 for (const l of curriculum.units.flatMap((u) => u.lessons ?? [])) {
   if (!l.path) continue;
   const md = join(l.path, "lesson.md"), quiz = join(l.path, "quiz.json");
-  if (existsSync(join(root, md))) errors.push(...validateLesson(readFileSync(join(root, md), "utf8"), md));
+  if (existsSync(join(root, md))) {
+    const text = readFileSync(join(root, md), "utf8");
+    errors.push(...validateLesson(text, md));
+    if (!lessonLinksExplainer(text)) errors.push(`${md}: must link its explainer: [explainer](explainer.html)`);
+  }
+  const explainer = join(l.path, "explainer.html");
+  if (!existsSync(join(root, explainer))) errors.push(`curriculum.json: lesson ${l.id}: missing ${explainer}`);
+  else errors.push(...validateExplainer(readFileSync(join(root, explainer), "utf8"), explainer));
   if (existsSync(join(root, quiz))) {
     try {
       const data = JSON.parse(readFileSync(join(root, quiz), "utf8"));

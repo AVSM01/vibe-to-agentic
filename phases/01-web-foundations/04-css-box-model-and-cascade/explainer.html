@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="color-scheme" content="light dark">
+<title>Box sizes and who wins (interactive explainer)</title>
+<style>
+:root{color-scheme:light dark;--bg:#fafaf9;--fg:#1c1917;--mut:#57534e;--card:#fff;--line:#d6d3d1;--acc:#4338ca;--accfg:#fff;--ok:#047857;--bad:#b91c1c;--warn:#b45309;--soft:#eef2ff}
+@media (prefers-color-scheme:dark){:root{--bg:#0c0a09;--fg:#f5f5f4;--mut:#a8a29e;--card:#1c1917;--line:#44403c;--acc:#a5b4fc;--accfg:#1e1b4b;--ok:#34d399;--bad:#f87171;--warn:#fbbf24;--soft:#1e1b4b}}
+*{box-sizing:border-box}html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+main{max-width:46rem;margin:0 auto;padding:1.25rem 1rem 3rem}
+h1{font-size:1.5rem;line-height:1.25;margin:0 0 .25rem;text-wrap:balance}
+h2{font-size:1.05rem;margin:1.4rem 0 .5rem}
+p{margin:.4rem 0}.lede{color:var(--mut);margin-bottom:1rem}
+.card{background:var(--card);border:1px solid var(--line);border-radius:.75rem;padding:1rem;margin:.75rem 0}
+.row{display:flex;flex-wrap:wrap;gap:.5rem;align-items:center;position:relative}
+button,select,input{font:inherit;color:inherit}
+button{background:var(--acc);color:var(--accfg);border:0;border-radius:.5rem;padding:.5rem .9rem;cursor:pointer;min-height:2.75rem;min-width:2.75rem;touch-action:manipulation;-webkit-tap-highlight-color:transparent;transition:transform .12s ease-out,opacity .12s ease-out}
+button:hover:not(:disabled){opacity:.88}button:active:not(:disabled){transform:scale(.97)}
+button.ghost{background:transparent;color:var(--fg);border:1px solid var(--line)}button.ghost:hover:not(:disabled){background:var(--soft);opacity:1}
+button[aria-pressed=true]{outline:2px solid var(--fg);outline-offset:2px}
+button:disabled{opacity:.45;cursor:not-allowed}
+input[type=text],input[type=search],select{background:var(--card);border:1px solid var(--line);border-radius:.5rem;padding:.45rem .6rem;min-height:2.75rem;color:var(--fg)}
+input[type=checkbox],input[type=radio]{width:1.25rem;height:1.25rem;accent-color:var(--acc);flex:none}
+input[type=range]{width:100%;max-width:22rem}
+:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+label{min-height:2.75rem;cursor:pointer;display:inline-flex;gap:.4rem;align-items:center;flex-wrap:wrap;max-width:100%}select{max-width:100%}
+.pill{display:inline-block;border:1px solid var(--line);border-radius:999px;padding:.05rem .6rem;font-size:.85rem}
+.ok{color:var(--ok)}.bad{color:var(--bad)}.warn{color:var(--warn)}.mut{color:var(--mut)}
+code,.mono{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:.88rem}
+pre{background:var(--soft);border-radius:.5rem;padding:.7rem;overflow:auto;margin:.4rem 0;white-space:pre-wrap}
+.node{border:2px solid var(--line);border-radius:.6rem;padding:.4rem .7rem;background:var(--card);transition:transform .25s ease-out,border-color .25s ease-out,background-color .25s ease-out}
+.node.on{border-color:var(--acc);background:var(--soft);transform:translateY(-3px)}
+.node::before{content:"CF  " / "";color:transparent}.node.on::before{color:var(--acc)}
+.bar{height:.9rem;background:var(--line);border-radius:999px;overflow:hidden}.bar>i{display:block;height:100%;width:100%;background:var(--acc);transform-origin:left center;transform:scaleX(var(--p,0));transition:transform .3s ease-out}
+.packet{position:absolute;z-index:2;width:.9rem;height:.9rem;border-radius:50%;background:var(--acc);box-shadow:0 0 0 3px var(--soft);pointer-events:none}
+.chip{display:inline-block;border:1px solid var(--acc);background:var(--soft);border-radius:.4rem;padding:.15rem .5rem;margin:.15rem .2rem .15rem 0;font-size:.9rem}
+@keyframes spin{to{transform:rotate(360deg)}}.spin{display:inline-block;width:1rem;height:1rem;border:2px solid var(--line);border-top-color:var(--acc);border-radius:50%;animation:spin .8s linear infinite;vertical-align:-.2em}
+@media (forced-colors:active){.node.on{outline:2px solid Highlight}.bar>i{background:Highlight}}
+.note{font-size:.85rem;color:var(--mut);margin-top:1.5rem}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.packet{display:none}}
+</style></head>
+<body><main>
+<h1>Box sizes and who wins</h1>
+<p class="lede">Change the box, then see which CSS rule wins.</p>
+<div class="card"><h2>The box model</h2>
+<div class="row"><label>Padding <input id="p" type="range" min="0" max="40" value="16"></label><label>Border <input id="b" type="range" min="0" max="20" value="4"></label></div>
+<div class="row"><label><input type="radio" name="bs" value="content-box" checked> box-sizing: content-box</label><label><input type="radio" name="bs" value="border-box"> box-sizing: border-box</label></div>
+<div style="background:#fde68a;padding:12px;margin-top:.5rem;color:#1c1917"><div id="bx" style="background:#bfdbfe;border:4px solid #1d4ed8;padding:16px;width:200px;height:50px"><span style="background:#fff;display:block;text-align:center">content</span></div></div>
+<p id="calc" aria-live="polite"></p></div>
+<div class="card"><h2>The cascade: turn rules on and off</h2><div class="row" id="rules"></div><p>The h1 colour is <strong id="win"></strong></p></div>
+<p class="note">A simplified model for learning, from the Vibe to Agentic lesson p01-l04: The CSS box model and cascade. Nothing here leaves your computer.</p>
+</main>
+<noscript>Idea in words: width can mean just the content or the whole box, depending on box-sizing, so border-box keeps sizes predictable. When rules conflict, the more specific selector wins: an id beats a class, and a class beats an element name. Use DevTools to see which rule won.</noscript>
+<script>
+const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const OK=!reduce&&typeof Element.prototype.animate==='function';
+function fly(box,a,b){if(!OK||!a.isConnected||!b.isConnected)return;const r=box.getBoundingClientRect(),x=a.getBoundingClientRect(),y=b.getBoundingClientRect();
+const d=document.createElement('span');d.className='packet';d.setAttribute('aria-hidden','true');d.style.left=(x.left-r.left+x.width/2-7)+'px';d.style.top=(x.top-r.top+x.height/2-7)+'px';box.append(d);
+const an=d.animate([{transform:'translate(0,0) scale(.7)',opacity:.2},{opacity:1,offset:.2},{transform:'translate('+(y.left+y.width/2-x.left-x.width/2)+'px,'+(y.top+y.height/2-x.top-x.height/2)+'px) scale(1)',opacity:1}],{duration:650,easing:'ease-in-out'});an.onfinish=an.oncancel=()=>d.remove()}
+function flip(render){const old=new Map();$$('[data-flip]').forEach(e=>old.set(e.dataset.flip,e.getBoundingClientRect()));render();
+if(!OK)return;$$('[data-flip]').forEach(e=>{const o=old.get(e.dataset.flip),n=e.getBoundingClientRect();
+if(o){const dx=o.left-n.left,dy=o.top-n.top;if(dx||dy)e.animate([{transform:'translate('+dx+'px,'+dy+'px)'},{transform:'none'}],{duration:450,easing:'ease-in-out'})}
+else e.animate([{opacity:0,transform:'scale(.8)'},{opacity:1,transform:'none'}],{duration:300,easing:'ease-out'})})}
+function player(btn,tick,ms){let t=null;const stop=()=>{clearInterval(t);t=null;btn.setAttribute('aria-pressed','false');btn.textContent='Play'};
+btn.setAttribute('aria-pressed','false');btn.textContent='Play';
+btn.onclick=()=>{if(t){stop();return}btn.setAttribute('aria-pressed','true');btn.textContent='Pause';t=setInterval(()=>{if(tick()===false)stop()},ms||1500)};return stop}
+if(OK){const live=new Set();let q=false;
+new MutationObserver(ms=>{for(const m of ms){const t=m.target;
+if(m.type==='attributes'&&t.classList.contains('node')&&t.classList.contains('on')){const box=t.parentElement,prev=box&&box._last;if(prev&&prev!==t)fly(box,prev,t);box._last=t}
+else if(m.type!=='attributes'){const el=(t.nodeType===1?t:t.parentElement)?.closest('[aria-live]');if(el)live.add(el)}}
+if(live.size&&!q){q=true;requestAnimationFrame(()=>{q=false;live.forEach(el=>{el.getAnimations().forEach(a=>a.cancel());el.animate([{opacity:.35,transform:'translateY(5px)'},{opacity:1,transform:'none'}],{duration:240,easing:'ease-out'})});live.clear()})}})
+.observe(document.body,{subtree:true,childList:true,characterData:true,attributes:true,attributeFilter:['class']})}
+function h(t,a,...k){const e=document.createElement(t);for(const[n,v]of Object.entries(a||{})){if(n==='class')e.className=v;else if(n.startsWith('on'))e.addEventListener(n.slice(2),v);else if(v!==false&&v!=null)e.setAttribute(n,v===true?'':v)}for(const c of k.flat())e.append(c instanceof Node?c:document.createTextNode(c??''));return e}
+function stepper(root,steps,nodes){let i=0;const live=h('p',{'aria-live':'polite',class:'card'});const info=h('p',{class:'mut'});const prev=h('button',{class:'ghost'},'Back'),next=h('button',{},'Next step'),play=h('button',{class:'ghost'},'Play');
+const row=h('div',{class:'row'},...nodes.map(n=>h('span',{class:'node','data-n':n},n)));
+function draw(){const s=steps[i];$$('.node',row).forEach(e=>e.classList.toggle('on',(s.on||[]).includes(e.dataset.n)));live.replaceChildren(h('strong',{},(i+1)+'/'+steps.length+' '+s.t),h('br'),s.d);prev.disabled=i===0;next.disabled=i===steps.length-1;next.textContent=i===steps.length-1?'Done':'Next step'}
+prev.onclick=()=>{i--;draw()};next.onclick=()=>{i++;draw()};root.append(row,live,h('div',{class:'row'},prev,next,play));const stop=player(play,()=>{if(i>=steps.length-1)return false;i++;draw();return i<steps.length-1},1700);draw()}
+
+function box(){const p=+$('#p').value,b=+$('#b').value,bs=$('input[name=bs]:checked').value,x=$('#bx');x.style.padding=p+'px';x.style.borderWidth=b+'px';x.style.boxSizing=bs;
+const w=bs==='content-box'?200+2*p+2*b:200;$('#calc').textContent='width: 200px sets the '+(bs==='content-box'?'content only, so the box really takes '+w+'px':'whole box including padding and border, so it takes 200px')+'.'}
+$('#p').oninput=box;$('#b').oninput=box;$$('input[name=bs]').forEach(r=>r.onchange=box);box();
+const R=[{s:'h1',c:'blue',spec:[0,0,1]},{s:'.title',c:'green',spec:[0,1,0]},{s:'#main h1',c:'red',spec:[1,0,1]}];const on=new Set(['h1']);
+R.forEach(r=>{const cb=h('input',{type:'checkbox'});cb.checked=r.s==='h1';cb.onchange=()=>{cb.checked?on.add(r.s):on.delete(r.s);cs()};$('#rules').append(h('label',{},cb,h('code',{},r.s+' { color: '+r.c+' }')+' ('+r.spec.join(',')+')'))});
+function cs(){let w=null;R.forEach(r=>{if(!on.has(r.s))return;if(!w||cmp(r.spec,w.spec)>=0)w=r});$('#win').textContent=w?w.c+' (from '+w.s+')':'the browser default (black)'}
+function cmp(a,b){for(let i=0;i<3;i++)if(a[i]!==b[i])return a[i]-b[i];return 0}cs();
+</script>
+</body></html>

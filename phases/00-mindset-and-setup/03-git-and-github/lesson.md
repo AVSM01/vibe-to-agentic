@@ -14,6 +14,8 @@ Agents make many changes fast. Git is the safety net that lets you say yes to th
 
 ## The concept
 
+
+**Explore it:** [interactive explainer](explainer.html). Open the file in your browser, or ask your tutor: "show me the explainer". It is a simplified model, so use it to see the idea, then build the real thing below.
 **Git** is a program on your computer that records snapshots of a project folder. **GitHub** is a website that stores a copy of those snapshots online, so you can share them, back them up and collaborate.
 
 Four ideas cover most of what you'll do:

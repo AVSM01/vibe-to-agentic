@@ -14,6 +14,8 @@ The good news: most accessibility comes free from the semantic HTML you learned 
 
 ## The concept
 
+
+**Explore it:** [interactive explainer](explainer.html). Open the file in your browser, or ask your tutor: "show me the explainer". It is a simplified model, so use it to see the idea, then build the real thing below.
 **WCAG** (Web Content Accessibility Guidelines) is the standard. Four principles cover it — content must be:
 
 | Principle | Means | Common fixes |

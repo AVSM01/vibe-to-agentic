@@ -12,6 +12,8 @@ Your progress checkboxes work, until you refresh and everything is unticked. The
 
 ## The concept
 
+
+**Explore it:** [interactive explainer](explainer.html). Open the file in your browser, or ask your tutor: "show me the explainer". It is a simplified model, so use it to see the idea, then build the real thing below.
 **When does a component re-render?** Mainly when its own state changes or its parent re-renders. (A component that reads a React context also re-renders when that context's value changes.) Passing the same props does not stop it. Renders are normally cheap, so re-rendering is not the problem to solve. Do not scatter `useMemo`, `useCallback` and `React.memo` over code until you have measured a slow screen (lesson 10 shows how). Recent Next.js versions can also opt in to the React Compiler, which adds most of this memoization for you.
 
 **Rendering must be pure.** A component function should calculate JSX from its props and state and do nothing else: no writing to variables outside it, no network calls, no reading `localStorage`. React may call it more than once. Side effects belong in event handlers or effects.

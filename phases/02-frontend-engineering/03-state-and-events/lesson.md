@@ -12,6 +12,8 @@ A lesson list that cannot be searched, filtered or ticked off is a document, not
 
 ## The concept
 
+
+**Explore it:** [interactive explainer](explainer.html). Open the file in your browser, or ask your tutor: "show me the explainer". It is a simplified model, so use it to see the idea, then build the real thing below.
 **State is data a component remembers between renders.** React gives you `useState`:
 
 ```tsx

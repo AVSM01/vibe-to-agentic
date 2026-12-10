@@ -12,6 +12,8 @@ Site v1 was static files. Site v2 is a Next.js application with a build step, en
 
 ## The concept
 
+
+**Explore it:** [interactive explainer](explainer.html). Open the file in your browser, or ask your tutor: "show me the explainer". It is a simplified model, so use it to see the idea, then build the real thing below.
 **What Vercel does for Next.js.** It runs your build (`next build`), serves static pages from its CDN and runs any server-side code on demand. Every push to your production branch deploys to production, and every other branch or pull request gets its own preview URL. A framework preset is detected automatically.
 
 **Your repo has more than one folder.** Your journey repo contains the course files, maybe a `site/` folder from Phase 1 and now `site-v2/`. The host needs to know which folder is the app: set the project's **Root Directory** to `site-v2`.

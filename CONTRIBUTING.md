@@ -36,6 +36,17 @@ this order:
 ## Exercises
 ```
 
+`explainer.html` is an interactive, animated explainer for the lesson's core
+idea, and `lesson.md` links it from "The concept" as `[interactive explainer](explainer.html)`.
+`npm run check` enforces that it is:
+
+- one self-contained file, at most 40 KB, with no network calls and no external resources
+- accessible: `lang`, `<title>`, viewport (zoom allowed), one `<h1>`, a `<main>`, labelled controls, a `:focus-visible` style, a `<noscript>` summary, and a declared `color-scheme` for dark mode
+- animated with purpose: a CSS transition, `@keyframes` or `element.animate()`, only on transform, opacity and colours, switched off under `prefers-reduced-motion`
+- honest: it says what the model simplifies
+
+Copy an existing explainer's structure, then check it at 360 px wide with the keyboard only.
+
 `quiz.json` has exactly 6 questions: 1 `pre`, 3 `check`, 2 `post`. Each has
 4 options, a 0-based `correct` index and an explanation.
 

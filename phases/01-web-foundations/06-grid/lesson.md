@@ -12,6 +12,8 @@ A lesson page with content on the left and a table of contents on the right, whi
 
 ## The concept
 
+
+**Explore it:** [interactive explainer](explainer.html). Open the file in your browser, or ask your tutor: "show me the explainer". It is a simplified model, so use it to see the idea, then build the real thing below.
 `display: grid` on a container defines **tracks** (columns and rows); children are placed into the cells.
 
 ```css

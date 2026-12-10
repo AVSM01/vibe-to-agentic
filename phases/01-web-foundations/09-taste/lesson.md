@@ -12,6 +12,8 @@ Agents can produce a working page in seconds. They can't tell you whether it fee
 
 ## The concept
 
+
+**Explore it:** [interactive explainer](explainer.html). Open the file in your browser, or ask your tutor: "show me the explainer". It is a simplified model, so use it to see the idea, then build the real thing below.
 Study products known for craft (Linear, Stripe, Vercel, Apple) and the same decisions keep showing up:
 
 | Decision | What crafted products do | What generic pages do |

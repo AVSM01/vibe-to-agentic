@@ -40,7 +40,7 @@ Reference stack: MERN + TypeScript (MongoDB, Express, React with Next.js, Node).
 4. GSAP core: tweens and timelines
 5. ScrollTrigger: scroll-linked and pinned sections
 6. Page and view transitions
-7. Diagrams: rendering Mermaid in the site
+7. Diagrams: rendering Mermaid in the site, and designing lesson explainers (flow, state change, a motion budget, reduced motion)
 8. D3 for data: scales, axes and a progress chart
 9. React Flow: an interactive course map
 10. Three.js and React Three Fiber: a 3D hero
@@ -181,7 +181,7 @@ Reference stack: MERN + TypeScript (MongoDB, Express, React with Next.js, Node).
 3. Tool calling and structured output
 4. Embeddings
 5. RAG with Atlas Vector Search
-6. Generative UI: AI-streamed React components
+6. Generative UI: AI-streamed React components, including an "explain this concept" answer that streams a diagram or interactive explainer
 7. Evals: how you know it works
 8. LLM cost: tokens, semantic caching, model choice
 9. Local models with Ollama
@@ -190,6 +190,7 @@ Reference stack: MERN + TypeScript (MongoDB, Express, React with Next.js, Node).
 
 **Check before writing**
 - Current model names, context sizes and prices, from the providers' own pages. Never write these from memory.
+- How the current AI SDK maps tool calls to React components (streaming UI), and how to sandbox model-written HTML or components so an answer cannot run untrusted code in the page.
 - The current API and package versions of the AI SDK or provider SDK used.
 - Atlas Vector Search's current index and query syntax.
 - Ollama's current install steps and model list.
@@ -208,7 +209,7 @@ Reference stack: MERN + TypeScript (MongoDB, Express, React with Next.js, Node).
 3. Building an MCP server for the platform
 4. LangGraph: structured agent workflows
 5. Langfuse: tracing what the agent did
-6. Agent security: prompt injection, tool permissions, data leaks
+6. Agent security: prompt injection, tool permissions, data leaks (including approval cards that show exactly what the agent will do before it does it)
 7. Agent-native docs: llms.txt and docs agents can read
 8. Onboarding as "the text you paste to your agent"
 9. Ship a platform agent that takes actions

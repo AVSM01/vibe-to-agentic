@@ -12,6 +12,8 @@
 
 ## The concept
 
+
+**Explore it:** [interactive explainer](explainer.html). Open the file in your browser, or ask your tutor: "show me the explainer". It is a simplified model, so use it to see the idea, then build the real thing below.
 JavaScript runs on **one thread**: one line at a time, one task at a time. If a task takes three seconds, the page is frozen for three seconds — no clicks, no scrolling, no painting.
 
 So how does it handle clicks, timers and network requests without blocking? It **hands the waiting to the browser** and gets a callback later:

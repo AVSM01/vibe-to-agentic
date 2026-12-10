@@ -12,6 +12,8 @@ Almost everything real comes from somewhere else: lessons from a repository, pro
 
 ## The concept
 
+
+**Explore it:** [interactive explainer](explainer.html). Open the file in your browser, or ask your tutor: "show me the explainer". It is a simplified model, so use it to see the idea, then build the real thing below.
 **`fetch(url)`** asks the browser to make an HTTP request (lesson 2) and immediately returns a **Promise** — a placeholder for a value that will arrive later.
 
 **`async`/`await`** lets you write promise code that reads top to bottom:

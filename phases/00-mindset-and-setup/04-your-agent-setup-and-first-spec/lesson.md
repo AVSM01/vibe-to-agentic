@@ -14,6 +14,8 @@ The fix is not a longer prompt. It's a **spec**: a short document that pins down
 
 ## The concept
 
+
+**Explore it:** [interactive explainer](explainer.html). Open the file in your browser, or ask your tutor: "show me the explainer". It is a simplified model, so use it to see the idea, then build the real thing below.
 Working with an agent has two layers of instruction:
 
 1. **Project rules** — standing instructions the agent reads every session: what the project is, the stack, conventions, and what it must never do. In Claude Code this is a `CLAUDE.md` file at the root of the repo; other agents use `AGENTS.md`. Keep it short. Every line is read on every turn, so only what always matters belongs there.
