@@ -4,14 +4,17 @@
 //   node bridge.mjs serve <explainer.html> [--out FILE] [--idle-minutes N]
 //   node bridge.mjs wait [--out FILE] [--timeout SECONDS]
 //
+// While `wait` runs it keeps a marker file next to the reports file, and the page asks `serve`
+// (GET /vta-status) whether anyone is listening, so it can tell the learner honestly.
+//
 // `serve` serves ONE file on 127.0.0.1 (random port, random token) and appends each report the
 // page sends to a JSON-lines file. It serves nothing else, sends no CORS headers, allows only
 // same-origin connections from the page, and exits after a stretch of inactivity.
 // `wait` blocks until a new report line appears, prints it, and exits 0 (exit 2 on timeout).
 import http from "node:http";
-import { readFileSync, appendFileSync, mkdirSync, existsSync, statSync } from "node:fs";
+import { readFileSync, appendFileSync, mkdirSync, existsSync, statSync, writeFileSync, unlinkSync } from "node:fs";
 import { randomBytes, timingSafeEqual } from "node:crypto";
-import { dirname, resolve } from "node:path";
+import { dirname, join, resolve } from "node:path";
 
 const MAX_BODY = 16 * 1024;
 const args = process.argv.slice(2);
@@ -34,6 +37,7 @@ function serve() {
   const idleMs = Number(opt("idle-minutes", "120")) * 60000;
   const file = args[0];
   if (!file || !existsSync(file)) die(`explainer not found: ${file ?? "(none given)"}`);
+  const waitFile = join(dirname(out), "waiting");
   const token = randomBytes(16).toString("hex");
   let port = 0;
   let last = Date.now();
@@ -54,6 +58,11 @@ function serve() {
     last = Date.now();
     if (!same(req.headers.host)) return send(res, 403);
     const path = new URL(req.url, "http://x").pathname;
+
+    if (req.method === "GET" && path === "/vta-status") {
+      const listening = existsSync(waitFile) && Date.now() - statSync(waitFile).mtimeMs < 3000;
+      return send(res, 200, JSON.stringify({ listening }), { "Content-Type": "application/json" });
+    }
 
     if (req.method === "GET" && path === "/") {
       let html = readFileSync(file, "utf8");
@@ -103,6 +112,12 @@ function wait() {
   const timeoutMs = Number(opt("timeout", "300")) * 1000;
   const start = existsSync(out) ? statSync(out).size : 0;
   const began = Date.now();
+  const marker = join(dirname(out), "waiting");
+  mkdirSync(dirname(out), { recursive: true });
+  const touch = () => writeFileSync(marker, String(Date.now()));
+  touch();
+  const beat = setInterval(touch, 1000);
+  process.on("exit", () => { clearInterval(beat); try { unlinkSync(marker); } catch { /* already gone */ } });
   const tick = setInterval(() => {
     const size = existsSync(out) ? statSync(out).size : 0;
     if (size > start) {

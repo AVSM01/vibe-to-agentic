@@ -149,13 +149,21 @@ that summary reaches you; use the first that works.
    in the background and read the URL it prints. Tell the learner you are
    opening it, then open that URL: `start (url)` on Windows, `open (url)` on a
    Mac, or `xdg-open (url)` on Linux. Ask them to predict first, play with it,
-   write their own words in the panel and press Send to my tutor. Then run
-   `node (this skill's folder)/bridge.mjs wait --timeout 300`: it prints the
-   report as soon as it arrives, so the learner never has to paste. If it times
-   out, ask them to press Send again or use Copy summary. When the lesson ends,
-   or when they ask, stop the bridge you started, by its own process id, and
-   nothing else. If the working folder is a git repository, add `.vta/` to
-   `.gitignore` so reports are never committed.
+   write their own words in the panel and press Send to my tutor.
+
+   Right after opening the page, run
+   `node (this skill's folder)/bridge.mjs wait --timeout 580` in the
+   foreground, not as a background task, and tell them you are waiting: "I'm
+   waiting here. Press Send to my tutor when you're ready." The command returns
+   the moment they press Send and prints the report, so it arrives in your own
+   turn and they never type or paste. The page shows them "Your tutor is
+   waiting" while you do this, and "not waiting" if you are not, so being in
+   this call is what makes Send reach you. If it times out (exit code 2), run
+   it again, up to about five times, before asking them to press Send and then
+   type "sent" in the chat. When the lesson ends, or when they ask, stop the
+   bridge you started, by its own process id, and nothing else. If the working
+   folder is a git repository, add `.vta/` to `.gitignore` so reports are never
+   committed.
 3. **Copy summary (always works).** If you cannot run commands or Node is
    missing, tell them to open the file in their browser (`start explainer.html`
    on Windows, `open explainer.html` on a Mac, `xdg-open explainer.html` on
@@ -201,8 +209,9 @@ paste it unchanged at the end of your script, and add
 the learner: what the picture leaves out and where the real thing differs.
 
 **Diagrams in the lesson.** The lessons use Mermaid diagrams. A chat panel
-shows them as raw code, so point the learner to the lesson on GitHub, where
-they render, and describe the diagram in a sentence.
+may show them as raw code (VS Code draws them when its New Look setting is on),
+so point the learner to the lesson on GitHub, where they render, and describe
+the diagram in a sentence.
 
 **Check, then link back.** Ask the learner to predict what will happen before
 they press, then say it back in their own words. Return to the lesson's build

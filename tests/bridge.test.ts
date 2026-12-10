@@ -112,6 +112,30 @@ describe("bridge wait", () => {
   });
 });
 
+describe("bridge listener status", () => {
+  const status = async () => JSON.parse((await req("GET", "/vta-status")).body);
+  it("says nobody is listening until a wait is running, then when it stops", async () => {
+    expect(await status()).toEqual({ listening: false });
+    const waiter = spawn("node", [BRIDGE, "wait", "--out", out, "--timeout", "10"], { cwd: dir });
+    await new Promise((r) => setTimeout(r, 900));
+    expect(await status()).toEqual({ listening: true });
+    await req("POST", "/vta-report", { headers: good(), body: JSON.stringify({ lesson: "p02-l03", text: "ends the wait" }) });
+    await new Promise((r) => waiter.on("close", r));
+    await new Promise((r) => setTimeout(r, 200));
+    expect(await status()).toEqual({ listening: false });
+  });
+  it("answers status only on the loopback host, without CORS headers", async () => {
+    expect((await req("GET", "/vta-status", { headers: { host: "evil.example" } })).status).toBe(403);
+    const r = await req("GET", "/vta-status");
+    expect(r.status).toBe(200);
+    expect(r.headers["access-control-allow-origin"]).toBeUndefined();
+  });
+  it("does not leave a listening marker behind after a timed-out wait", async () => {
+    spawnSync("node", [BRIDGE, "wait", "--out", out, "--timeout", "1"], { cwd: dir });
+    expect(await status()).toEqual({ listening: false });
+  });
+});
+
 describe("bridge usage", () => {
   it("refuses to start without an explainer file", () => {
     const r = spawnSync("node", [BRIDGE, "serve", join(dir, "missing.html")], { cwd: dir });

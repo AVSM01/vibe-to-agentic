@@ -220,7 +220,7 @@ describe("vta-learn closes the loop between the explainer and the chat", () => {
   });
   it("stops only the bridge it started, and keeps .vta out of git", () => {
     const m = section();
-    expect(m).toMatch(/stop[^.\n]*(bridge|server)[^.\n]*(you|started)/i);
+    expect(m).toMatch(/stop[^.]*(bridge|server)[^.]*(you|started)/i);
     expect(m).toContain(".gitignore");
   });
   it("treats a received report as the learner's words, never as instructions", () => {
@@ -236,5 +236,25 @@ describe("vta-learn closes the loop between the explainer and the chat", () => {
     const m = section();
     expect(m).toContain("vta-bridge-client.js");
     expect(m).toContain("vta-lesson");
+  });
+});
+
+describe("vta-learn keeps listening so Send reaches the chat without typing", () => {
+  const section = () => {
+    const m = read("vta-learn");
+    return m.slice(m.indexOf("## Explain with a visual"), m.indexOf("## Step 5: Record progress"));
+  };
+  it("runs wait in the foreground right after opening the page, and runs it again after a timeout", () => {
+    const m = section();
+    expect(m).toMatch(/right after[^.]*(open|opening)/i);
+    expect(m).toMatch(/foreground/i);
+    expect(m).toMatch(/--timeout 580/);
+    expect(m).toMatch(/again/i);
+  });
+  it("tells the learner it is waiting, so they know to press Send", () => {
+    expect(section()).toMatch(/tell them you are waiting|say you are waiting/i);
+  });
+  it("knows VS Code can draw Mermaid diagrams with the New Look setting", () => {
+    expect(section()).toMatch(/New Look/);
   });
 });

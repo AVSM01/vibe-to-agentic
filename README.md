@@ -83,7 +83,7 @@ The [`reference/`](reference/) folder has menus of tools for each kind of produc
 
 An explainer is a web page; your tutor lives in a chat. They cannot see each other, so every explainer ends with a "Share with your tutor" panel. You write what you expected and noticed, and the page adds what you pressed and what the screen showed. It reaches the tutor three ways:
 
-- **Local bridge:** the tutor starts `skills/vta-learn/bridge.mjs`, which serves the explainer on your own computer (127.0.0.1, a random port and token, nothing else served, outside connections blocked by the page policy). Press Send and the tutor gets it with no paste. It needs Node.
+- **Local bridge:** the tutor starts `skills/vta-learn/bridge.mjs`, which serves the explainer on your own computer (127.0.0.1, a random port and token, nothing else served, outside connections blocked by the page policy). While the tutor is waiting (the panel says "Your tutor is waiting"), Send reaches it with no typing or pasting; if it says the tutor is not waiting, Send saves the summary and you tell the tutor in the chat. It needs Node.
 - **Copy summary:** works anywhere. Copy it and paste it into the chat. Use "Preview what will be shared" to see exactly what you are sending.
 - **Claude chat:** inside claude.ai, Send puts the summary straight into the conversation.
 
