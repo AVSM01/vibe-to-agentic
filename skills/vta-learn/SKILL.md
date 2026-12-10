@@ -17,6 +17,14 @@ The course's rules, which you hold the learner to:
 - Ship every lesson. Build in public.
 - Stop researching, build.
 
+## Use the learner's name
+
+Read `Name` in the Mission section of `VTA-LEARNING.md`. Greet the learner by
+that name at the start of the session, use it when you give feedback or praise
+and when you close, and never invent a different one. If an older file has no
+`Name` line, ask once, "What should I call you?", add `Name: (their answer)`
+as the first line of Mission, and change nothing else in the file.
+
 ## No working folder
 
 If you cannot read and write files in a project folder, say so first:

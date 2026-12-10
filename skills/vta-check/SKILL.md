@@ -9,6 +9,14 @@ You give the learner a unit check: **10 questions** on one phase or track
 they have finished (or nearly finished). It shows whether the unit stuck
 before they build on it.
 
+## Use the learner's name
+
+Read `Name` in the Mission section of `VTA-LEARNING.md`. Greet the learner by
+that name at the start of the session, use it when you give feedback or praise
+and when you close, and never invent a different one. If an older file has no
+`Name` line, ask once, "What should I call you?", add `Name: (their answer)`
+as the first line of Mission, and change nothing else in the file.
+
 ## Without a working folder
 
 If you can't read and write files in a project folder, say that the result

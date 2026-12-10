@@ -131,3 +131,49 @@ describe("vta-learn explains with a visual", () => {
     expect(md()).toMatch(/UI\/UX|ui-ux/i);
   });
 });
+
+describe("vta-start welcomes the learner before any question", () => {
+  const md = () => read("vta-start");
+  it("has a welcome step before the interview, and asks for the name first", () => {
+    const m = md();
+    expect(m).toContain("## Step 0: Welcome");
+    expect(m.indexOf("## Step 0: Welcome")).toBeLessThan(m.indexOf("## Step 1: The interview"));
+    expect(m).toMatch(/What should I call you\?/);
+    expect(m.indexOf("What should I call you?")).toBeLessThan(m.indexOf("## Step 1: The interview"));
+  });
+  it("shows the overview before asking anything, built from curriculum.json", () => {
+    const m = md().slice(md().indexOf("## Step 0: Welcome"), md().indexOf("## Step 1: The interview"));
+    expect(m).toMatch(/before (you )?ask/i);
+    expect(m).toContain("curriculum.json");
+    for (const part of [/what (this|the) course is/i, /aim/i, /phases/i, /tracks/i, /end result|by the end/i]) expect(m).toMatch(part);
+  });
+  it("says plainly that the course is more than full stack", () => {
+    const m = md().slice(md().indexOf("## Step 0: Welcome"), md().indexOf("## Step 1: The interview"));
+    expect(m).toMatch(/not (only|just) (a )?full stack/i);
+    for (const t of ["agents", "product", "forward deployed"]) expect(m.toLowerCase()).toContain(t);
+  });
+  it("stores the name in the Mission section", () => {
+    const m = md();
+    const mission = m.slice(m.indexOf("## Mission\nName:"));
+    expect(mission.startsWith("## Mission\nName: (")).toBe(true);
+  });
+  it("points back to the overview when asking about tracks", () => {
+    const m = md().slice(md().indexOf("## Step 3: Tracks"), md().indexOf("## Step 4"));
+    expect(m).toMatch(/welcome|overview/i);
+  });
+});
+
+describe("every vta skill uses the learner's name", () => {
+  for (const name of ["vta-start", "vta-learn", "vta-check", "vta-review"]) {
+    it(`${name} reads or uses the Name from VTA-LEARNING.md`, () => {
+      const m = read(name);
+      expect(m).toMatch(/Name/);
+      expect(m).toMatch(/by name|their name|learner's name|Name:/i);
+    });
+  }
+  for (const name of ["vta-learn", "vta-check", "vta-review"]) {
+    it(`${name} handles an older file with no Name line`, () => {
+      expect(read(name)).toMatch(/no\s+`Name`\s+line/);
+    });
+  }
+});

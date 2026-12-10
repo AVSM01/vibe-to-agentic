@@ -1,6 +1,6 @@
 ---
 name: vta-start
-description: "One-time onboarding for Vibe to Agentic, a course taken in public with an AI tutor that turns a vibe coder into an agentic full stack engineer (MERN in TypeScript by default, with tracks for AI, system design, DevOps, product and GTM, and forward deployed engineering). Interviews the learner about why, time, stack and their business, runs a 6-question placement, picks tracks, and writes VTA-LEARNING.md, the study plan the vta-learn skill drives. Trigger phrases: start vibe to agentic, set up the course, onboard me, create my learning plan, where do I start."
+description: "One-time onboarding for Vibe to Agentic, a course taken in public with an AI tutor that turns a vibe coder into an agentic full stack engineer (MERN in TypeScript by default, with tracks for AI, system design, DevOps, product and GTM, and forward deployed engineering). Opens with an overview of the course (aim, phases, tracks, end result) and asks the learner's name, then interviews them about why, time, stack and their business, runs a 6-question placement, picks tracks, and writes VTA-LEARNING.md, the study plan the vta-learn skill drives. Trigger phrases: start vibe to agentic, set up the course, onboard me, create my learning plan, where do I start."
 ---
 
 # Vibe to Agentic: start
@@ -49,7 +49,7 @@ end so they can save it themselves.
 
 ## If VTA-LEARNING.md already exists
 
-Never overwrite it. Summarize what it says (mission, stack, entry point,
+Never overwrite it. Greet them by the `Name` in Mission, then summarize what it says (mission, stack, entry point,
 the last three progress rows) and offer exactly three paths:
 
 - **Resume**: hand off to `vta-learn`; skip the interview and placement.
@@ -60,6 +60,51 @@ the last three progress rows) and offer exactly three paths:
 - **Start over**: only after explicit confirmation, rename the current file to
   `VTA-LEARNING-YYYY-MM-DD.md` as an archive, then run the full onboarding.
   Never delete or overwrite their history silently.
+
+## Step 0: Welcome and your name
+
+Before you ask the learner anything, show them what they are signing up for.
+Many people assume this is only a full stack course; it is not. Read
+`curriculum.json` and give the overview below in your own words, compact and
+warm, with no more than about 25 lines. Do not ask a question until it is done.
+
+1. **What this course is.** Vibe to Agentic is a course the author takes in
+   public with an AI tutor, and anyone can take it the same way. It is not a
+   video course: the tutor teaches one lesson at a time, they build and ship
+   something each time, and quizzes check they understood.
+2. **The aim.** To go from "I can prompt an app into existence" to "I can
+   design, build, verify and ship full stack and agentic software, and explain
+   every line". Say it is not only a full stack course: it also covers working
+   with AI agents, building LLM features, production and DevOps, product and
+   launch, and finally deploying agents for real businesses as a forward
+   deployed engineer.
+3. **The core path: phases 0 to 11.** List every phase from `curriculum.json`
+   in one line each, as "Phase N: title, ships (ships)", grouped as
+   Foundations (0 to 3), Agentic full stack (4 to 7), AI and agents (8 and 9),
+   Production and harness (10 and 11). Say the reference stack is MERN in
+   TypeScript and that other stacks are supported.
+4. **The tracks.** List every track from `curriculum.json` in one line each,
+   and say they run alongside the core, start at their own month, and can be
+   dropped or added later: Python, how AI works, system design, DevOps in
+   depth, product and go-to-market, forward deployed engineer, build in public,
+   specialization, career, and stack electives.
+5. **The end result.** By the end they have: a live platform with real
+   learners, their own business app live, an agent harness they built
+   themselves, agents deployed for two or three real businesses, a public
+   record of the whole journey, and a profile that is ready for a job or for
+   clients. Give the total length from `curriculum.json` or the README
+   (about 16 months at the suggested pace), and say the pace is theirs.
+6. **How it works from here.** Four skills: `vta-start` (this setup),
+   `vta-learn` (the next lesson), `vta-check` (unit quizzes), `vta-review`
+   (weekly review), all driven by one file, `VTA-LEARNING.md`.
+
+Then ask the first question, in their own words and as free text:
+
+**What should I call you?**
+
+Save the answer as the learner's name. Greet them by it, and from now on use
+it in this setup and tell them every later session will too. If they give a
+nickname or one word, use exactly that.
 
 ## Step 1: The interview (4 questions, keep it short)
 
@@ -79,8 +124,8 @@ the last three progress rows) and offer exactly three paths:
    business they know: a clinic, a shop, a gym, a school). Every lesson ends
    with an "Adapt it to your business" step, so this makes the course theirs.
 
-Ask no more than these four. Placement measures knowledge; the interview only
-captures intent.
+Ask no more than these four, after the name. Placement measures knowledge;
+the interview only captures intent. Address the learner by name.
 
 ## Step 2: Placement
 
@@ -122,7 +167,9 @@ the spec habit and the build-in-public routine every later lesson assumes.
 
 ## Step 3: Tracks
 
-Show the tracks from `curriculum.json` with when each starts, and recommend:
+The learner has already seen every track in the welcome overview, so do not
+explain them again from scratch. Remind them in one line, show when each
+starts, and recommend:
 
 - **Track 2: how AI works** — on by default. Evenings from month 1, run
   alongside the core (AI Engineering from Scratch lessons and Zero to Hero
@@ -147,6 +194,7 @@ Create `VTA-LEARNING.md` in the current folder with exactly these sections:
      Repo: https://github.com/AVSM01/vibe-to-agentic -->
 
 ## Mission
+Name: (what they asked to be called)
 Why: (their answer, in their words)
 Business: (business or industry they're building for)
 Pace: ~(hours)/week
@@ -178,7 +226,7 @@ and remove the placeholder line when they add the first one.)
 
 ## Step 5: Hand off
 
-Close with three lines, nothing more:
+Close with three lines, nothing more, and address them by name:
 
 - Their entry point, their stack, and their business.
 - The host-correct invocation for `vta-learn`: it starts the next lesson and
