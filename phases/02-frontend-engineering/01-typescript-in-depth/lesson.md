@@ -71,9 +71,9 @@ Model the course data in a scratch folder. In lesson 2 this file moves into your
 1. Create `lab/` in your journey repo and a `lab/tsconfig.json` with `"strict": true`, `"module": "esnext"`, `"moduleResolution": "bundler"`, `"target": "es2022"`, `"noEmit": true`. Install `typescript` and `tsx` as dev dependencies.
 2. In `lab/curriculum.ts` define a discriminated union `Lesson` on `status` (as above, plus `outcome: string` and `minutes: number` on both variants) and a `Unit` type with `id`, `title` and `lessons: Lesson[]`.
 3. Write `findLesson(units: Unit[], id: string): Lesson | undefined`. Then write the generic `firstWhere<T>` and reimplement `findLesson` with it.
-4. Write `lessonHref(lesson: Lesson): string` that returns the path for written lessons and `"/coming-soon"` for planned ones. Delete the `path` check and watch the compiler stop you.
+4. Write `lessonHref(lesson: Lesson): string` that returns the lesson's `path` for written lessons and `"/coming-soon"` for planned ones. (`path` here is just a placeholder; in lesson 5 the page URL and the markdown file location become two different things.) Delete the `path` check and watch the compiler stop you.
 5. Derive types, never copy them: `type LessonSummary = Pick<Lesson, "id" | "title">`, and `type CountByStatus = Record<Status, number>` with a `countByStatus(units)` function.
-6. Run `npx tsc --noEmit -p lab` and `npx tsx lab/demo.ts` against a small array of two units. Both must be clean.
+6. Create `lab/demo.ts` that imports your functions, builds a small array of two units and prints `findLesson`, `lessonHref` and `countByStatus` results. Run `npx tsc --noEmit -p lab` and `npx tsx lab/demo.ts`. Both must be clean.
 7. Commit: `ts: typed curriculum model`.
 
 **Adapt it to your business:** model your own offering as a discriminated union (for example `product | service | package`, each with the fields only that kind needs) and write one function that prices any of them.
@@ -90,7 +90,7 @@ Model the course data in a scratch folder. In lesson 2 this file moves into your
 Give an agent this: *"Add a `getLessonTitle(id)` helper and fix the TypeScript errors."* in a file that has two real type errors. Review its diff:
 
 - Did it fix the cause, or reach for `any`, `as unknown as` or `@ts-ignore`?
-- Search the diff: `git diff | grep -E "any|ts-ignore|as unknown"`.
+- Search the diff: `git diff | grep -E "\bany\b|ts-ignore|as unknown"`.
 - Does each new function return a type that makes the caller handle "not found"?
 
 If it silenced anything, tell it to remove the cast and fix the data model instead, then check again.

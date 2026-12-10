@@ -20,7 +20,7 @@ Site v1 was static files. Site v2 is a Next.js application with a build step, en
 
 **Pre-launch checklist for a Next.js site:**
 
-1. `npm run build` passes locally from a clean install (`rm -rf node_modules .next && npm ci && npm run build`).
+1. `npm run lint` and `npm run build` pass locally from a clean install (`rm -rf node_modules .next && npm ci && npm run lint && npm run build`). Next.js 16 builds no longer run the linter.
 2. The build output shows the routes you expect as static or dynamic.
 3. Production URL is set in `metadataBase` (lesson 11), not `localhost`.
 4. Lighthouse on the *deployed* URL: record Performance, Accessibility, Best Practices, SEO (aim for 95 or higher on mobile).
@@ -42,13 +42,13 @@ flowchart LR
 
 ## Build it
 
-1. **Clean build.** Run the clean-install build from the checklist. Fix anything that fails.
-2. **Update the URL.** After the first deploy, set the real production URL in `metadataBase` and the sitemap, and redeploy.
-3. **Deploy to Vercel.** *Add New → Project*, import your repository, and set Root Directory to `site-v2`. Leave the framework preset as Next.js. Deploy.
+1. **Clean build.** Run the clean-install lint and build from the checklist. Fix anything that fails.
+2. **Deploy to Vercel.** *Add New → Project*, import your repository, and set Root Directory to `site-v2`. Leave the framework preset as Next.js. Deploy.
+3. **Update the URL.** After the first deploy, set the real production URL in `metadataBase` and the sitemap, and redeploy.
 4. **Read the build log.** Find the route table and confirm that lesson pages are static. If any page is unexpectedly dynamic, find the cause (usually `cookies()`, `headers()` or `searchParams`).
 5. **Run the checklist** on the live URL, including Lighthouse (mobile) and the keyboard walkthrough. Put the four scores in the README next to the Phase 1 scores.
 6. **Preview deploy.** Make a small change on a branch, open a pull request and use its preview URL to check it before merging.
-7. **Practise a rollback.** In the Vercel dashboard, promote the previous deployment, confirm the old version is live, then promote the new one again.
+7. **Practise a rollback.** In the Vercel dashboard, promote the previous deployment, confirm the old version is live, then promote the new one again. After a rollback, Vercel stops auto-assigning production domains to new pushes until you promote a deployment again, so finish by promoting the newest one.
 8. Commit: `site v2: launch`.
 
 **Adapt it to your business:** deploy a version of your own business page with real content and send the link to one customer with the question "what is confusing here?"

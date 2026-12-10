@@ -32,15 +32,15 @@ export const metadata: Metadata = {
 
 // Dynamic, per page
 export async function generateMetadata(
-  { params }: { params: Promise<{ lesson: string }> },
+  { params }: { params: Promise<{ phase: string; lesson: string }> },
 ): Promise<Metadata> {
-  const { lesson } = await params;
-  const l = getLessonById(lesson);
+  const { phase, lesson } = await params;
+  const l = getLesson(phase, lesson);   // helper from lesson 5
   if (!l) return {};
   return {
     title: l.title,
     description: l.outcome,
-    alternates: { canonical: `/phases/${l.phase}/${l.id}` },
+    alternates: { canonical: `/phases/${phase}/${l.id}` },
   };
 }
 ```
@@ -51,9 +51,9 @@ export async function generateMetadata(
 
 - `app/sitemap.ts` returns a list of all your URLs for search engines.
 - `app/robots.ts` says what crawlers may fetch and points at the sitemap.
-- `app/opengraph-image.tsx` (or one per route) makes the social preview image with `ImageResponse` from `next/og`: JSX in, a 1200 by 630 PNG out.
+- `app/opengraph-image.tsx` (or one per route) makes the social preview image with `ImageResponse` from `next/og`: JSX in, a 1200 by 630 PNG out. In a dynamic route its function receives `params` as a Promise too, so `await` it.
 
-**Structured data** is machine-readable facts about the page, written as JSON-LD (`schema.org` vocabulary) in a script tag. It can make results richer, and it helps tools understand what a page is. Use a type that matches the page honestly: `Course` for a course, `Article` for a post. Never mark up things that are not on the page (fake ratings are a fast way to be penalised).
+**Structured data** is machine-readable facts about the page, written as JSON-LD (`schema.org` vocabulary) in a script tag. It can make results richer, and it helps tools understand what a page is. Use a type that matches the page honestly: `Article` for a lesson page, `CollectionPage` for a list of lessons. Google only shows rich results for some types and has been retiring others, so validate with the schema.org validator as well as Google's Rich Results Test. Never mark up things that are not on the page (fake ratings are a fast way to be penalised).
 
 ```tsx
 <script
@@ -87,7 +87,7 @@ Make every page of site v2 findable and shareable.
 2. Add `generateMetadata` to the phase and lesson pages: unique `title`, `description` (from the lesson outcome) and `canonical`. Planned lessons that do not exist yet should not be indexed (`robots: { index: false }`).
 3. Create `src/app/sitemap.ts` listing the home page, every phase page and every written lesson. Create `src/app/robots.ts` allowing everything and pointing at the sitemap.
 4. Add `src/app/opengraph-image.tsx` for the site and a per-lesson one that shows the lesson title and phase. Test the URL in a browser.
-5. Add JSON-LD (`Course` on phase pages, `Article` on lesson pages) through a small `JsonLd` component with the `<` escape.
+5. Add JSON-LD (`CollectionPage` on phase pages, `Article` on lesson pages) through a small `JsonLd` component with the `<` escape.
 6. Check with `npm run build && npm run start`: *View source* on a lesson page and find the title, description, canonical, `og:image` and the JSON-LD. Fix anything missing. Visit `/sitemap.xml` and `/robots.txt`.
 7. Make sure every page has exactly one `<h1>` and every image has a meaningful `alt` (or `alt=""` if decorative).
 8. Commit: `site v2: seo metadata, sitemap, og images, structured data`.

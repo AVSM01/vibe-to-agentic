@@ -55,7 +55,7 @@ Forgetting the `await` is the most common mistake in agent-written Next.js code,
 
 ```tsx
 export function generateStaticParams() {
-  return lessons.map(l => ({ phase: l.phase, lesson: l.id }));
+  return allUnits().flatMap(u => u.lessons.map(l => ({ phase: u.id, lesson: l.id })));
 }
 ```
 
@@ -75,12 +75,12 @@ flowchart TD
 
 Give every lesson its own URL.
 
-1. Move the curriculum into `src/lib/curriculum.ts` with helpers: `allUnits()`, `getUnit(id)`, `getLesson(unitId, lessonId)` (each returning `undefined` when missing).
+1. In `src/lib/curriculum.ts` (from lesson 2) add `phase: string` and `prereqs: string[]` to `Lesson`, and add helpers: `allUnits()`, `getUnit(id)`, `getLesson(unitId, lessonId)` (each returning `undefined` when missing).
 2. Edit `src/app/layout.tsx`: add a header with the site name and a link to home, and a `<main>` around `children`. Set a skip link as the first focusable element (lesson 8 of Phase 1).
 3. Create `src/app/phases/[phase]/page.tsx` listing that unit's lessons as links. Create `src/app/phases/[phase]/[lesson]/page.tsx` showing the title, outcome, prerequisites and minutes. Remember to `await params`.
 4. Export `generateStaticParams` for both dynamic routes.
 5. Call `notFound()` for unknown ids and add a friendly `src/app/not-found.tsx`.
-6. Add a `loading.tsx` for the phases route (you cannot see it with static data yet; it matters in lesson 9).
+6. Add a `loading.tsx` for the phases route. With static data you will not see it; it only appears when a route waits on slow server-side work.
 7. Highlight the current page's link in the header using `usePathname` in a small Client Component.
 8. Run `npm run build` and read the route table it prints. Read the legend printed under the table: which routes are static, which are prerendered with dynamic parts, and which are rendered per request?
 9. Commit: `site v2: lesson routes`.

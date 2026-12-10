@@ -31,9 +31,9 @@ Site v2 works, looks good and is full of libraries: React, a markdown renderer, 
 
 **The usual causes, in the order they bite:**
 
-- **Large or unsized images** hurt LCP and CLS. Use `next/image`: it serves right-sized modern formats, lazy-loads below-the-fold images and reserves space when you give `width` and `height`. Mark the one above-the-fold LCP image for preloading (the `priority` prop in many versions; check the `next/image` docs for the name in yours). Never lazy-load it.
+- **Large or unsized images** hurt LCP and CLS. Use `next/image`: it serves right-sized modern formats, lazy-loads below-the-fold images and reserves space when you give `width` and `height`. Mark the one above-the-fold LCP image for preloading with the `preload` prop (the older `priority` prop is deprecated since Next.js 16). Never lazy-load it.
 - **Fonts** that load late cause invisible text or layout jumps. `next/font` self-hosts a font and sets size-adjusted fallbacks so text does not shift when the real font arrives.
-- **Too much JavaScript** hurts INP and TBT. Keep `"use client"` boundaries small (lesson 6). Load heavy, rarely-used widgets only when needed, with `next/dynamic` or a dynamic `import()` (the command palette does not need to be in the first bundle if it only opens on demand).
+- **Too much JavaScript** hurts INP and TBT. Keep `"use client"` boundaries small (lesson 6). Load heavy, rarely-used Client Components only when needed, with `next/dynamic` or a dynamic `import()` (the command palette does not need to be in the first bundle if it only opens on demand). Server Components, such as your markdown renderer, send no component JavaScript to the browser, so do not lazy-load those.
 - **Heavy third-party scripts** (analytics, chat widgets). Load them with `next/script` and a late strategy, or drop them.
 - **Layout shift** from content that appears with no reserved space: images without sizes, banners inserted above existing content, late-loading embeds. Reserve the space.
 - **Slow responses** from the server or an API. Static pages (lesson 6) avoid this entirely.
@@ -53,8 +53,8 @@ flowchart LR
 Take site v2 from "works" to "fast".
 
 1. **Baseline.** Build and run the production site. In Chrome DevTools → *Lighthouse*, run **Mobile** with Performance and Accessibility ticked, on the home page and one lesson page. Write down: Performance score, LCP, TBT, CLS. Save the report.
-2. **Bundle weight.** Add `@next/bundle-analyzer` (or read the build output's first-load sizes). Find the three largest client-side pieces. Which libraries are they?
-3. **Fix the biggest one first.** Common results: load the search dialog and markdown code highlighter on demand with `next/dynamic`; move anything that does not need the browser out of `"use client"` files.
+2. **Bundle weight.** Run `npx next analyze`, the built-in analyzer for Turbopack (Next.js 16 no longer prints first-load sizes in the build output, and the older `@next/bundle-analyzer` plugin is for Webpack). Find the three largest client-side pieces. Which libraries are they?
+3. **Fix the biggest one first.** Common results: load the search dialog on demand with `next/dynamic`; move anything that does not need the browser out of `"use client"` files; replace a large client-side library with a smaller one or with server-side work.
 4. **Fonts and images.** Use `next/font` for your font. Replace any `<img>` with `next/image` and give it sizes. Make sure the lesson page and home page reserve space so nothing jumps.
 5. **Second measurement.** Re-run Lighthouse on the same pages. Record the numbers again. Repeat steps 2 to 4 until Performance is **95 or higher** on mobile, or you have a written reason for any remaining gap.
 6. **Check a real interaction.** In the *Performance* panel, record typing in the search box and opening the dialog. Is there any long task (a red-flagged block over 50 ms)?
@@ -75,7 +75,7 @@ Ask an agent to *"make my site faster"* and let it make changes. Review:
 
 - Did it measure before changing anything? Ask for the baseline numbers.
 - Did the score actually improve? Re-run Lighthouse yourself on the same page and preset.
-- Did it lazy-load the LCP image, or add `priority` incorrectly?
+- Did it lazy-load the LCP image, or forget to mark it with `preload`?
 - Did it remove accessibility features or content to gain points (for example deleting alt text, or hiding the search for the test)?
 - Did it add a new heavy dependency to fix a small problem?
 

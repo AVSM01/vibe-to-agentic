@@ -45,7 +45,7 @@ Key ideas:
 - **`queryKey`** identifies the data. Same key, same cache entry, shared between components. Put every variable the data depends on in the key: `["commits", owner, repo]`. A change in the key triggers a new fetch.
 - **`queryFn`** must return a Promise and **throw on failure**. `fetch` does not throw on 404 or 500 (lesson 13 of Phase 1), so you must check `res.ok` yourself. Otherwise Query treats the error page as a success.
 - **`isPending`** means there is no data yet (this is the version 5 name; older tutorials say `isLoading`). **`isFetching`** means a request is in flight, including background refreshes. You can have data and still be fetching.
-- **Stale and fresh.** Cached data is **stale** immediately by default (`staleTime: 0`), so Query refetches in the background when a component mounts, the window regains focus or the network reconnects. Set `staleTime` (for example 60 seconds) for data that rarely changes. Unused cache is garbage-collected after `gcTime` (five minutes by default).
+- **Stale and fresh.** Cached data is **stale** immediately by default (`staleTime: 0`), so Query refetches in the background when a component mounts, the window regains focus or the network reconnects. Set `staleTime` (for example 60 seconds) for data that rarely changes. **Offline is different from failed.** By default (`networkMode: "online"`) a query that cannot reach the network is *paused*, not errored: `isPending` stays true and `fetchStatus` is `"paused"`. Show a "You're offline" message for that state. Unused cache is garbage-collected after `gcTime` (five minutes by default).
 - **Retries.** A failed query retries a few times with backoff before reporting an error.
 - **Mutations** change data on the server with `useMutation`. Afterwards you **invalidate** the related query keys so affected screens refetch.
 
@@ -86,7 +86,7 @@ Add a live activity widget to site v2.
 2. Write `src/lib/github.ts` with a typed `fetchCommits(repo: string)` that throws on a non-OK response and includes the status in the message.
 3. Create `src/components/ActivityFeed.tsx` (Client Component). Use `useQuery` with a key that includes the repo. Show: a skeleton while `isPending`, an error message with a **Retry** button on `isError`, the five latest commits otherwise (message, author, relative time), and a small "Updating…" note when `isFetching` and data is already shown.
 4. Set `staleTime` to 60 seconds. Switch tabs and come back, and watch the *Network* tab to see when it refetches.
-5. Test the failures: set the repo name wrong (404), then turn the network offline in DevTools. Both must show the error state with Retry. Note that GitHub allows 60 unauthenticated requests per hour per IP, so a 403 is possible. Make sure that case shows something sensible too.
+5. Test the failures. A wrong repo name (404) must show the error state with Retry. To simulate a network failure, use DevTools → *Network* → right-click the `api.github.com` request → *Block request URL*, then Retry. Separately, turn the network *Offline* and check that your widget shows "You're offline" (for `fetchStatus === "paused"`) instead of an endless skeleton. Note that GitHub allows 60 unauthenticated requests per hour per IP, so a 403 is possible. Make sure that case shows something sensible too.
 6. Add a repo `<select>` (UI state) that changes the query key. Confirm switching back to a repo you already loaded shows its cached data instantly.
 7. `npm run build`, commit: `site v2: activity feed with tanstack query`.
 
@@ -113,7 +113,7 @@ Break the API on purpose and see what the user sees.
 
 ## Ship it
 
-Post a clip of the widget loading, then failing offline and recovering with Retry. Caption: "three states, designed on purpose."
+Post a clip of the widget loading, then failing (a blocked request) and recovering with Retry. Caption: "three states, designed on purpose."
 
 ## Exercises
 

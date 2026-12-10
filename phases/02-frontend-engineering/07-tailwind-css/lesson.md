@@ -82,11 +82,11 @@ flowchart LR
 
 Restyle site v2 from your own design decisions.
 
-1. Open `src/app/globals.css`. Confirm it starts with `@import "tailwindcss";` (create-next-app set this up). Add a `@theme` block with your tokens from Phase 1, lesson 9: one brand colour, a surface and text colour, a font stack and a card radius. Use the colours you actually chose, not the ones above.
+1. Open `src/app/globals.css`. Confirm it starts with `@import "tailwindcss";` (create-next-app set this up). Delete the starter's `@media (prefers-color-scheme: dark)` block and the `font-family: Arial...` line on `body`, which would fight your tokens and your dark mode toggle. Add a `@theme` block with your tokens from Phase 1, lesson 9: one brand colour, a surface and text colour, a font stack and a card radius. Use the colours you actually chose, not the ones above.
 2. Add the `cn` helper in `src/lib/cn.ts` (install `clsx` and `tailwind-merge`).
 3. Restyle `LessonCard`, the header, the lesson page article and the search controls with utilities. Use at most one accent colour for the primary action. Keep text lines near 65 characters (`max-w-prose`).
 4. Make it mobile-first: design the 360px layout first, then add `md:` and `lg:` prefixes. Check at 360px, 768px and 1280px.
-5. Add dark mode with a toggle button in the header (a small Client Component) that sets a class on `<html>` and remembers the choice (reuse the pattern from lesson 4: no hydration mismatch). Set `dark:` colours for the surface and text tokens.
+5. Add dark mode with a toggle button in the header (a small Client Component) that sets a class on `<html>` and saves the choice in `localStorage`. To avoid a flash of the wrong theme on every load, also put a tiny inline script in the `<head>` of `layout.tsx` that reads the saved choice and sets the class before the page paints, and add `suppressHydrationWarning` to `<html>` (the script changes it before React hydrates). The effect-after-mount pattern from lesson 4 is right for most state, but it would flash light mode for every dark-mode visitor. Set `dark:` colours for the surface and text tokens.
 6. Respect motion: any `transition` gets `motion-reduce:transition-none`.
 7. Contrast check both themes with DevTools. Text must reach 4.5:1.
 8. Run `npm run build`, compare before and after, commit: `site v2: tailwind design tokens and dark mode`.

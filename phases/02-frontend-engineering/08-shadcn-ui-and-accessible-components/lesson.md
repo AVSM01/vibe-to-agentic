@@ -65,7 +65,7 @@ flowchart LR
 
 Add a search dialog and tabs to site v2.
 
-1. Run `npx shadcn@latest init` in `site-v2`. Read the diff to `globals.css` and `components.json`. Decide which `cn` helper to keep, delete the other, and fix imports so only one remains.
+1. Run `npx shadcn@latest init` in `site-v2`. Read the diff to `globals.css` and `components.json`. The generated components import `cn` from `@/lib/utils` (see `aliases.utils` in `components.json`), so keep that one, delete your lesson 7 `cn.ts` and fix your imports. Also note that init may add its own `@custom-variant dark` line; keep only one definition.
 2. Add components: `npx shadcn@latest add button dialog tabs command`. Open each generated file and find: the focus ring style, the `DialogTitle` requirement, where `cn` is used.
 3. Map the shadcn colour variables onto your lesson 7 tokens, so the components match site v2 in light and dark.
 4. Build `src/components/SearchDialog.tsx` (Client Component) using `CommandDialog`. Items are lessons from your curriculum, grouped by phase. Choosing one navigates with `useRouter().push(...)` and closes the dialog.

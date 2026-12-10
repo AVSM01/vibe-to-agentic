@@ -10,7 +10,7 @@
         "The browser window being resized to a new width"
       ],
       "correct": 1,
-      "explanation": "Those are the two causes. Receiving the same props does not stop a render, and most renders are cheap."
+      "explanation": "Those are the main two causes (a changed context value also re-renders its consumers). Receiving the same props does not stop a render, and most renders are cheap."
     },
     {
       "stage": "check",

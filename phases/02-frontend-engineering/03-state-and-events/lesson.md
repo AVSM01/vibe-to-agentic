@@ -63,7 +63,7 @@ flowchart TD
 
 Make the lesson list interactive.
 
-1. Create `src/components/LessonBrowser.tsx` with `"use client"` at the top. It receives `lessons: Lesson[]` and owns two pieces of state: `query: string` and `done: string[]` (ids of lessons the learner ticked).
+1. Create `src/components/LessonBrowser.tsx` with `"use client"` at the top. It receives `lessons: Lesson[]` and owns the search and progress state (more is added in step 3): `query: string` and `done: string[]` (ids of lessons the learner ticked).
 2. Add a controlled search input. Compute `visible` from `lessons` and `query` during render. Do not store it in state.
 3. Add a status filter: three buttons, "All", "Written" and "Planned", held in state. Use the `Status` type from lesson 1. Make the active button obvious and expose it with `aria-pressed`.
 4. Add a checkbox on each lesson card to mark it done. Toggle by building a new array (no `push`, no `splice`). Show "3 of 12 done" computed from state.

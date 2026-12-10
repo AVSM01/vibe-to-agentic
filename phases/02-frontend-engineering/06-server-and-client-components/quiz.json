@@ -34,7 +34,7 @@
         "An open database connection that the child can reuse"
       ],
       "correct": 2,
-      "explanation": "Props crossing the boundary must be serialisable. Functions and class instances cannot cross."
+      "explanation": "Props crossing the boundary must be serialisable. Plain functions and class instances cannot cross (Server Functions are a separate mechanism)."
     },
     {
       "stage": "check",

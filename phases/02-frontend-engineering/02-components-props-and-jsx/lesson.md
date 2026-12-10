@@ -62,12 +62,14 @@ flowchart TD
 Start site v2, the Next.js rebuild of your course site.
 
 1. Check Node: `node -v` must print 20.9 or higher (this course uses 22).
-2. In your journey repo run `npx create-next-app@latest site-v2`. Accept the recommended defaults: TypeScript, ESLint, Tailwind CSS, `src/` directory, App Router, Turbopack. (Tailwind is configured now; lesson 7 teaches it.)
+2. In your journey repo run:
+   `npx create-next-app@latest site-v2 --ts --eslint --tailwind --app --src-dir --turbopack --import-alias "@/*" --use-npm --yes`
+   The installer's own recommended defaults changed: they leave out `src/` and switch on **Cache Components**, an advanced caching model this course does not use yet. The flags above keep the `src/` layout the lessons assume. Then open `next.config.ts` and delete the `cacheComponents: true` and `partialPrefetching: true` lines (keep the `turbopack` block that wires up Tailwind). If you skip this, the build-time fetch in lesson 6 will not be static. (Tailwind is configured now; lesson 7 teaches it.)
 3. `cd site-v2 && npm run dev` and open the address it prints. Delete the starter content in `src/app/page.tsx` so it returns a simple heading.
 4. Copy your `lab/curriculum.ts` from lesson 1 into `site-v2/src/lib/curriculum.ts`, and add a `units` array with two units and about five lessons of static data.
 5. Create `src/components/LessonCard.tsx` (as above, plus a link) and `src/components/LessonList.tsx` that takes `lessons: Lesson[]` and maps them to cards.
 6. In `page.tsx`, render a heading and one `LessonList` per unit. Planned lessons should look different from written ones (a muted style and the words "Coming soon"). Use the discriminated union to decide, not a boolean you invented.
-7. Run `npm run build` (it must pass type checking and linting), then commit: `site v2: scaffold, LessonCard and LessonList`.
+7. Run `npm run lint && npm run build`. The build checks types, but since Next.js 16 it no longer runs the linter, so run it yourself. Both must pass. Then commit: `site v2: scaffold, LessonCard and LessonList`.
 
 **Adapt it to your business:** swap the static data for your own offering from lesson 1 and render it as a list of cards (a menu, a service list, a product grid).
 

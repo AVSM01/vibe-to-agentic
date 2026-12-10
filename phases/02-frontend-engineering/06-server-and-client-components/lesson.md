@@ -57,7 +57,7 @@ Render real lesson content on site v2, built into static HTML.
 
 1. Decide where the markdown comes from. Pick one:
    - **Fetch at build time** from your fork: `https://raw.githubusercontent.com/<you>/vibe-to-agentic/main/<path>/lesson.md`, or
-   - **Read from disk** with `fs/promises` if you cloned the course repo next to your site.
+   - **Read from disk** with `fs/promises`, only if the markdown is committed inside your own repo (copy the `phases/` folder in, or use a git submodule). A separate clone sitting next to your repo will not exist on the host in lesson 12.
    Write `src/lib/lessons.ts` with `readLessonMarkdown(path: string): Promise<string | undefined>`. Return `undefined` on a missing file or a non-OK response, so the page can call `notFound()`.
 2. Install `react-markdown` and `remark-gfm`. Create `src/components/Article.tsx` that renders markdown, with styled headings, lists, tables and code blocks.
 3. In `phases/[phase]/[lesson]/page.tsx`, `await` the markdown, call `notFound()` when it is missing, and render `Article`. Planned lessons (no `path`) show "Coming soon".

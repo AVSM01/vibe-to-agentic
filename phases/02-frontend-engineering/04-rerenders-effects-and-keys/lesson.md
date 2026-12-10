@@ -12,7 +12,7 @@ Your progress checkboxes work, until you refresh and everything is unticked. The
 
 ## The concept
 
-**When does a component re-render?** When its own state changes, or when its parent re-renders. That is the whole rule. Passing the same props does not stop it. Renders are normally cheap, so re-rendering is not the problem to solve. Do not scatter `useMemo`, `useCallback` and `React.memo` over code until you have measured a slow screen (lesson 10 shows how). Recent Next.js versions can also opt in to the React Compiler, which adds most of this memoization for you.
+**When does a component re-render?** Mainly when its own state changes or its parent re-renders. (A component that reads a React context also re-renders when that context's value changes.) Passing the same props does not stop it. Renders are normally cheap, so re-rendering is not the problem to solve. Do not scatter `useMemo`, `useCallback` and `React.memo` over code until you have measured a slow screen (lesson 10 shows how). Recent Next.js versions can also opt in to the React Compiler, which adds most of this memoization for you.
 
 **Rendering must be pure.** A component function should calculate JSX from its props and state and do nothing else: no writing to variables outside it, no network calls, no reading `localStorage`. React may call it more than once. Side effects belong in event handlers or effects.
 
@@ -47,7 +47,7 @@ Use one to subscribe to a browser API, start a timer, connect a socket, or read 
 {lessons.map((lesson, i) => <LessonCard key={i} {...lesson} />)}      // index: breaks on reorder
 ```
 
-Use a stable, unique id from your data. With the index as key, deleting or reordering items makes React attach the wrong state (a ticked checkbox, text typed into an input) to the wrong row.
+Use a stable, unique id from your data. With the index as key, deleting or reordering items makes React attach the wrong state (text typed into an input, a toggle held inside the item) to the wrong row. State that lives in your data, such as a `done` list of ids, follows the right item whatever the key.
 
 **Hydration.** Next.js renders your component to HTML on the server. The browser then loads the JavaScript and **hydrates** it: it attaches your event handlers to that HTML and expects the first browser render to produce the same markup. The server has no `localStorage`, so if the first render reads it, the browser output differs from the server HTML and React reports a mismatch.
 
@@ -67,13 +67,13 @@ The safe pattern: render the empty state first, then load the saved value in an 
 
 Persist progress on site v2 without hydration errors.
 
-1. Create a hook in `src/lib/useProgress.ts` (`"use client"`) that returns `{ done, toggle, ready }`:
+1. Create a hook in `src/lib/useProgress.ts` (it is only imported by Client Components, so it needs no directive of its own) that returns `{ done, toggle, ready }`:
    - `done` starts as `[]` and `ready` as `false`;
    - an effect with `[]` dependencies reads `localStorage.getItem("vta-done")` inside `try/catch` (it can throw in private mode), parses it, **validates that it is an array of strings**, then sets `done` and `ready`;
    - a second effect writes `done` back whenever it changes, but only once `ready` is true (otherwise you overwrite saved data with `[]` on first load).
 2. Use the hook in `LessonBrowser`. Show the "N of 12 done" counter only when `ready`, so the server and first client render agree.
 3. Prove there is no hydration warning: open DevTools, reload, and check the console.
-4. Prove the keys matter: temporarily change one list to `key={index}`, tick the second item, apply a filter, and watch the tick jump to the wrong lesson. Restore `key={lesson.id}`.
+4. Prove the keys matter. Add an uncontrolled notes field to each `LessonCard`: `<input placeholder="Notes" />` with no `value` prop, so the text lives inside the card. Temporarily change the list to `key={index}`, type "hello" into the *second* card's notes, then type in the search box so the list filters. The text now sits in the wrong lesson. Restore `key={lesson.id}` and repeat: it stays with the right lesson. (Your `done` checkboxes would not show the bug, because they read from an array of ids.)
 5. Add an effect with a cleanup: pressing `/` focuses the search box (`keydown` listener added and removed). Confirm in dev that only one listener is active.
 6. `npm run build`, then commit: `site v2: persistent progress`.
 
