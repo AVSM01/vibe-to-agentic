@@ -1,0 +1,76 @@
+{
+  "questions": [
+    {
+      "stage": "pre",
+      "question": "In the Next.js App Router, which file makes the URL /phases/p02 show a page?",
+      "options": [
+        "app/phases/p02.tsx",
+        "app/routes/phases.tsx",
+        "app/phases/layout.tsx",
+        "app/phases/[phase]/page.tsx"
+      ],
+      "correct": 3,
+      "explanation": "A folder becomes a route segment and page.tsx is the UI for it. A layout alone does not make a page."
+    },
+    {
+      "stage": "check",
+      "question": "In current Next.js versions, how do you read route parameters in a page?",
+      "options": [
+        "Make the page async and await params",
+        "Read params.phase directly with no await",
+        "Use useState to hold params",
+        "Use document.location"
+      ],
+      "correct": 0,
+      "explanation": "params is a Promise now. Code copied from older tutorials that reads it directly fails."
+    },
+    {
+      "stage": "check",
+      "question": "What stays mounted when a visitor navigates between two pages under the same layout?",
+      "options": [
+        "Only the page",
+        "The layout",
+        "Nothing, everything remounts",
+        "Only the loading file"
+      ],
+      "correct": 1,
+      "explanation": "Layouts persist across child navigation, which is why shared headers and sidebars belong in layouts."
+    },
+    {
+      "stage": "check",
+      "question": "What does generateStaticParams do for a dynamic route?",
+      "options": [
+        "Fetches params in the browser",
+        "Validates params at runtime only",
+        "Tells Next.js which ids to pre-build as static pages at build time",
+        "Disables the 404 page"
+      ],
+      "correct": 2,
+      "explanation": "It returns the list of param sets, so each lesson page is built once into static HTML."
+    },
+    {
+      "stage": "post",
+      "question": "A visitor opens /phases/p02/does-not-exist. What should the page do?",
+      "options": [
+        "Call notFound() so they get a proper 404",
+        "Render an empty page with status 200",
+        "Redirect to the home page silently",
+        "Throw a generic error"
+      ],
+      "correct": 0,
+      "explanation": "A real 404 tells visitors and search engines the page does not exist."
+    },
+    {
+      "stage": "post",
+      "question": "An agent writes <a href=\"/phases/p02\"> for internal links across your app. What is the better choice, and why?",
+      "options": [
+        "Keep <a>, because it is faster",
+        "next/link's Link, which prefetches and navigates without a full reload",
+        "Use window.location in every click handler",
+        "Use an iframe"
+      ],
+      "correct": 1,
+      "explanation": "Link gives client-side navigation and prefetching for internal routes. Plain anchors are for external sites."
+    }
+  ]
+}

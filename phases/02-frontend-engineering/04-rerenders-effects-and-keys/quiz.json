@@ -1,0 +1,76 @@
+{
+  "questions": [
+    {
+      "stage": "pre",
+      "question": "What causes a React component to render again?",
+      "options": [
+        "Only a change in its own props",
+        "Its state changes, or its parent renders",
+        "Only a network response",
+        "The browser window being resized"
+      ],
+      "correct": 1,
+      "explanation": "Those are the two causes. Receiving the same props does not stop a render, and most renders are cheap."
+    },
+    {
+      "stage": "check",
+      "question": "Why does reading localStorage while rendering cause a hydration error in Next.js?",
+      "options": [
+        "The server has no localStorage, so the browser's first render differs from the server HTML",
+        "localStorage is slower than state",
+        "Browsers block localStorage on first load",
+        "React forbids storage APIs"
+      ],
+      "correct": 0,
+      "explanation": "The first browser render must match the HTML the server sent. Read browser-only data in an effect, after mount."
+    },
+    {
+      "stage": "check",
+      "question": "What does the function returned from a useEffect do?",
+      "options": [
+        "Runs once before the first render",
+        "Returns a value to the component",
+        "Cleans up before the next run and on unmount, for example removing a listener",
+        "Stops the component from rendering"
+      ],
+      "correct": 2,
+      "explanation": "Cleanup stops listeners, timers and requests from piling up or leaking."
+    },
+    {
+      "stage": "check",
+      "question": "Which task should NOT use an effect?",
+      "options": [
+        "Subscribing to a keydown listener",
+        "Starting a timer",
+        "Reading localStorage after mount",
+        "Calculating a filtered list from state"
+      ],
+      "correct": 3,
+      "explanation": "Values you can calculate during render belong in plain code. Effects are for syncing with things outside React."
+    },
+    {
+      "stage": "post",
+      "question": "A list is filtered, and ticking the second item moves the tick to a different lesson. What is the likely cause?",
+      "options": [
+        "The state array is too short",
+        "The items use the array index as key instead of a stable id",
+        "The effect has no cleanup",
+        "The component is a Server Component"
+      ],
+      "correct": 1,
+      "explanation": "With index keys React matches state to positions, not items. Use a unique id from the data."
+    },
+    {
+      "stage": "post",
+      "question": "An agent adds a useEffect that sets filteredLessons whenever query changes. What is the best review comment?",
+      "options": [
+        "Add useMemo around the effect",
+        "Add an empty dependency array",
+        "Remove the effect and calculate filteredLessons during render",
+        "Keep it, because effects are for all updates"
+      ],
+      "correct": 2,
+      "explanation": "Effect-driven derived state causes an extra render and a window where values disagree. Plain calculation is simpler and correct."
+    }
+  ]
+}

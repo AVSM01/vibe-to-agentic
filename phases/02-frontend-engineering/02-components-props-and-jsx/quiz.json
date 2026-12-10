@@ -1,0 +1,76 @@
+{
+  "questions": [
+    {
+      "stage": "pre",
+      "question": "In JSX, why is a component called LessonCard and not lessonCard?",
+      "options": [
+        "Lowercase names are reserved for hooks",
+        "A capital letter tells React it is your component, not an HTML tag",
+        "TypeScript requires capitals",
+        "Capital letters make it render faster"
+      ],
+      "correct": 1,
+      "explanation": "React treats lowercase tags as built-in HTML elements and capitalised ones as components."
+    },
+    {
+      "stage": "check",
+      "question": "A child component needs to show a title that its parent owns. How does the data arrive?",
+      "options": [
+        "The child reads the parent's variables directly",
+        "Through a global variable",
+        "As a prop passed down from the parent",
+        "The child fetches it from the parent's file"
+      ],
+      "correct": 2,
+      "explanation": "Props flow one way, from parent to child, and they are read-only."
+    },
+    {
+      "stage": "check",
+      "question": "What is the correct JSX for a CSS class and a label's target?",
+      "options": [
+        "className and htmlFor",
+        "class and for",
+        "cssClass and labelFor",
+        "style and target"
+      ],
+      "correct": 0,
+      "explanation": "class and for are reserved words in JavaScript, so JSX uses className and htmlFor."
+    },
+    {
+      "stage": "check",
+      "question": "Which is a good reason to extract a piece of JSX into its own component?",
+      "options": [
+        "Every div should be its own component",
+        "It makes the bundle smaller by itself",
+        "It is required before you can use props",
+        "It repeats, or it has a name you would say out loud, like the lesson card"
+      ],
+      "correct": 3,
+      "explanation": "Cut where the UI repeats or has a clear name. Splitting every element makes code harder to read."
+    },
+    {
+      "stage": "post",
+      "question": "You run create-next-app. Which statement about the components in src/app is true by default?",
+      "options": [
+        "They all run only in the browser",
+        "They are Server Components unless a file says \"use client\"",
+        "They need \"use client\" to render",
+        "They cannot receive props"
+      ],
+      "correct": 1,
+      "explanation": "In the App Router every component is a Server Component by default, which is fine for components that only show data."
+    },
+    {
+      "stage": "post",
+      "question": "An agent writes <div onClick={...}> for a button and puts all the data, markup and styling for a pricing section in one 300-line file. What do you ask for?",
+      "options": [
+        "Nothing: it works",
+        "Add more divs for spacing",
+        "A real <button>, typed props, and the data separated from a smaller component",
+        "Make every line its own file"
+      ],
+      "correct": 2,
+      "explanation": "Semantic elements give keyboard and screen reader behaviour for free, and small typed components are easier to review and reuse."
+    }
+  ]
+}

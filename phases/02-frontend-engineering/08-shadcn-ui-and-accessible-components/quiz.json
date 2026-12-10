@@ -1,0 +1,76 @@
+{
+  "questions": [
+    {
+      "stage": "pre",
+      "question": "What is the main reason to avoid building a modal dialog from a div and useState?",
+      "options": [
+        "Divs cannot be positioned fixed",
+        "Focus trapping, Escape handling, labelling and focus return are easy to get wrong",
+        "React forbids modals",
+        "Dialogs must be written in plain HTML"
+      ],
+      "correct": 1,
+      "explanation": "A correct dialog needs several accessibility behaviours. Primitives implement them and have been tested by many people."
+    },
+    {
+      "stage": "check",
+      "question": "How does shadcn/ui differ from a typical component library?",
+      "options": [
+        "You import everything from a package at runtime",
+        "It is a hosted service you call over HTTP",
+        "It only works with Bootstrap",
+        "The CLI copies component source into your repo, so you own and maintain it"
+      ],
+      "correct": 3,
+      "explanation": "You can read and edit the code, which gives control and also makes you responsible for updates and for not breaking behaviour."
+    },
+    {
+      "stage": "check",
+      "question": "The shadcn init command changed your globals.css. What should you do?",
+      "options": [
+        "Read the diff and map its variables onto your own tokens, keeping one source of truth",
+        "Ignore it, since it is generated",
+        "Delete your own tokens",
+        "Run init again until it matches"
+      ],
+      "correct": 0,
+      "explanation": "Two competing palettes cause drift. Review what the CLI wrote and connect it to the tokens you chose in lesson 7."
+    },
+    {
+      "stage": "check",
+      "question": "Why does DialogTitle matter even when your design shows a visible heading?",
+      "options": [
+        "It sets the page title in search results",
+        "It controls the animation speed",
+        "The primitive uses it to label the dialog for screen readers",
+        "It is only needed for styling"
+      ],
+      "correct": 2,
+      "explanation": "Removing the title breaks the accessible name of the dialog, and the console will warn you."
+    },
+    {
+      "stage": "post",
+      "question": "You copy a tutorial snippet using <DialogTrigger asChild> into a project whose components are built on Base UI. What is the risk?",
+      "options": [
+        "None: all primitive libraries share the same props",
+        "The prop may not exist there, because Base UI uses a different composition prop",
+        "The dialog will be much slower",
+        "The snippet will modify node_modules"
+      ],
+      "correct": 1,
+      "explanation": "Radix and Base UI spell composition differently. Match tutorial code to the primitive library your generated files use."
+    },
+    {
+      "stage": "post",
+      "question": "After an agent builds a settings modal, which test gives the strongest evidence it is accessible?",
+      "options": [
+        "Checking that it looks centred",
+        "Confirming it has a box shadow",
+        "Reading the component's TypeScript types",
+        "Using it with the keyboard only: open, tab inside, Escape, check focus returns"
+      ],
+      "correct": 3,
+      "explanation": "Keyboard walkthroughs reveal missing focus trapping and focus return. An automated checker helps too, but neither replaces trying it."
+    }
+  ]
+}

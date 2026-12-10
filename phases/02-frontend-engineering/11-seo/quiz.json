@@ -1,0 +1,76 @@
+{
+  "questions": [
+    {
+      "stage": "pre",
+      "question": "What is a canonical URL for?",
+      "options": [
+        "Making the page load faster",
+        "Hiding the page from search results",
+        "Telling search engines which address is the main one when content is reachable at several",
+        "Setting the social preview image"
+      ],
+      "correct": 2,
+      "explanation": "Duplicate or near-duplicate URLs split signals. The canonical tag points to the preferred one."
+    },
+    {
+      "stage": "check",
+      "question": "In the Next.js App Router, how do you give each lesson page its own title and description?",
+      "options": [
+        "Write <title> inside each page's body",
+        "Edit the HTML file in the build output",
+        "Set them in robots.ts",
+        "Export generateMetadata, which reads the awaited params and returns metadata"
+      ],
+      "correct": 3,
+      "explanation": "generateMetadata runs per route and can use the page's data. Remember that params is a Promise in current versions."
+    },
+    {
+      "stage": "check",
+      "question": "What are sitemap.ts and robots.ts for?",
+      "options": [
+        "Both generate the social preview image",
+        "The sitemap lists your URLs; robots says what crawlers may fetch and points at the sitemap",
+        "Both run only in the browser",
+        "The sitemap blocks crawlers, robots lists pages"
+      ],
+      "correct": 1,
+      "explanation": "They are generated files that help crawlers discover pages and respect your rules."
+    },
+    {
+      "stage": "check",
+      "question": "Why escape < when putting JSON-LD into dangerouslySetInnerHTML?",
+      "options": [
+        "A value containing </script> could break out of the script tag and inject markup",
+        "It makes the JSON smaller",
+        "It is required by schema.org",
+        "It makes Google rank the page higher"
+      ],
+      "correct": 0,
+      "explanation": "JSON.stringify does not escape < by default. Replacing it with \\u003c prevents a script-injection hole."
+    },
+    {
+      "stage": "post",
+      "question": "An agent adds aggregateRating structured data to a page that shows no reviews. What is the right response?",
+      "options": [
+        "Keep it, because rich results need ratings",
+        "Add more fake reviews to match",
+        "Remove it: markup must describe what is really on the page, and fake ratings risk penalties",
+        "Move it into robots.txt"
+      ],
+      "correct": 2,
+      "explanation": "Structured data has to be honest and visible to users. Misleading markup can lead to a manual action against your site."
+    },
+    {
+      "stage": "post",
+      "question": "How do you check what search engines and social sites really see on a built page?",
+      "options": [
+        "Read the TypeScript source only",
+        "Trust the agent's summary",
+        "Check the Lighthouse Performance score",
+        "View the page source and use the Rich Results Test and preview debuggers, not just the code"
+      ],
+      "correct": 3,
+      "explanation": "The rendered HTML is the evidence. Source, structured-data validators and share previews show the real output."
+    }
+  ]
+}

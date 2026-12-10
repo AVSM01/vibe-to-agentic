@@ -432,7 +432,316 @@
       ],
       "ships": "Site v2 in Next.js on Vercel",
       "starts": "Months 2–4",
-      "lessons": []
+      "lessons": [
+        {
+          "id": "p02-l01",
+          "title": "TypeScript in depth",
+          "outcome": "Model real data with unions, generics and narrowing, and let the compiler catch the bugs an agent would miss.",
+          "ships": "A typed curriculum model with a helper that cannot be called wrongly",
+          "prereqs": [
+            "p01-l14"
+          ],
+          "minutes": 90,
+          "resources": [
+            {
+              "title": "TypeScript handbook: Everyday types",
+              "url": "https://www.typescriptlang.org/docs/handbook/2/everyday-types.html"
+            },
+            {
+              "title": "TypeScript handbook: Narrowing",
+              "url": "https://www.typescriptlang.org/docs/handbook/2/narrowing.html"
+            },
+            {
+              "title": "TypeScript handbook: Generics",
+              "url": "https://www.typescriptlang.org/docs/handbook/2/generics.html"
+            }
+          ],
+          "status": "written",
+          "path": "phases/02-frontend-engineering/01-typescript-in-depth"
+        },
+        {
+          "id": "p02-l02",
+          "title": "Components, props and JSX",
+          "outcome": "Break a screen into components, pass data down as props, and scaffold a Next.js app.",
+          "ships": "A Next.js app (site-v2) rendering a lesson list from static data",
+          "prereqs": [
+            "p02-l01"
+          ],
+          "minutes": 90,
+          "resources": [
+            {
+              "title": "React: Quick Start",
+              "url": "https://react.dev/learn"
+            },
+            {
+              "title": "React: Your First Component",
+              "url": "https://react.dev/learn/your-first-component"
+            },
+            {
+              "title": "Next.js: Installation",
+              "url": "https://nextjs.org/docs/app/getting-started/installation"
+            }
+          ],
+          "status": "written",
+          "path": "phases/02-frontend-engineering/02-components-props-and-jsx"
+        },
+        {
+          "id": "p02-l03",
+          "title": "State and events",
+          "outcome": "Explain what state is, how an event changes it, and why React re-renders when it does.",
+          "ships": "Search, filter and progress checkboxes on the lesson list",
+          "prereqs": [
+            "p02-l02"
+          ],
+          "minutes": 90,
+          "resources": [
+            {
+              "title": "React: State: A Component's Memory",
+              "url": "https://react.dev/learn/state-a-components-memory"
+            },
+            {
+              "title": "React: Responding to Events",
+              "url": "https://react.dev/learn/responding-to-events"
+            },
+            {
+              "title": "React: Choosing the State Structure",
+              "url": "https://react.dev/learn/choosing-the-state-structure"
+            }
+          ],
+          "status": "written",
+          "path": "phases/02-frontend-engineering/03-state-and-events"
+        },
+        {
+          "id": "p02-l04",
+          "title": "Re-renders, effects and keys",
+          "outcome": "Predict when a component re-renders, use effects only to sync with the outside world, and give list items stable keys.",
+          "ships": "Learner progress saved to localStorage without hydration bugs",
+          "prereqs": [
+            "p02-l03"
+          ],
+          "minutes": 90,
+          "resources": [
+            {
+              "title": "React: You Might Not Need an Effect",
+              "url": "https://react.dev/learn/you-might-not-need-an-effect"
+            },
+            {
+              "title": "React: Synchronizing with Effects",
+              "url": "https://react.dev/learn/synchronizing-with-effects"
+            },
+            {
+              "title": "React: Rendering Lists",
+              "url": "https://react.dev/learn/rendering-lists"
+            }
+          ],
+          "status": "written",
+          "path": "phases/02-frontend-engineering/04-rerenders-effects-and-keys"
+        },
+        {
+          "id": "p02-l05",
+          "title": "Next.js routing",
+          "outcome": "Map folders to URLs with the App Router, share layouts, and build dynamic routes with async params.",
+          "ships": "Lesson pages at /phases/[phase]/[lesson] with a shared layout",
+          "prereqs": [
+            "p02-l04"
+          ],
+          "minutes": 90,
+          "resources": [
+            {
+              "title": "Next.js: Layouts and Pages",
+              "url": "https://nextjs.org/docs/app/getting-started/layouts-and-pages"
+            },
+            {
+              "title": "Next.js: Dynamic Routes",
+              "url": "https://nextjs.org/docs/app/api-reference/file-conventions/dynamic-routes"
+            },
+            {
+              "title": "Next.js: Linking and Navigating",
+              "url": "https://nextjs.org/docs/app/getting-started/linking-and-navigating"
+            }
+          ],
+          "status": "written",
+          "path": "phases/02-frontend-engineering/05-nextjs-routing"
+        },
+        {
+          "id": "p02-l06",
+          "title": "Server and client components, and loading data",
+          "outcome": "Decide what runs on the server and what runs in the browser, and read lesson files at build time.",
+          "ships": "Lessons read from the repo's markdown and rendered statically",
+          "prereqs": [
+            "p02-l05"
+          ],
+          "minutes": 90,
+          "resources": [
+            {
+              "title": "Next.js: Server and Client Components",
+              "url": "https://nextjs.org/docs/app/getting-started/server-and-client-components"
+            },
+            {
+              "title": "Next.js: Fetching Data",
+              "url": "https://nextjs.org/docs/app/getting-started/fetching-data"
+            },
+            {
+              "title": "React: Server Components",
+              "url": "https://react.dev/reference/rsc/server-components"
+            }
+          ],
+          "status": "written",
+          "path": "phases/02-frontend-engineering/06-server-and-client-components"
+        },
+        {
+          "id": "p02-l07",
+          "title": "Tailwind CSS",
+          "outcome": "Style with utility classes, design tokens and variants, and keep a design consistent as the code grows.",
+          "ships": "Site v2 restyled from your taste decisions, with dark mode",
+          "prereqs": [
+            "p02-l06"
+          ],
+          "minutes": 90,
+          "resources": [
+            {
+              "title": "Tailwind CSS: Installing with Next.js",
+              "url": "https://tailwindcss.com/docs/installation/framework-guides/nextjs"
+            },
+            {
+              "title": "Tailwind CSS: Theme variables",
+              "url": "https://tailwindcss.com/docs/theme"
+            },
+            {
+              "title": "Tailwind CSS: Responsive design",
+              "url": "https://tailwindcss.com/docs/responsive-design"
+            }
+          ],
+          "status": "written",
+          "path": "phases/02-frontend-engineering/07-tailwind-css"
+        },
+        {
+          "id": "p02-l08",
+          "title": "shadcn/ui and accessible components",
+          "outcome": "Use copied-in, accessible components, and know what you now own when you do.",
+          "ships": "A command-palette search dialog and tabs on site v2",
+          "prereqs": [
+            "p02-l07"
+          ],
+          "minutes": 90,
+          "resources": [
+            {
+              "title": "shadcn/ui: Installation",
+              "url": "https://ui.shadcn.com/docs/installation/next"
+            },
+            {
+              "title": "shadcn/ui: Components",
+              "url": "https://ui.shadcn.com/docs/components"
+            },
+            {
+              "title": "WAI-ARIA Authoring Practices: Dialog",
+              "url": "https://www.w3.org/WAI/ARIA/apg/patterns/dialog-modal/"
+            }
+          ],
+          "status": "written",
+          "path": "phases/02-frontend-engineering/08-shadcn-ui-and-accessible-components"
+        },
+        {
+          "id": "p02-l09",
+          "title": "TanStack Query: server state",
+          "outcome": "Separate server state from UI state, and handle loading, error, stale and refetch the way users expect.",
+          "ships": "A live GitHub activity widget with loading, error and retry states",
+          "prereqs": [
+            "p02-l08"
+          ],
+          "minutes": 90,
+          "resources": [
+            {
+              "title": "TanStack Query: Overview",
+              "url": "https://tanstack.com/query/latest/docs/framework/react/overview"
+            },
+            {
+              "title": "TanStack Query: Queries",
+              "url": "https://tanstack.com/query/latest/docs/framework/react/guides/queries"
+            },
+            {
+              "title": "TanStack Query: Important Defaults",
+              "url": "https://tanstack.com/query/latest/docs/framework/react/guides/important-defaults"
+            }
+          ],
+          "status": "written",
+          "path": "phases/02-frontend-engineering/09-tanstack-query"
+        },
+        {
+          "id": "p02-l10",
+          "title": "Performance and Core Web Vitals",
+          "outcome": "Measure LCP, INP and CLS, find what is slow, and fix the biggest cause first.",
+          "ships": "Site v2 scoring 95 or higher on Lighthouse mobile",
+          "prereqs": [
+            "p02-l09"
+          ],
+          "minutes": 90,
+          "resources": [
+            {
+              "title": "web.dev: Core Web Vitals",
+              "url": "https://web.dev/articles/vitals"
+            },
+            {
+              "title": "web.dev: Optimize LCP",
+              "url": "https://web.dev/articles/optimize-lcp"
+            },
+            {
+              "title": "Next.js: Image Optimization",
+              "url": "https://nextjs.org/docs/app/getting-started/images"
+            }
+          ],
+          "status": "written",
+          "path": "phases/02-frontend-engineering/10-performance-and-core-web-vitals"
+        },
+        {
+          "id": "p02-l11",
+          "title": "SEO",
+          "outcome": "Make pages findable and shareable: metadata, sitemap, social cards and structured data.",
+          "ships": "Metadata, sitemap, Open Graph images and JSON-LD on site v2",
+          "prereqs": [
+            "p02-l10"
+          ],
+          "minutes": 90,
+          "resources": [
+            {
+              "title": "Google: SEO Starter Guide",
+              "url": "https://developers.google.com/search/docs/fundamentals/seo-starter-guide"
+            },
+            {
+              "title": "Next.js: Metadata and OG images",
+              "url": "https://nextjs.org/docs/app/getting-started/metadata-and-og-images"
+            },
+            {
+              "title": "Google: Structured data intro",
+              "url": "https://developers.google.com/search/docs/appearance/structured-data/intro-structured-data"
+            }
+          ],
+          "status": "written",
+          "path": "phases/02-frontend-engineering/11-seo"
+        },
+        {
+          "id": "p02-l12",
+          "title": "Ship site v2",
+          "outcome": "Deploy the Next.js site, check it against a launch checklist, and announce it.",
+          "ships": "Site v2 live on Vercel, your launch post, and the Phase 2 check",
+          "prereqs": [
+            "p02-l11"
+          ],
+          "minutes": 90,
+          "resources": [
+            {
+              "title": "Next.js: Deploying",
+              "url": "https://nextjs.org/docs/app/getting-started/deploying"
+            },
+            {
+              "title": "Vercel docs: Deploying Git repositories",
+              "url": "https://vercel.com/docs/git"
+            }
+          ],
+          "status": "written",
+          "path": "phases/02-frontend-engineering/12-ship-site-v2"
+        }
+      ]
     },
     {
       "id": "p03",

@@ -54,7 +54,7 @@ Every phase builds the course platform itself, step by step, and every lesson en
 | 10 | Production and DevOps core | Months 10–11 | Zero-downtime deploys with monitoring |
 | 11 | Harness engineering | Months 11–12 | Your own agent harness: the vta-learn tutor rebuilt as one |
 
-Phases 0 and 1 are written. Later phases are being written in public as I reach them; until then `vta-learn` runs tutor-led sessions from each phase's topic list in `curriculum.json`.
+Phases 0, 1 and 2 are written. Later phases are being written in public as I reach them; until then `vta-learn` runs tutor-led sessions from each phase's topic list in `curriculum.json`.
 
 ## Tracks
 

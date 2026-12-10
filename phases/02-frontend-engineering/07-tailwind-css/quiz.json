@@ -1,0 +1,76 @@
+{
+  "questions": [
+    {
+      "stage": "pre",
+      "question": "In Tailwind, what does the class md:flex-row mean?",
+      "options": [
+        "Use a row layout only exactly at medium width",
+        "Use a row layout only below the medium breakpoint",
+        "Use a row layout from the medium breakpoint upward; below it, the default applies",
+        "Rotate the element on medium screens"
+      ],
+      "correct": 2,
+      "explanation": "Tailwind is mobile-first: unprefixed classes apply everywhere and prefixed ones apply at that breakpoint and above."
+    },
+    {
+      "stage": "check",
+      "question": "Why does className={`bg-${color}-500`} fail to produce any CSS?",
+      "options": [
+        "Template strings are not allowed in JSX",
+        "Tailwind only supports a fixed list of colours",
+        "The browser strips dynamic class names",
+        "Tailwind scans files as text and only generates complete class names it can see"
+      ],
+      "correct": 3,
+      "explanation": "The full class name never appears in the source, so it is never generated. Use a lookup object of complete class names."
+    },
+    {
+      "stage": "check",
+      "question": "In Tailwind v4, where do you define your design tokens such as a brand colour?",
+      "options": [
+        "In your CSS file, inside an @theme block",
+        "In a tailwind.config.js file only",
+        "In each component's props",
+        "In package.json"
+      ],
+      "correct": 0,
+      "explanation": "Tailwind v4 is configured in CSS. Variables in @theme become both CSS variables and utilities such as bg-brand."
+    },
+    {
+      "stage": "check",
+      "question": "What does a helper like cn(clsx + tailwind-merge) solve?",
+      "options": [
+        "Compiling Tailwind faster",
+        "Removing unused CSS from the bundle",
+        "Converting Tailwind to inline styles",
+        "Combining conditional classes and resolving conflicts such as px-4 versus px-6"
+      ],
+      "correct": 3,
+      "explanation": "tailwind-merge keeps the last conflicting utility, so a className prop can override a component's defaults safely."
+    },
+    {
+      "stage": "post",
+      "question": "Your component has the same twelve utility classes repeated in ten places. What is the best move?",
+      "options": [
+        "Write a global CSS class and delete the utilities",
+        "Leave it, since repetition is normal in Tailwind",
+        "Extract a component that holds them once",
+        "Move them into inline style attributes"
+      ],
+      "correct": 2,
+      "explanation": "Utilities are the implementation of a component. Repeated clusters are a sign to extract a component, not to abandon the system."
+    },
+    {
+      "stage": "post",
+      "question": "An agent restyles the site with text-[17px], p-[13px] and a one-off purple. What is the right review comment?",
+      "options": [
+        "Approve it: arbitrary values are the Tailwind standard",
+        "Use the tokens and scale from @theme instead of inventing new values",
+        "Ask for more arbitrary values to be consistent",
+        "Remove all colour from the site"
+      ],
+      "correct": 1,
+      "explanation": "Arbitrary values bypass your design system and make the site drift. Tell the agent to use only your theme tokens."
+    }
+  ]
+}
